@@ -89,3 +89,39 @@ test("can be used with a keyboard on a phone-sized screen", async ({ page }) => 
   await remove.press("Enter");
   await expect(cards(page)).toHaveCount(0);
 });
+
+test("applies format, size and quality settings", async ({ page }) => {
+  await upload(page, await image(page, "wide.png", 2000, 1000));
+  const webp = page.getByRole("button", { name: "Download wide as WEBP" });
+  const jpeg = page.getByRole("button", { name: "Download wide as JPEG" });
+  await expect(jpeg).toBeVisible();
+
+  await page.getByRole("checkbox", { name: "WEBP" }).uncheck();
+  await expect(jpeg).toBeVisible();
+  await expect(webp).toHaveCount(0);
+
+  await page.getByRole("combobox", { name: "Longest side" }).click();
+  await page.getByTitle("640 px").click();
+  await expect(cards(page)).toContainText("640 × 320");
+  const resized = await save(page, "Download wide as JPEG");
+  const before = await contents(resized);
+  expect(await inspect(page, before)).toMatchObject({ width: 640, height: 320 });
+
+  await page.getByRole("slider").press("Home");
+  await expect(page.getByText("Quality: 10")).toBeVisible();
+  await expect
+    .poll(async () => {
+      const after = await save(page, "Download wide as JPEG");
+      return (await contents(after)).length;
+    })
+    .toBeLessThan(before.length);
+});
+
+test("downloads every image in one ZIP", async ({ page }) => {
+  await upload(page, await image(page, "one.png"), await image(page, "two.png"));
+  const downloading = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Download all images/ }).click();
+  const download = await downloading;
+  const zip = await JSZip.loadAsync(await contents(download));
+  expect(Object.keys(zip.files)).toHaveLength(6);
+});
