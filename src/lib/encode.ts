@@ -5,12 +5,23 @@ import { FORMATS, type Format } from "./formats";
  * pulls in a multithreaded build, which makes `next build` hang, and GitHub
  * Pages lacks the headers that build needs anyway.
  */
-async function encodeAvif(pixels: ImageData, quality: number) {
+let avifCodec: ReturnType<typeof loadAvif> | undefined;
+
+async function loadAvif() {
   const [{ default: factory }, { defaultOptions }] = await Promise.all([
     import("@jsquash/avif/codec/enc/avif_enc.js"),
     import("@jsquash/avif/meta.js"),
   ]);
-  const codec = await factory({ noInitialRun: true });
+  return { codec: await factory({ noInitialRun: true }), defaultOptions };
+}
+
+async function encodeAvif(pixels: ImageData, quality: number) {
+  // Load once, and allow another attempt if the download fails
+  avifCodec ??= loadAvif().catch((error) => {
+    avifCodec = undefined;
+    throw error;
+  });
+  const { codec, defaultOptions } = await avifCodec;
   const output = codec.encode(
     new Uint8Array(pixels.data.buffer),
     pixels.width,
