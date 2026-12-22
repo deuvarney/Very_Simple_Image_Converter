@@ -10,7 +10,10 @@ export const metadata: Metadata = {
   title: "Very Simple Image Converter",
   description: "Convert images to WebP, PNG and JPEG in your browser. Files are never uploaded.",
   manifest: `${basePath}/manifest.webmanifest`,
-  icons: { apple: `${basePath}/icons/apple-touch-icon.png` },
+  icons: {
+    icon: `${basePath}/icons/icon-192.png`,
+    apple: `${basePath}/icons/apple-touch-icon.png`,
+  },
 };
 
 export const viewport: Viewport = {
