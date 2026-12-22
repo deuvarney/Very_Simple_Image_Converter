@@ -6,7 +6,7 @@ const { Dragger } = Upload;
 const { Header, Footer, Content } = Layout;
 
 import { UploadOutlined, InboxOutlined, DownloadOutlined } from '@ant-design/icons';
-import { SyntheticEvent, useState } from 'react';
+import { useState } from 'react';
 import JSZip from 'jszip';
 
 
@@ -41,19 +41,19 @@ const layoutStyle: React.CSSProperties = {
   maxWidth: 'calc(100%)',
 };
 
-interface DataType {
-  key?: string;
-  web?: string;
-  png?: string;
-  jpeg?: string;
-}
-
 interface RawDataType {
   key?: string;
   'image/webp'?: string;
   'image/jpeg'?: string;
   'image/png'?: string;
-  name?: string
+  name: string;
+}
+
+interface TableRow {
+  name: string;
+  webp?: string;
+  png?: string;
+  jpeg?: string;
 }
 
 function dataURLToBlob(dataURL: string) {
@@ -72,7 +72,7 @@ const SUPPORTED_OUTPUT_FORMATS = ['image/webp', 'image/jpeg', 'image/png',];
 
 type FileType = Parameters<GetProp<UploadProps, 'beforeUpload'>>[0];
 
-const beforeUpload = (_file: FileType) => {
+const beforeUpload = () => {
   return false; // Do not allow upload/POST requests
 };
 
@@ -132,8 +132,10 @@ function TableComponent(props: { data: RawDataType[], deleteImageGroup: (name: s
 
   const downloadAllImages = async (name: string) => {
     const imageGroup = props.data.find((obj) => obj.name === name);
-    const { name: unusedName = '', ...rest } = imageGroup || {};
-    const zipBlob = await createZipFile(Object.values(rest), name);
+    const dataURLs = Object.entries(imageGroup ?? {})
+      .filter(([key]) => key !== 'name')
+      .map(([, dataURL]) => dataURL as string);
+    const zipBlob = await createZipFile(dataURLs, name);
     downloadZipFile(zipBlob, name);
   }
 
@@ -151,7 +153,7 @@ function TableComponent(props: { data: RawDataType[], deleteImageGroup: (name: s
     title: string;
     dataIndex?: string;
     key: string;
-    render?: (imageUrl: string, record: any) => React.ReactNode;
+    render?: (imageUrl: string, record: TableRow) => React.ReactNode;
   };
 
   const columns: TableColumn[] = [
@@ -165,7 +167,7 @@ function TableComponent(props: { data: RawDataType[], deleteImageGroup: (name: s
       title: 'WEBP',
       dataIndex: 'webp',
       key: 'webp',
-      render: (imageUrl, _record) => {
+      render: (imageUrl) => {
         return (
           < RenderImageTableCell imageUrl={imageUrl} />
         );
@@ -175,7 +177,7 @@ function TableComponent(props: { data: RawDataType[], deleteImageGroup: (name: s
       title: 'PNG',
       dataIndex: 'png',
       key: 'png',
-      render: (imageUrl, _record) => {
+      render: (imageUrl) => {
         return (
           < RenderImageTableCell imageUrl={imageUrl} />
         );
@@ -185,7 +187,7 @@ function TableComponent(props: { data: RawDataType[], deleteImageGroup: (name: s
       title: 'JPEG',
       dataIndex: 'jpeg',
       key: 'jpeg',
-      render: (imageUrl, _record) => {
+      render: (imageUrl) => {
         return (
           < RenderImageTableCell imageUrl={imageUrl} />
         );
@@ -251,7 +253,7 @@ function ContentComponent() {
     showUploadList: false,
   };
 
-  function onPreviewImageLoaded(_evt: SyntheticEvent<HTMLImageElement>, imageData: InputImageData, index: number) {
+  function onPreviewImageLoaded(imageData: InputImageData) {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     const img = new Image();
@@ -302,12 +304,12 @@ function ContentComponent() {
           <div style={{ margin: '32px', backgroundColor: 'rgba(0, 0, 0, 0.1)' }}>
             <Divider />
             <AntdImage.PreviewGroup>
-              {imageInputs.map((imageData, index) => (
+              {imageInputs.map((imageData) => (
                 <AntdImage
                   key={imageData.name}
                   style={{ maxWidth: '120px', maxHeight: '120px', margin: '24px', borderRadius: '8px' }}
                   src={imageData.image}
-                  onLoad={(evt) => onPreviewImageLoaded(evt, imageData, index)}
+                  onLoad={() => onPreviewImageLoaded(imageData)}
                   alt="avatar"
                   preview={{
                     src: imageData.image,
