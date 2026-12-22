@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = {
+  // Stop `next dev` from generating AGENTS.md
+  agentRules: false,
+};
 
 const isGithubActions = process.env.GITHUB_ACTIONS || false
 
