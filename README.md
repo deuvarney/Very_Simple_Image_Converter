@@ -31,6 +31,10 @@ yarn test    # browser tests against ./out (run yarn build first)
 
 Pushes to `main` are deployed to GitHub Pages by GitHub Actions.
 
+## License
+
+[MIT](LICENSE). The third-party codecs below keep their own licenses.
+
 ## Third-party codecs
 
 - [libheif-js](https://github.com/catdad-experiments/libheif-js) (LGPL-3.0) reads HEIC files
