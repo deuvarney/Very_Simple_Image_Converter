@@ -11,13 +11,35 @@ import { ACCEPT, FORMATS, isSupported, type Format } from "@/lib/formats";
 import ResultCard from "./ResultCard";
 import SettingsPanel from "./SettingsPanel";
 import { useConversions } from "./useConversions";
+import { useLaunchFiles, useServiceWorker } from "./usePwa";
 import styles from "./converter.module.css";
 
 function Converter() {
-  const { message } = App.useApp();
+  const { message, notification } = App.useApp();
   const { conversions, settings, add, remove, changeSettings } = useConversions(
     (filename) => message.error(`Could not convert ${filename}`),
   );
+
+  function addFile(id: string, file: File) {
+    if (isSupported(file)) add(id, file);
+    else message.error(`Unsupported file type: ${file.name}`);
+  }
+
+  useLaunchFiles((file) => addFile(crypto.randomUUID(), file));
+  useServiceWorker((apply) =>
+    notification.info({
+      key: "update",
+      title: "A new version is available",
+      description: "Reloading clears the images you have added.",
+      actions: (
+        <Button type="primary" onClick={apply}>
+          Reload
+        </Button>
+      ),
+      duration: false,
+    }),
+  );
+
   const ready = conversions.every((conversion) => conversion.outputs);
 
   const downloadEverything = () =>
@@ -48,8 +70,7 @@ function Converter() {
         multiple
         showUploadList={false}
         beforeUpload={(file) => {
-          if (isSupported(file)) add(file.uid, file);
-          else message.error(`Unsupported file type: ${file.name}`);
+          addFile(file.uid, file);
           return false; // Never send the file anywhere
         }}
       >

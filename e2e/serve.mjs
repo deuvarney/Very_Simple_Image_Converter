@@ -16,6 +16,8 @@ const types = {
   ".css": "text/css",
   ".wasm": "application/wasm",
   ".ico": "image/x-icon",
+  ".png": "image/png",
+  ".webmanifest": "application/manifest+json",
   ".woff2": "font/woff2",
 };
 

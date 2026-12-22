@@ -1,12 +1,20 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH;
+
 export const metadata: Metadata = {
   title: "Very Simple Image Converter",
   description: "Convert images to WebP, PNG and JPEG in your browser. Files are never uploaded.",
+  manifest: `${basePath}/manifest.webmanifest`,
+  icons: { apple: `${basePath}/icons/apple-touch-icon.png` },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1677ff",
 };
 
 export default function RootLayout({

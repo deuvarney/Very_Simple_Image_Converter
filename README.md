@@ -11,6 +11,10 @@ A small web app that converts images to WebP, PNG, JPEG and AVIF. Conversion hap
 - Quality and maximum size settings
 - Downloads one format, all formats of an image, or everything as a ZIP
 
+## Offline and installing
+
+After one visit the app works without a connection. Chrome and Edge offer to install it from the address bar; in Safari use **Add to Home Screen** or **Add to Dock**. Once installed in desktop Chrome or Edge, it also appears under "Open with" for images.
+
 ## Usage
 
 1. Drop images onto the drop area, or click it to choose files.
