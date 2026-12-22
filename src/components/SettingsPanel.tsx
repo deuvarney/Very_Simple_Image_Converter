@@ -49,7 +49,7 @@ export default function SettingsPanel({
             if (value !== settings.quality) onChange({ quality: value });
           }}
         />
-        <small>PNG is lossless and ignores this.</small>
+        <small>PNG is lossless and ignores this. AVIF is slower to create.</small>
       </div>
       <div>
         <label htmlFor="max-side">Longest side</label>

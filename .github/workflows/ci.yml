@@ -36,8 +36,8 @@ jobs:
       - name: Build
         run: yarn build
 
-      - name: Install test browser
-        run: yarn playwright install --with-deps chromium
+      - name: Install test browsers
+        run: yarn playwright install --with-deps chromium webkit
 
       - name: Test
         run: yarn test
