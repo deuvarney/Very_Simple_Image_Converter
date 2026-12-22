@@ -44,6 +44,10 @@ test("can be installed", async ({ page, request }) => {
     const response = await request.get(new URL(icon.src, manifestURL).href);
     expect(response.ok()).toBe(true);
   }
+  // The tab icon, without which browsers ask for /favicon.ico and get a 404
+  const icon = await page.locator('link[rel="icon"]').getAttribute("href");
+  expect((await request.get(new URL(icon!, page.url()).href)).ok()).toBe(true);
+
   const session = await page.context().newCDPSession(page);
   const { errors } = await session.send("Page.getAppManifest");
   expect(errors).toEqual([]);
