@@ -1,9 +1,9 @@
-import { FORMATS, type Format } from "./formats";
+import { FORMATS, type Format, type Settings } from "./formats";
 
 export interface ConvertRequest {
   id: number;
   file: Blob;
-  formats: Format[];
+  settings: Settings;
 }
 
 export interface ConvertResult {
@@ -16,31 +16,51 @@ export type ConvertResponse =
   | { id: number; result: ConvertResult }
   | { id: number; error: string };
 
-async function encode(bitmap: ImageBitmap, format: Format) {
-  const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+async function encode(
+  bitmap: ImageBitmap,
+  format: Format,
+  { width, height }: { width: number; height: number },
+  quality: number,
+) {
+  const canvas = new OffscreenCanvas(width, height);
   const context = canvas.getContext("2d")!;
   if (format === "jpeg") {
     // JPEG has no transparency, so paint a white background first
     context.fillStyle = "#fff";
     context.fillRect(0, 0, canvas.width, canvas.height);
   }
-  context.drawImage(bitmap, 0, 0);
+  context.imageSmoothingQuality = "high";
+  context.drawImage(bitmap, 0, 0, width, height);
   const { mime } = FORMATS[format];
-  const blob = await canvas.convertToBlob({ type: mime });
+  const blob = await canvas.convertToBlob({
+    type: mime,
+    quality: quality / 100,
+  });
   // Browsers silently fall back to PNG for types they cannot encode
   return blob.type === mime ? blob : undefined;
 }
 
-async function convert({ file, formats }: ConvertRequest) {
+/** Shrink to fit within maxSide, keeping the aspect ratio. Never enlarges. */
+function fit({ width, height }: ImageBitmap, maxSide: number) {
+  const scale = maxSide ? Math.min(1, maxSide / Math.max(width, height)) : 1;
+  return {
+    width: Math.max(1, Math.round(width * scale)),
+    height: Math.max(1, Math.round(height * scale)),
+  };
+}
+
+async function convert({ file, settings }: ConvertRequest) {
   const bitmap = await createImageBitmap(file);
   try {
-    const result: ConvertResult = {
-      width: bitmap.width,
-      height: bitmap.height,
-      outputs: {},
-    };
-    for (const format of formats) {
-      result.outputs[format] = await encode(bitmap, format);
+    const size = fit(bitmap, settings.maxSide);
+    const result: ConvertResult = { ...size, outputs: {} };
+    for (const format of settings.formats) {
+      result.outputs[format] = await encode(
+        bitmap,
+        format,
+        size,
+        settings.quality,
+      );
     }
     return result;
   } finally {

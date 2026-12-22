@@ -13,7 +13,8 @@ A small web app that converts images to WebP, PNG and JPEG. Conversion happens i
 ## Usage
 
 1. Drop images onto the drop area, or click it to choose files.
-2. Download a single format from an image's card, or **Download all** for a ZIP.
+2. Pick the output formats, quality and maximum size. Changes apply to images already added.
+3. Download a single format from an image's card, **Download all** for that image, or **Download all images** for one ZIP.
 
 ## Development
 

@@ -13,7 +13,7 @@ export default function ResultCard({
   conversion: Conversion;
   onRemove: () => void;
 }) {
-  const { name, outputs, width, height, originalSize } = conversion;
+  const { name, outputs, width, height, file } = conversion;
   const available = ALL_FORMATS.filter((format) => outputs?.[format]);
   const preview = available.length ? outputs![available[0]]!.url : undefined;
   const filename = (format: Format) => `${name}.${FORMATS[format].extension}`;
@@ -33,7 +33,7 @@ export default function ResultCard({
         </h2>
         <p className={styles.meta}>
           {width ? `${width} × ${height} · ` : ""}
-          original {formatBytes(originalSize)}
+          original {formatBytes(file.size)}
         </p>
         <div className={styles.formats}>
           {available.map((format) => (

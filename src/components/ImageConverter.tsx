@@ -1,17 +1,35 @@
 "use client";
 
-import { InboxOutlined, LockOutlined } from "@ant-design/icons";
-import { App, Upload } from "antd";
-import { INPUT_TYPES } from "@/lib/formats";
+import {
+  DownloadOutlined,
+  InboxOutlined,
+  LockOutlined,
+} from "@ant-design/icons";
+import { App, Button, Upload } from "antd";
+import { downloadZip } from "@/lib/download";
+import { FORMATS, INPUT_TYPES, type Format } from "@/lib/formats";
 import ResultCard from "./ResultCard";
+import SettingsPanel from "./SettingsPanel";
 import { useConversions } from "./useConversions";
 import styles from "./converter.module.css";
 
 function Converter() {
   const { message } = App.useApp();
-  const { conversions, add, remove } = useConversions((filename) =>
-    message.error(`Could not convert ${filename}`),
+  const { conversions, settings, add, remove, changeSettings } = useConversions(
+    (filename) => message.error(`Could not convert ${filename}`),
   );
+  const ready = conversions.every((conversion) => conversion.outputs);
+
+  const downloadEverything = () =>
+    downloadZip(
+      conversions.flatMap(({ name, outputs }) =>
+        Object.entries(outputs ?? {}).map(([format, { blob }]) => ({
+          name: `${name}.${FORMATS[format as Format].extension}`,
+          blob,
+        })),
+      ),
+      "images.zip",
+    );
 
   return (
     <main className={styles.page}>
@@ -22,6 +40,8 @@ function Converter() {
           converted in your browser.
         </p>
       </header>
+
+      <SettingsPanel settings={settings} onChange={changeSettings} />
 
       <Upload.Dragger
         accept={INPUT_TYPES.join(",")}
@@ -39,6 +59,19 @@ function Converter() {
         <p className="ant-upload-text">Drop images here, or click to choose</p>
         <p className="ant-upload-hint">WEBP, PNG or JPEG</p>
       </Upload.Dragger>
+
+      {conversions.length > 1 && (
+        <div className={styles.toolbar}>
+          <Button
+            type="primary"
+            icon={<DownloadOutlined />}
+            disabled={!ready}
+            onClick={downloadEverything}
+          >
+            Download all images
+          </Button>
+        </div>
+      )}
 
       <ul className={styles.results} aria-label="Converted images">
         {conversions.map((conversion) => (
