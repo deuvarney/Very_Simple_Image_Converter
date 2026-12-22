@@ -22,8 +22,10 @@ Requires Node.js 20.9 or later and Yarn 1.
 
 ```bash
 yarn install
+yarn playwright install chromium  # once, for the tests
 yarn dev     # http://localhost:3000
 yarn build   # static export to ./out
+yarn test    # browser tests against ./out (run yarn build first)
 ```
 
 Pushes to `main` are deployed to GitHub Pages by GitHub Actions.
