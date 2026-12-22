@@ -17,6 +17,7 @@ if (isGithubActions) {
 
 nextConfig.assetPrefix = assetPrefix
 nextConfig.basePath = basePath
+nextConfig.env = { NEXT_PUBLIC_BASE_PATH: basePath }
 nextConfig.output = 'export'
 
 export default nextConfig;

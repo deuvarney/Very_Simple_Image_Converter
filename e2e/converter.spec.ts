@@ -3,7 +3,7 @@ import JSZip from "jszip";
 import { contents, image, inspect, upload } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
 });
 
 async function save(page: Page, buttonName: string) {
