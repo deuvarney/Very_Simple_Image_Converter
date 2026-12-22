@@ -6,7 +6,7 @@ const { Dragger } = Upload;
 const { Header, Footer, Content } = Layout;
 
 import { UploadOutlined, InboxOutlined, DownloadOutlined } from '@ant-design/icons';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import JSZip from 'jszip';
 
 
@@ -46,10 +46,12 @@ interface RawDataType {
   'image/webp'?: string;
   'image/jpeg'?: string;
   'image/png'?: string;
+  id: string;
   name: string;
 }
 
 interface TableRow {
+  key: string;
   name: string;
   webp?: string;
   png?: string;
@@ -84,6 +86,36 @@ const getBase64 = (file: FileType): Promise<string> =>
     reader.onerror = (error) => reject(error);
   });
 
+const extensionFor = (mime: string) => (mime === 'image/jpeg' ? 'jpg' : mime.split('/')[1]);
+
+async function convertImage(source: string) {
+  const img = new Image();
+  img.src = source;
+  await img.decode();
+
+  return Object.fromEntries(SUPPORTED_OUTPUT_FORMATS.map((type) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d')!;
+    if (type === 'image/jpeg') {
+      // JPEG has no transparency, so paint a white background first
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    ctx.drawImage(img, 0, 0);
+    return [type, canvas.toDataURL(type)];
+  }));
+}
+
+function uniqueName(filename: string, taken: Set<string>) {
+  const base = filename.replace(/(?!^)\.[^.]*$/, '');
+  let name = base;
+  for (let i = 2; taken.has(name); i++) name = `${base} (${i})`;
+  taken.add(name);
+  return name;
+}
+
 function LayoutComponent(props: { children: React.ReactNode }) {
   return (
     <Layout style={layoutStyle}>
@@ -94,10 +126,10 @@ function LayoutComponent(props: { children: React.ReactNode }) {
   );
 }
 
-function TableComponent(props: { data: RawDataType[], deleteImageGroup: (name: string) => void }) {
+function TableComponent(props: { data: RawDataType[], deleteImageGroup: (id: string) => void }) {
 
 
-  const downloadImage = (format = 'webp', imageName: string, value = '') => {
+  const downloadImage = (format: string, imageName: string, value: string) => {
     const link = document.createElement('a');
     link.download = `${imageName}.${format}`;
     link.href = value;
@@ -110,7 +142,7 @@ function TableComponent(props: { data: RawDataType[], deleteImageGroup: (name: s
 
     for (const dataURL of imageDataURLs) {
       const blob = dataURLToBlob(dataURL);
-      const format = blob.type.split('/')[1]
+      const format = extensionFor(blob.type)
       const filename = `${imageName}.${format}`;
       zip.file(filename, blob);
     }
@@ -133,18 +165,18 @@ function TableComponent(props: { data: RawDataType[], deleteImageGroup: (name: s
   const downloadAllImages = async (name: string) => {
     const imageGroup = props.data.find((obj) => obj.name === name);
     const dataURLs = Object.entries(imageGroup ?? {})
-      .filter(([key]) => key !== 'name')
+      .filter(([key]) => key.startsWith('image/'))
       .map(([, dataURL]) => dataURL as string);
     const zipBlob = await createZipFile(dataURLs, name);
     downloadZipFile(zipBlob, name);
   }
 
-  function RenderImageTableCell(props: { imageUrl: string }) {
-    const { imageUrl } = props
+  function RenderImageTableCell(props: { imageUrl: string, format: string, name: string }) {
+    const { imageUrl, format, name } = props
     return (
       <>
         <AntdImage width={200} src={imageUrl} alt="avatar" />
-        <Button style={{ width: '100%' }} type="primary" onClick={() => downloadImage('webp', imageUrl)} icon={<DownloadOutlined />}>Click to Download</Button>
+        <Button style={{ width: '100%' }} type="primary" onClick={() => downloadImage(format, name, imageUrl)} icon={<DownloadOutlined />}>Click to Download</Button>
       </>
     );
   }
@@ -167,31 +199,25 @@ function TableComponent(props: { data: RawDataType[], deleteImageGroup: (name: s
       title: 'WEBP',
       dataIndex: 'webp',
       key: 'webp',
-      render: (imageUrl) => {
-        return (
-          < RenderImageTableCell imageUrl={imageUrl} />
-        );
-      }
+      render: (imageUrl, record) => (
+        <RenderImageTableCell imageUrl={imageUrl} format="webp" name={record.name} />
+      )
     },
     {
       title: 'PNG',
       dataIndex: 'png',
       key: 'png',
-      render: (imageUrl) => {
-        return (
-          < RenderImageTableCell imageUrl={imageUrl} />
-        );
-      }
+      render: (imageUrl, record) => (
+        <RenderImageTableCell imageUrl={imageUrl} format="png" name={record.name} />
+      )
     },
     {
       title: 'JPEG',
       dataIndex: 'jpeg',
       key: 'jpeg',
-      render: (imageUrl) => {
-        return (
-          < RenderImageTableCell imageUrl={imageUrl} />
-        );
-      }
+      render: (imageUrl, record) => (
+        <RenderImageTableCell imageUrl={imageUrl} format="jpg" name={record.name} />
+      )
     },
     {
       title: 'Action',
@@ -199,7 +225,7 @@ function TableComponent(props: { data: RawDataType[], deleteImageGroup: (name: s
       render: (_, record) => (
         <Space size="middle">
           <a onClick={() => downloadAllImages(record.name)}>Download All Images</a>
-          <a onClick={() => props.deleteImageGroup(record.name)}>Delete</a>
+          <a onClick={() => props.deleteImageGroup(record.key)}>Delete</a>
         </Space>
       ),
     },
@@ -208,6 +234,7 @@ function TableComponent(props: { data: RawDataType[], deleteImageGroup: (name: s
 
   const data = props.data.map((dataObj) => ({
     // TODO: Clean this up!
+    key: dataObj.id,
     name: dataObj.name,
     webp: dataObj['image/webp'],
     png: dataObj['image/png'],
@@ -222,6 +249,7 @@ function TableComponent(props: { data: RawDataType[], deleteImageGroup: (name: s
 
 
 interface InputImageData {
+  id: string;
   name: string;
   image: string;
 }
@@ -231,6 +259,8 @@ function ContentComponent() {
   const [imageInputs, setImageInputs] = useState<InputImageData[]>([]);
   const [imageOutputs, setImageOutputs] = useState<RawDataType[]>([]);
 
+
+  const takenNames = useRef(new Set<string>());
 
   const props: UploadProps = {
     name: 'file',
@@ -247,34 +277,25 @@ function ContentComponent() {
         return false;
       }
       const imgDataUrl = await getBase64(file.originFileObj as FileType);
-      const name = file.name.split('.')[0];
-      setImageInputs((oldImageInputs) => [...oldImageInputs, { name, image: imgDataUrl }]);
+      const id = file.uid;
+      const name = uniqueName(file.name, takenNames.current);
+      try {
+        const converted = await convertImage(imgDataUrl);
+        setImageInputs((oldImageInputs) => [...oldImageInputs, { id, name, image: imgDataUrl }]);
+        setImageOutputs((oldImageOutputs) => [...oldImageOutputs, { id, name, ...converted }]);
+      } catch {
+        takenNames.current.delete(name);
+        message.error('Could not read this image: ' + file.name);
+      }
     },
     showUploadList: false,
   };
 
-  function onPreviewImageLoaded(imageData: InputImageData) {
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    const img = new Image();
-    img.src = imageData.image;
-    canvas.width = img.naturalWidth;
-    canvas.height = img.naturalHeight;
-    ctx?.drawImage(img, 0, 0);
-
-    const vals = { name: imageData.name }
-
-    SUPPORTED_OUTPUT_FORMATS.reduce((acc, val) => {
-      acc[val] = canvas.toDataURL(val);
-      return acc;
-    }, vals as Record<string, string>);
-
-    setImageOutputs((oldImageOutputs) => [...oldImageOutputs, vals]);
-  }
-
-  function deleteImageGroup(name: string) {
-    setImageOutputs((oldImageOutputs) => oldImageOutputs.filter((image) => image.name !== name));
-    setImageInputs((oldImageInputs) => oldImageInputs.filter((input) => input.name !== name));
+  function deleteImageGroup(id: string) {
+    const removed = imageOutputs.find((image) => image.id === id);
+    if (removed) takenNames.current.delete(removed.name);
+    setImageOutputs((oldImageOutputs) => oldImageOutputs.filter((image) => image.id !== id));
+    setImageInputs((oldImageInputs) => oldImageInputs.filter((input) => input.id !== id));
   }
 
   return (
@@ -306,10 +327,9 @@ function ContentComponent() {
             <AntdImage.PreviewGroup>
               {imageInputs.map((imageData) => (
                 <AntdImage
-                  key={imageData.name}
+                  key={imageData.id}
                   style={{ maxWidth: '120px', maxHeight: '120px', margin: '24px', borderRadius: '8px' }}
                   src={imageData.image}
-                  onLoad={() => onPreviewImageLoaded(imageData)}
                   alt="avatar"
                   preview={{
                     src: imageData.image,
