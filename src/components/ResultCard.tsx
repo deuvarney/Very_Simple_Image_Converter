@@ -1,0 +1,80 @@
+import { DeleteOutlined, DownloadOutlined } from "@ant-design/icons";
+import { Button, Card, Image, Spin } from "antd";
+import { download, downloadZip } from "@/lib/download";
+import { ALL_FORMATS, FORMATS, type Format } from "@/lib/formats";
+import { formatBytes } from "@/lib/names";
+import type { Conversion } from "./useConversions";
+import styles from "./converter.module.css";
+
+export default function ResultCard({
+  conversion,
+  onRemove,
+}: {
+  conversion: Conversion;
+  onRemove: () => void;
+}) {
+  const { name, outputs, width, height, originalSize } = conversion;
+  const available = ALL_FORMATS.filter((format) => outputs?.[format]);
+  const preview = available.length ? outputs![available[0]]!.url : undefined;
+  const filename = (format: Format) => `${name}.${FORMATS[format].extension}`;
+
+  return (
+    <li>
+      <Card size="small" className={styles.card}>
+        <div className={styles.preview}>
+          {preview ? (
+            <Image src={preview} alt={name} className={styles.thumbnail} />
+          ) : (
+            <Spin description="Converting" />
+          )}
+        </div>
+        <h2 className={styles.name} title={name}>
+          {name}
+        </h2>
+        <p className={styles.meta}>
+          {width ? `${width} × ${height} · ` : ""}
+          original {formatBytes(originalSize)}
+        </p>
+        <div className={styles.formats}>
+          {available.map((format) => (
+            <Button
+              key={format}
+              block
+              icon={<DownloadOutlined />}
+              aria-label={`Download ${name} as ${FORMATS[format].label}`}
+              onClick={() => download(outputs![format]!.blob, filename(format))}
+            >
+              {FORMATS[format].label} · {formatBytes(outputs![format]!.blob.size)}
+            </Button>
+          ))}
+        </div>
+        <div className={styles.actions}>
+          <Button
+            type="primary"
+            disabled={!available.length}
+            aria-label={`Download all formats of ${name}`}
+            onClick={() =>
+              downloadZip(
+                available.map((format) => ({
+                  name: filename(format),
+                  blob: outputs![format]!.blob,
+                })),
+                `${name}.zip`,
+              )
+            }
+          >
+            Download all
+          </Button>
+          <Button
+            danger
+            icon={<DeleteOutlined />}
+            aria-label={`Remove ${name}`}
+            onClick={onRemove}
+          >
+            Remove
+          </Button>
+        </div>
+      </Card>
+    </li>
+  );
+}

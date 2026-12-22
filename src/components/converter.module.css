@@ -1,0 +1,71 @@
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: clamp(1.5rem, 6vw, 2.25rem);
+  text-wrap: balance;
+}
+
+.header p,
+.meta {
+  color: #595959;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 16px;
+  margin-top: 24px;
+  list-style: none;
+}
+
+.card {
+  height: 100%;
+}
+
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  margin-bottom: 12px;
+  /* checkerboard, so transparency is visible */
+  background: repeating-conic-gradient(#f0f0f0 0 25%, #fff 0 50%) 0 0 / 20px 20px;
+}
+
+.thumbnail {
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+}
+
+.name {
+  font-size: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  font-size: 0.85rem;
+}
+
+.formats {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}

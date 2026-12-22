@@ -12,9 +12,8 @@ A small web app that converts images to WebP, PNG and JPEG. Conversion happens i
 
 ## Usage
 
-1. Click **Click to Upload**, or drag images onto the drop area.
-2. Wait for the converted versions to appear in the table.
-3. Click **Download All Images** to save them.
+1. Drop images onto the drop area, or click it to choose files.
+2. Download a single format from an image's card, or **Download all** for a ZIP.
 
 ## Development
 
