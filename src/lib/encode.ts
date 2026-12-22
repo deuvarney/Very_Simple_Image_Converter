@@ -1,0 +1,52 @@
+import { FORMATS, type Format } from "./formats";
+
+/**
+ * Uses the single-threaded codec directly. The package's own entry point also
+ * pulls in a multithreaded build, which makes `next build` hang, and GitHub
+ * Pages lacks the headers that build needs anyway.
+ */
+async function encodeAvif(pixels: ImageData, quality: number) {
+  const [{ default: factory }, { defaultOptions }] = await Promise.all([
+    import("@jsquash/avif/codec/enc/avif_enc.js"),
+    import("@jsquash/avif/meta.js"),
+  ]);
+  const codec = await factory({ noInitialRun: true });
+  const output = codec.encode(
+    new Uint8Array(pixels.data.buffer),
+    pixels.width,
+    pixels.height,
+    { ...defaultOptions, quality, speed: 8 },
+  );
+  if (!output) throw new Error("AVIF encoding failed");
+  return new Uint8Array(output);
+}
+
+/**
+ * Encode with the browser where it can, otherwise with WebAssembly: no browser
+ * writes AVIF from a canvas, and Safari cannot write WebP.
+ */
+export async function encode(
+  canvas: OffscreenCanvas,
+  format: Format,
+  quality: number,
+) {
+  const type = FORMATS[format].mime;
+  if (format !== "avif") {
+    const blob = await canvas.convertToBlob({ type, quality: quality / 100 });
+    // Browsers silently fall back to PNG for types they cannot encode
+    if (blob.type === type) return blob;
+  }
+
+  const pixels = canvas
+    .getContext("2d")!
+    .getImageData(0, 0, canvas.width, canvas.height);
+
+  if (format === "avif") {
+    return new Blob([await encodeAvif(pixels, quality)], { type });
+  }
+  if (format === "webp") {
+    const { default: encodeWebp } = await import("@jsquash/webp/encode");
+    return new Blob([await encodeWebp(pixels, { quality })], { type });
+  }
+  throw new Error(`This browser cannot encode ${type}`);
+}

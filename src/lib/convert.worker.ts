@@ -1,4 +1,6 @@
-import { FORMATS, type Format, type Settings } from "./formats";
+import { decode } from "./decode";
+import { encode } from "./encode";
+import type { Format, Settings } from "./formats";
 
 export interface ConvertRequest {
   id: number;
@@ -16,28 +18,21 @@ export type ConvertResponse =
   | { id: number; result: ConvertResult }
   | { id: number; error: string };
 
-async function encode(
+function render(
   bitmap: ImageBitmap,
   format: Format,
   { width, height }: { width: number; height: number },
-  quality: number,
 ) {
   const canvas = new OffscreenCanvas(width, height);
   const context = canvas.getContext("2d")!;
   if (format === "jpeg") {
     // JPEG has no transparency, so paint a white background first
     context.fillStyle = "#fff";
-    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.fillRect(0, 0, width, height);
   }
   context.imageSmoothingQuality = "high";
   context.drawImage(bitmap, 0, 0, width, height);
-  const { mime } = FORMATS[format];
-  const blob = await canvas.convertToBlob({
-    type: mime,
-    quality: quality / 100,
-  });
-  // Browsers silently fall back to PNG for types they cannot encode
-  return blob.type === mime ? blob : undefined;
+  return canvas;
 }
 
 /** Shrink to fit within maxSide, keeping the aspect ratio. Never enlarges. */
@@ -50,15 +45,14 @@ function fit({ width, height }: ImageBitmap, maxSide: number) {
 }
 
 async function convert({ file, settings }: ConvertRequest) {
-  const bitmap = await createImageBitmap(file);
+  const bitmap = await decode(file);
   try {
     const size = fit(bitmap, settings.maxSide);
     const result: ConvertResult = { ...size, outputs: {} };
     for (const format of settings.formats) {
       result.outputs[format] = await encode(
-        bitmap,
+        render(bitmap, format, size),
         format,
-        size,
         settings.quality,
       );
     }

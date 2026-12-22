@@ -2,6 +2,7 @@ export const FORMATS = {
   webp: { label: "WEBP", mime: "image/webp", extension: "webp" },
   png: { label: "PNG", mime: "image/png", extension: "png" },
   jpeg: { label: "JPEG", mime: "image/jpeg", extension: "jpg" },
+  avif: { label: "AVIF", mime: "image/avif", extension: "avif" },
 } as const;
 
 export type Format = keyof typeof FORMATS;
@@ -17,9 +18,26 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  formats: ALL_FORMATS,
+  // AVIF is slow to encode, so it is opt-in
+  formats: ["webp", "png", "jpeg"],
   quality: 85,
   maxSide: 0,
 };
 
-export const INPUT_TYPES: string[] = ["image/webp", "image/png", "image/jpeg"];
+const INPUT_TYPES = [
+  "image/webp",
+  "image/png",
+  "image/jpeg",
+  "image/avif",
+  "image/heic",
+  "image/heif",
+];
+
+// Many browsers leave the MIME type of HEIC files empty, so check names too
+const INPUT_EXTENSIONS = [".heic", ".heif", ".avif"];
+
+export const ACCEPT = [...INPUT_TYPES, ...INPUT_EXTENSIONS].join(",");
+
+export const isSupported = ({ name, type }: { name: string; type: string }) =>
+  INPUT_TYPES.includes(type) ||
+  INPUT_EXTENSIONS.some((extension) => name.toLowerCase().endsWith(extension));

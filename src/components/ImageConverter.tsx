@@ -7,7 +7,7 @@ import {
 } from "@ant-design/icons";
 import { App, Button, Upload } from "antd";
 import { downloadZip } from "@/lib/download";
-import { FORMATS, INPUT_TYPES, type Format } from "@/lib/formats";
+import { ACCEPT, FORMATS, isSupported, type Format } from "@/lib/formats";
 import ResultCard from "./ResultCard";
 import SettingsPanel from "./SettingsPanel";
 import { useConversions } from "./useConversions";
@@ -44,11 +44,11 @@ function Converter() {
       <SettingsPanel settings={settings} onChange={changeSettings} />
 
       <Upload.Dragger
-        accept={INPUT_TYPES.join(",")}
+        accept={ACCEPT}
         multiple
         showUploadList={false}
         beforeUpload={(file) => {
-          if (INPUT_TYPES.includes(file.type)) add(file.uid, file);
+          if (isSupported(file)) add(file.uid, file);
           else message.error(`Unsupported file type: ${file.name}`);
           return false; // Never send the file anywhere
         }}
@@ -57,7 +57,7 @@ function Converter() {
           <InboxOutlined />
         </p>
         <p className="ant-upload-text">Drop images here, or click to choose</p>
-        <p className="ant-upload-hint">WEBP, PNG or JPEG</p>
+        <p className="ant-upload-hint">WEBP, PNG, JPEG, AVIF or HEIC</p>
       </Upload.Dragger>
 
       {conversions.length > 1 && (

@@ -30,6 +30,11 @@ test("downloads a single format under the original name", async ({ page }) => {
     expect(download.suggestedFilename()).toBe(`photo.2026.final.${extension}`);
     const result = await inspect(page, await contents(download));
     expect([result.width, result.height]).toEqual([80, 60]);
+    if (label === "WEBP") {
+      // Guards against a browser silently handing back a PNG
+      const header = (await contents(download)).toString("latin1", 8, 12);
+      expect(header).toBe("WEBP");
+    }
   }
 });
 
@@ -124,4 +129,27 @@ test("downloads every image in one ZIP", async ({ page }) => {
   const download = await downloading;
   const zip = await JSZip.loadAsync(await contents(download));
   expect(Object.keys(zip.files)).toHaveLength(6);
+});
+
+test("creates AVIF when asked", async ({ page }) => {
+  await page.getByRole("checkbox", { name: "AVIF" }).check();
+  await upload(page, await image(page, "dot.png"));
+  const download = await save(page, "Download dot as AVIF");
+  const bytes = await contents(download);
+  expect(bytes.toString("latin1", 4, 12)).toBe("ftypavif");
+  expect(await inspect(page, bytes)).toMatchObject({ width: 80, height: 60 });
+});
+
+test("reads HEIC photos", async ({ page }) => {
+  await page
+    .locator("input[type=file]")
+    .setInputFiles("e2e/fixtures/blue.heic");
+  const download = await save(page, "Download blue as PNG");
+  const result = await inspect(page, await contents(download));
+  expect([result.width, result.height]).toEqual([64, 48]);
+  // HEIC is lossy, so allow for a little drift from the source colour
+  const [red, green, blue] = result.pixel;
+  expect(Math.abs(red - 0x20)).toBeLessThan(12);
+  expect(Math.abs(green - 0x80)).toBeLessThan(12);
+  expect(Math.abs(blue - 0xe0)).toBeLessThan(12);
 });
