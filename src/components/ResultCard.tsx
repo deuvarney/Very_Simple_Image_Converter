@@ -41,7 +41,8 @@ export default function ResultCard({
               key={format}
               block
               icon={<DownloadOutlined />}
-              aria-label={`Download ${name} as ${FORMATS[format].label}`}
+              // The name has to contain the visible text, for voice control
+              aria-label={`Download ${name} as ${FORMATS[format].label} · ${formatBytes(outputs![format]!.blob.size)}`}
               onClick={() => download(outputs![format]!.blob, filename(format))}
             >
               {FORMATS[format].label} · {formatBytes(outputs![format]!.blob.size)}
@@ -69,6 +70,7 @@ export default function ResultCard({
             danger
             icon={<DeleteOutlined />}
             aria-label={`Remove ${name}`}
+            data-remove
             onClick={onRemove}
           >
             Remove

@@ -11,5 +11,11 @@ export const THEME_SCRIPT = `try {
   var saved = localStorage.getItem("${THEME_KEY}");
   var dark = saved === "dark" ||
     (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  var root = document.documentElement;
+  root.dataset.theme = dark ? "dark" : "light";
+  if (dark) {
+    root.dataset.pending = "";
+    // Never leave the page hidden if the app fails to start
+    setTimeout(function () { delete root.dataset.pending; }, 3000);
+  }
 } catch (e) {}`;
