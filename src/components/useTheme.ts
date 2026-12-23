@@ -59,6 +59,7 @@ export function useTheme() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    delete document.documentElement.dataset.pending;
   }, [isDark]);
 
   return { preference, isDark, setPreference };

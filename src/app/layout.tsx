@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import StyleRegistry from "@/components/StyleRegistry";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -31,7 +32,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-        {children}
+        {/* Puts component styles in the exported HTML */}
+        <StyleRegistry>{children}</StyleRegistry>
       </body>
     </html>
   );

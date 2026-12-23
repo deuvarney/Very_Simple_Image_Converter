@@ -43,3 +43,17 @@ body {
       no-repeat,
     var(--page);
 }
+
+/* Set until the dark component styles are ready (see lib/theme.ts) */
+:root[data-pending] body {
+  visibility: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

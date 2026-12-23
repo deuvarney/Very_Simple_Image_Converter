@@ -22,13 +22,14 @@ test("follows the system theme and remembers a choice", async ({ page }) => {
 });
 
 for (const colorScheme of ["light", "dark"] as const) {
-  test(`has readable contrast in the ${colorScheme} theme`, async ({
+  test(`passes the accessibility scan in the ${colorScheme} theme`, async ({
     page,
   }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     await page.goto("./");
-    const scan = () =>
-      new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
+    const scan = () => new AxeBuilder({ page }).analyze();
+    // Dark pages stay hidden for a moment while the app starts
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     expect((await scan()).violations).toEqual([]);
 
     await upload(page, await image(page, "one.png"));

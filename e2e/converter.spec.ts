@@ -8,7 +8,8 @@ test.beforeEach(async ({ page }) => {
 
 async function save(page: Page, buttonName: string) {
   const downloading = page.waitForEvent("download");
-  await page.getByRole("button", { name: buttonName, exact: true }).click();
+  // Format buttons end with the file size, so match the start of the name
+  await page.getByRole("button", { name: buttonName }).click();
   return downloading;
 }
 
@@ -152,4 +153,21 @@ test("reads HEIC photos", async ({ page }) => {
   expect(Math.abs(red - 0x20)).toBeLessThan(12);
   expect(Math.abs(green - 0x80)).toBeLessThan(12);
   expect(Math.abs(blue - 0xe0)).toBeLessThan(12);
+});
+
+test("keeps keyboard focus and announces progress", async ({ page }) => {
+  await upload(page, await image(page, "one.png"), await image(page, "two.png"));
+  await expect(page.getByRole("status")).toHaveText(
+    "2 images ready to download",
+  );
+
+  await page.getByRole("button", { name: "Remove one" }).press("Enter");
+  await expect(page.getByRole("button", { name: "Remove two" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("[data-drop-area] [role=button]")).toBeFocused();
+});
+
+test("styles the page before any script runs", async ({ request }) => {
+  const html = await (await request.get("./")).text();
+  expect(html).toMatch(/<style[^>]*>[\s\S]*\.ant-upload/);
 });

@@ -12,7 +12,7 @@ import PageHeader from "./PageHeader";
 import ResultCard from "./ResultCard";
 import SettingsPanel from "./SettingsPanel";
 import ThemeSwitch from "./ThemeSwitch";
-import { useConversions } from "./useConversions";
+import { useConversions, type Conversion } from "./useConversions";
 import { useLaunchFiles, useServiceWorker } from "./usePwa";
 import { useTheme } from "./useTheme";
 import styles from "./converter.module.css";
@@ -47,7 +47,25 @@ function Converter({
     }),
   );
 
-  const ready = conversions.every((conversion) => conversion.outputs);
+  const pending = conversions.filter((conversion) => !conversion.outputs).length;
+  const ready = pending === 0;
+
+  let status = "";
+  if (pending) status = `Converting ${pending} of ${conversions.length} images`;
+  else if (conversions.length)
+    status = `${conversions.length} ${conversions.length === 1 ? "image" : "images"} ready to download`;
+
+  // Removing a card must not drop keyboard focus back to the top of the page
+  function removeAndKeepFocus(conversion: Conversion, index: number) {
+    remove(conversion);
+    requestAnimationFrame(() => {
+      const buttons = document.querySelectorAll<HTMLElement>("[data-remove]");
+      const next =
+        buttons[Math.min(index, buttons.length - 1)] ??
+        document.querySelector<HTMLElement>("[data-drop-area] [role=button]");
+      next?.focus();
+    });
+  }
 
   const downloadEverything = () =>
     downloadZip(
@@ -65,7 +83,13 @@ function Converter({
       {themeSwitch}
       <PageHeader />
 
+      {/* Read out by screen readers when it changes */}
+      <p role="status" className="visually-hidden">
+        {status}
+      </p>
+
       <div
+        data-drop-area
         className={`${styles.dropArea} ${conversions.length ? styles.compact : ""}`}
       >
         <Upload.Dragger
@@ -103,11 +127,11 @@ function Converter({
       )}
 
       <ul className={styles.results} aria-label="Converted images">
-        {conversions.map((conversion) => (
+        {conversions.map((conversion, index) => (
           <ResultCard
             key={conversion.id}
             conversion={conversion}
-            onRemove={() => remove(conversion)}
+            onRemove={() => removeAndKeepFocus(conversion, index)}
           />
         ))}
       </ul>
