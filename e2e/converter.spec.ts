@@ -175,3 +175,15 @@ test("styles the page before any script runs", async ({ request }) => {
   const html = await (await request.get("./")).text();
   expect(html).toMatch(/<style[^>]*>[\s\S]*\.ant-upload/);
 });
+
+test("keeps its own drop area styling over the library's", async ({ page }) => {
+  const zone = page.locator("[data-drop-area] .ant-upload-drag");
+  const inner = page.locator("[data-drop-area] .ant-upload-btn");
+  await expect(zone).toHaveCSS("border-top-width", "2px");
+  await expect(zone).toHaveCSS("border-top-left-radius", "16px");
+  await expect(inner).toHaveCSS("padding-top", "40px");
+
+  // Smaller once there are results
+  await upload(page, await image(page, "dot.png"));
+  await expect(inner).toHaveCSS("padding-top", "4px");
+});
