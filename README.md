@@ -80,7 +80,7 @@ yarn build      # static export and service worker, in ./out
 yarn test       # browser and accessibility tests against ./out
 ```
 
-Pull requests run all of the above plus Lighthouse. Pushes to `main` run the same checks and then deploy to GitHub Pages.
+Pull requests run all of the above plus Lighthouse. Adding the `skip-e2e` label to a pull request skips the browser tests and Lighthouse, and marks it `e2e-not-run` until they pass. Pushes to `main` run the same checks and then deploy to GitHub Pages.
 
 ## Translations
 
