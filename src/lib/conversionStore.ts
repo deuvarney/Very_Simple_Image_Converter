@@ -6,6 +6,7 @@ import {
   type Settings,
 } from "./formats";
 import { uniqueName } from "./names";
+import { isSvg, rasterizeSvg } from "./svg";
 
 export interface Output {
   blob: Blob;
@@ -198,7 +199,12 @@ export class ConversionStore {
     const { settings } = this.state;
 
     try {
-      const result = await convert({ file: next.file, settings });
+      const file = isSvg(next.file)
+        ? await rasterizeSvg(next.file, settings.maxSide)
+        : next.file;
+      // Cancelled while the SVG was being drawn
+      if (this.active !== job) return;
+      const result = await convert({ file, settings });
       if (this.active !== job) return;
       const outputs: Conversion["outputs"] = {};
       for (const format of ALL_FORMATS) {

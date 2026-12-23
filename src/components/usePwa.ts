@@ -22,8 +22,10 @@ export function useServiceWorker(onUpdate: (apply: () => void) => void) {
       const watch = (worker: ServiceWorker | null) => {
         if (!worker) return;
         const check = () => {
-          // With no controller this is the first install, not an update
-          if (worker.state === "installed" && navigator.serviceWorker.controller)
+          // It is only an update if an older version is already active; on a
+          // first visit there is none
+          const { active } = registration;
+          if (worker.state === "installed" && active && active !== worker)
             announce(worker);
         };
         check();

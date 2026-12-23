@@ -44,7 +44,11 @@ const webpButtons = (page: Page) =>
 
 async function turnOffWebp(page: Page, choice: string) {
   await page.getByRole("checkbox", { name: "WEBP" }).uncheck();
-  await page.getByRole("button", { name: choice }).click();
+  // A click made while the dialog is still animating in can be lost
+  await expect(async () => {
+    await page.getByRole("button", { name: choice }).click({ timeout: 1000 });
+    await expect(page.getByRole("dialog")).toBeHidden({ timeout: 1000 });
+  }).toPass();
 }
 
 test("shows progress and can cancel and resume", async ({ page }) => {
@@ -110,6 +114,8 @@ test("changes nothing if the question is dismissed", async ({ page }) => {
 test("clears all images and accepts pasted ones", async ({ page }) => {
   await release(page, true);
   await upload(page, await image(page, "one.png"), await image(page, "two.png"));
+  // Wait for the cards to stop changing size before clicking
+  await expect(webpButtons(page)).toHaveCount(2);
   await page.getByRole("button", { name: "Clear all" }).click();
   await page.getByRole("button", { name: "OK" }).click();
   await expect(webpButtons(page)).toHaveCount(0);

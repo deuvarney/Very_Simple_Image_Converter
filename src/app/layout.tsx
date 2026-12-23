@@ -10,7 +10,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH;
 
 export const metadata: Metadata = {
   title: "Very Simple Image Converter",
-  description: "Convert images to WebP, PNG, JPEG and AVIF in your browser. Files are never uploaded.",
+  description: "Convert images to WebP, PNG, JPEG, AVIF and ICO in your browser. Files are never uploaded.",
   manifest: `${basePath}/manifest.webmanifest`,
   icons: {
     icon: `${basePath}/icons/icon-192.png`,

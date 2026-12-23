@@ -1,13 +1,13 @@
 # Very Simple Image Converter
 
-A small web app that converts images to WebP, PNG, JPEG and AVIF. Conversion happens in your browser, so your images are never uploaded to a server.
+A small web app that converts images to WebP, PNG, JPEG, AVIF and ICO. Conversion happens in your browser, so your images are never uploaded to a server.
 
 **Live demo:** https://deuvarney.github.io/Very_Simple_Image_Converter/
 
 ## Features
 
-- Accepts WebP, PNG, JPEG, AVIF and HEIC input, one file or many at once
-- Converts to WebP, PNG and JPEG by default, with AVIF as an option
+- Accepts WebP, PNG, JPEG, AVIF, HEIC, GIF, BMP and SVG input, one file or many at once (animated images keep only their first frame)
+- Converts to WebP, PNG and JPEG by default, with AVIF and ICO (favicons) as options
 - Quality and maximum size settings
 - Light and dark themes, following your system unless you choose one
 - Downloads one format, all formats of an image, or everything as a ZIP
