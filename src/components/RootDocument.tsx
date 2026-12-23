@@ -4,7 +4,9 @@ import { BOOT_SCRIPT } from "@/lib/theme";
 import StyleRegistry from "./StyleRegistry";
 import "@/app/globals.css";
 
-const inter = Inter({ subsets: ["latin", "latin-ext", "cyrillic"] });
+// "subsets" only picks what to preload; the others still download when a page
+// uses their characters
+const inter = Inter({ subsets: ["latin"] });
 
 /** The <html> shell shared by the root layouts, one per language. */
 export default function RootDocument({
