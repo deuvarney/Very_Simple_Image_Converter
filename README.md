@@ -44,9 +44,9 @@ Pushes to `main` are deployed to GitHub Pages by GitHub Actions.
 
 ## Translations
 
-The app picks a language from your browser. Use the switcher to change it, or link to one with `?lang=fr`.
+Each language has its own pre-rendered page, such as [/fr/](https://deuvarney.github.io/Very_Simple_Image_Converter/fr/), with `hreflang` links between them. At the root address the app picks a language from your browser. Switching keeps any images you have added.
 
-Each language is a file in [src/messages/](src/messages/), and English is the reference. To add one, copy `en.json`, then register it in [src/lib/languages.ts](src/lib/languages.ts) and [src/i18n/index.ts](src/i18n/index.ts). The current translations have not been reviewed by native speakers, so corrections are welcome.
+Each language is a file in [src/messages/](src/messages/), and English is the reference. To add one, copy `en.json`, then register it in [src/lib/languages.ts](src/lib/languages.ts), [src/i18n/messages.ts](src/i18n/messages.ts) and [src/i18n/index.ts](src/i18n/index.ts). The current translations have not been reviewed by native speakers, so corrections are welcome.
 
 ## Third-party codecs
 

@@ -15,6 +15,16 @@ export type Language = keyof typeof LANGUAGES;
 
 export const LANGUAGE_CODES = Object.keys(LANGUAGES) as Language[];
 
+/** The address of a language's own page, under the base path. */
+export const languagePath = (language: Language) =>
+  language === "en" ? "/" : `/${language}/`;
+
+/** The language a path such as "/base/fr/" is for, if it names one. */
+export function pathLanguage(pathname: string) {
+  const code = /\/([a-z]{2})\/(?:index\.html)?$/.exec(pathname)?.[1];
+  return LANGUAGE_CODES.find((language) => language === code);
+}
+
 // Prefixed because every project on a github.io user site shares one origin
 export const LANGUAGE_KEY = "image-converter-language";
 

@@ -21,7 +21,9 @@ export const BOOT_SCRIPT = `try {
   root.dataset.theme = dark ? "dark" : "light";
 
   var codes = ${JSON.stringify(LANGUAGE_CODES)};
-  var tags = [new URLSearchParams(location.search).get("lang"),
+  // A language page's address wins, then ?lang=, a saved choice, the browser
+  var path = /\\/([a-z]{2})\\/(?:index\\.html)?$/.exec(location.pathname);
+  var tags = [path && path[1], new URLSearchParams(location.search).get("lang"),
     read("${LANGUAGE_KEY}")].concat(navigator.languages);
   var language = "en";
   for (var i = 0; i < tags.length; i++) {
@@ -29,8 +31,9 @@ export const BOOT_SCRIPT = `try {
     if (codes.indexOf(code) !== -1) { language = code; break; }
   }
 
-  // The exported HTML is light and English; hide it until the app has caught up
-  if (dark || language !== "en") {
+  // The exported HTML is light, and in the language of its own page; hide it
+  // until the app has caught up
+  if (dark || language !== root.lang.split("-")[0]) {
     root.dataset.pending = "";
     // Never leave the page hidden if the app fails to start
     setTimeout(function () { delete root.dataset.pending; }, 3000);

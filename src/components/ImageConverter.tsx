@@ -15,11 +15,12 @@ import {
   Upload,
   theme,
 } from "antd";
-import { ANTD_LOCALES, MESSAGES } from "@/i18n";
+import { ANTD_LOCALES } from "@/i18n";
+import { MESSAGES } from "@/i18n/messages";
 import type { Conversion } from "@/lib/conversionStore";
 import { downloadZip } from "@/lib/download";
 import { ACCEPT, FORMATS, isSupported, type Format } from "@/lib/formats";
-import { LANGUAGES } from "@/lib/languages";
+import { LANGUAGES, type Language } from "@/lib/languages";
 import { isLargeBatch } from "@/lib/limits";
 import BatchStatus from "./BatchStatus";
 import ErrorBoundary from "./ErrorBoundary";
@@ -235,9 +236,13 @@ function PageText() {
   return null;
 }
 
-export default function ImageConverter() {
+export default function ImageConverter({
+  initialLanguage,
+}: {
+  initialLanguage: Language;
+}) {
   const { preference, isDark, setPreference } = useTheme();
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage } = useLanguage(initialLanguage);
   const { locale, dir } = LANGUAGES[language];
   const hydrated = useHydrated();
 
