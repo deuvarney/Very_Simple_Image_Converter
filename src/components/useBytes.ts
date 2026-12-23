@@ -13,6 +13,8 @@ export function useBytes() {
     return format.number(value, {
       style: "unit",
       unit,
+      // The long form pluralizes: "489 bytes" rather than "489 byte"
+      unitDisplay: unit === "byte" ? "long" : "short",
       maximumFractionDigits: unit === "megabyte" ? 1 : 0,
     });
   };

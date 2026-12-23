@@ -38,13 +38,17 @@
   box-shadow: 0 12px 32px rgb(22 119 255 / 12%);
 }
 
-.dropArea :global(.ant-upload-drag) {
+/*
+ * The component library's styles load after this file, so these selectors have
+ * to be more specific than its own, not merely equal.
+ */
+.dropArea :global(.ant-upload-wrapper .ant-upload-drag) {
   border: 2px dashed var(--drop-border);
   border-radius: 16px;
   background: transparent;
 }
 
-.dropArea :global(.ant-upload-btn) {
+.dropArea :global(.ant-upload-wrapper .ant-upload-drag .ant-upload-btn) {
   padding: 40px 16px;
 }
 
@@ -186,7 +190,7 @@
 }
 
 /* Once there are results, give them the room */
-.compact :global(.ant-upload-btn) {
+.compact :global(.ant-upload-wrapper .ant-upload-drag .ant-upload-btn) {
   padding: 4px 16px;
 }
 
