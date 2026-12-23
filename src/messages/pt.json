@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "description": "Converta imagens para WebP, PNG, JPEG, AVIF e ICO no seu navegador. Os arquivos nunca são enviados."
+  },
+  "header": {
+    "title": "Conversor de imagens bem simples",
+    "tagline": "Converta para WebP, PNG, JPEG, AVIF ou ICO, direto no seu navegador.",
+    "privacy": "Suas imagens nunca saem do seu aparelho"
+  },
+  "theme": {
+    "label": "Tema de cores",
+    "system": "Tema do sistema",
+    "light": "Tema claro",
+    "dark": "Tema escuro"
+  },
+  "language": {
+    "label": "Idioma"
+  },
+  "drop": {
+    "title": "Arraste ou cole imagens aqui",
+    "choose": "Escolher imagens",
+    "formats": "WEBP, PNG, JPEG, AVIF, HEIC, GIF, BMP ou SVG"
+  },
+  "settings": {
+    "formats": "Formatos",
+    "quality": "Qualidade: {value}",
+    "note": "PNG e ICO ignoram. AVIF demora mais para ser criado. ICO é para favicons, até 256 px.",
+    "longestSide": "Lado maior",
+    "original": "Tamanho original",
+    "pixels": "{size} px"
+  },
+  "batch": {
+    "progress": "{done} de {total} convertidas",
+    "progressLabel": "Progresso do lote",
+    "cancel": "Cancelar lote",
+    "deferred": "As novas configurações serão aplicadas quando este lote terminar.",
+    "dontApply": "Não aplicar",
+    "dialogTitle": "Um lote ainda está sendo convertido",
+    "question": "Quando aplicar as novas configurações?",
+    "after": "Depois deste lote, e refazer tudo",
+    "waiting": "Só nas imagens em espera",
+    "restart": "Cancelar o lote e recomeçar agora",
+    "keep": "Manter as configurações atuais"
+  },
+  "actions": {
+    "downloadAllImages": "Baixar todas as imagens",
+    "clearAll": "Limpar tudo",
+    "confirmClear": "Remover todas as imagens?"
+  },
+  "card": {
+    "waiting": "Em espera",
+    "converting": "Convertendo",
+    "convert": "Converter",
+    "convertName": "Converter {name}",
+    "original": "original {size}",
+    "downloadAs": "Baixar {name} como {format} · {size}",
+    "downloadAll": "Baixar tudo",
+    "downloadAllName": "Baixar tudo: {name}",
+    "remove": "Remover",
+    "removeName": "Remover {name}",
+    "results": "Imagens convertidas"
+  },
+  "status": {
+    "converting": "Convertendo {pending} de {total} imagens",
+    "ready": "{count, plural, one {# imagem pronta para baixar} other {# imagens prontas para baixar}}"
+  },
+  "errors": {
+    "unsupported": "Tipo de arquivo não suportado: {name}",
+    "failed": "Não foi possível converter {name}"
+  },
+  "update": {
+    "title": "Há uma nova versão disponível",
+    "description": "Recarregar apaga as imagens adicionadas.",
+    "reload": "Recarregar"
+  },
+  "features": {
+    "label": "Recursos",
+    "privateTitle": "Privado",
+    "privateText": "Nada é enviado. Todo o trabalho acontece no seu aparelho.",
+    "offlineTitle": "Funciona offline",
+    "offlineText": "Depois da primeira visita, não é preciso conexão. Você pode instalar como aplicativo.",
+    "batchTitle": "Lotes inteiros",
+    "batchText": "Converta e redimensione várias imagens de uma vez e baixe tudo em um único ZIP."
+  },
+  "footer": {
+    "license": "Grátis e de código aberto (MIT)",
+    "source": "Ver no GitHub"
+  }
+}

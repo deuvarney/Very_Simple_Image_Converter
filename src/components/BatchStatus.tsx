@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import { Alert, Button, Modal, Progress } from "antd";
 import { isUnfinished, type Choice, type State } from "@/lib/conversionStore";
 import styles from "./converter.module.css";
@@ -14,6 +15,7 @@ export default function BatchStatus({
   onResolve: (choice: Choice) => void;
   onDropDeferred: () => void;
 }) {
+  const t = useTranslations("batch");
   const batch = conversions.filter((item) => item.inBatch);
   const done = batch.filter((item) => item.status === "done").length;
   const running = batch.some(isUnfinished);
@@ -22,15 +24,13 @@ export default function BatchStatus({
     <>
       {running && batch.length > 1 && (
         <div className={styles.batch}>
-          <span>
-            Converted {done} of {batch.length}
-          </span>
+          <span>{t("progress", { done, total: batch.length })}</span>
           <Progress
-            aria-label="Batch progress"
+            aria-label={t("progressLabel")}
             percent={Math.round((done / batch.length) * 100)}
             showInfo={false}
           />
-          <Button onClick={onCancel}>Cancel batch</Button>
+          <Button onClick={onCancel}>{t("cancel")}</Button>
         </div>
       )}
 
@@ -38,30 +38,30 @@ export default function BatchStatus({
         <Alert
           className={styles.notice}
           type="info"
-          title="Your new settings will apply when this batch finishes."
-          action={<Button onClick={onDropDeferred}>Don’t apply</Button>}
+          title={t("deferred")}
+          action={<Button onClick={onDropDeferred}>{t("dontApply")}</Button>}
         />
       )}
 
       <Modal
         open={proposed !== null}
-        title="A batch is still converting"
+        title={t("dialogTitle")}
         onCancel={() => onResolve("keep")}
         footer={null}
       >
-        <p>When should the new settings apply?</p>
+        <p>{t("question")}</p>
         <div className={styles.choices}>
           <Button type="primary" onClick={() => onResolve("after")}>
-            After this batch, then redo all
+            {t("after")}
           </Button>
           <Button onClick={() => onResolve("waiting")}>
-            Only to images still waiting
+            {t("waiting")}
           </Button>
           <Button danger onClick={() => onResolve("restart")}>
-            Cancel the batch and restart now
+            {t("restart")}
           </Button>
           <Button type="text" onClick={() => onResolve("keep")}>
-            Keep the current settings
+            {t("keep")}
           </Button>
         </div>
       </Modal>

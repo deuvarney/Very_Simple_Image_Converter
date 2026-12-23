@@ -1,8 +1,11 @@
+import { useTranslations } from "use-intl";
 import { LockOutlined } from "@ant-design/icons";
 import Image from "next/image";
 import styles from "./converter.module.css";
 
 export default function PageHeader() {
+  const t = useTranslations("header");
+
   return (
     <header className={styles.header}>
       <Image
@@ -12,10 +15,10 @@ export default function PageHeader() {
         height={72}
         unoptimized
       />
-      <h1>Very Simple Image Converter</h1>
-      <p>Convert to WebP, PNG, JPEG, AVIF or ICO, right in your browser.</p>
+      <h1>{t("title")}</h1>
+      <p>{t("tagline")}</p>
       <span className={styles.badge}>
-        <LockOutlined /> Your images never leave your device
+        <LockOutlined /> {t("privacy")}
       </span>
     </header>
   );

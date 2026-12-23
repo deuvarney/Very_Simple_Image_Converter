@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "description": "ブラウザ上で画像を WebP、PNG、JPEG、AVIF、ICO に変換します。ファイルはアップロードされません。"
+  },
+  "header": {
+    "title": "とてもシンプルな画像コンバーター",
+    "tagline": "ブラウザだけで WebP、PNG、JPEG、AVIF、ICO に変換できます。",
+    "privacy": "画像が端末の外に送られることはありません"
+  },
+  "theme": {
+    "label": "カラーテーマ",
+    "system": "システム設定に合わせる",
+    "light": "ライトテーマ",
+    "dark": "ダークテーマ"
+  },
+  "language": {
+    "label": "言語"
+  },
+  "drop": {
+    "title": "画像をドロップまたは貼り付け",
+    "choose": "画像を選択",
+    "formats": "WEBP、PNG、JPEG、AVIF、HEIC、GIF、BMP、SVG"
+  },
+  "settings": {
+    "formats": "形式",
+    "quality": "品質：{value}",
+    "note": "PNG と ICO には影響しません。AVIF は作成に時間がかかります。ICO はファビコン用（最大 256 px）です。",
+    "longestSide": "長辺",
+    "original": "元のサイズ",
+    "pixels": "{size} px"
+  },
+  "batch": {
+    "progress": "{total} 件中 {done} 件を変換済み",
+    "progressLabel": "一括変換の進行状況",
+    "cancel": "一括変換を中止",
+    "deferred": "新しい設定は、この一括変換の完了後に適用されます。",
+    "dontApply": "適用しない",
+    "dialogTitle": "一括変換がまだ実行中です",
+    "question": "新しい設定はいつ適用しますか？",
+    "after": "完了後にすべて変換し直す",
+    "waiting": "待機中の画像にだけ適用",
+    "restart": "中止して今すぐやり直す",
+    "keep": "現在の設定のままにする"
+  },
+  "actions": {
+    "downloadAllImages": "すべての画像をダウンロード",
+    "clearAll": "すべて消去",
+    "confirmClear": "すべての画像を削除しますか？"
+  },
+  "card": {
+    "waiting": "待機中",
+    "converting": "変換中",
+    "convert": "変換",
+    "convertName": "{name} を変換",
+    "original": "元のサイズ {size}",
+    "downloadAs": "{name} をダウンロード：{format} · {size}",
+    "downloadAll": "まとめてダウンロード",
+    "downloadAllName": "まとめてダウンロード：{name}",
+    "remove": "削除",
+    "removeName": "{name} を削除",
+    "results": "変換した画像"
+  },
+  "status": {
+    "converting": "{total} 枚中 {pending} 枚を変換中",
+    "ready": "{count, plural, other {# 枚の画像をダウンロードできます}}"
+  },
+  "errors": {
+    "unsupported": "対応していないファイル形式です：{name}",
+    "failed": "{name} を変換できませんでした"
+  },
+  "update": {
+    "title": "新しいバージョンがあります",
+    "description": "再読み込みすると、追加した画像は消去されます。",
+    "reload": "再読み込み"
+  },
+  "features": {
+    "label": "特長",
+    "privateTitle": "プライバシー保護",
+    "privateText": "何もアップロードしません。処理はすべてお使いの端末で行います。",
+    "offlineTitle": "オフライン対応",
+    "offlineText": "一度開けば通信は不要です。アプリとしてインストールもできます。",
+    "batchTitle": "まとめて処理",
+    "batchText": "複数の画像を一度に変換・リサイズし、ひとつの ZIP でダウンロードできます。"
+  },
+  "footer": {
+    "license": "無料のオープンソース（MIT）",
+    "source": "GitHub で見る"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "description": "अपने ब्राउज़र में तस्वीरों को WebP, PNG, JPEG, AVIF और ICO में बदलें। फ़ाइलें कभी अपलोड नहीं होतीं।"
+  },
+  "header": {
+    "title": "बहुत आसान इमेज कन्वर्टर",
+    "tagline": "सीधे अपने ब्राउज़र में WebP, PNG, JPEG, AVIF या ICO में बदलें।",
+    "privacy": "आपकी तस्वीरें आपके डिवाइस से बाहर नहीं जातीं"
+  },
+  "theme": {
+    "label": "रंग थीम",
+    "system": "सिस्टम थीम",
+    "light": "हल्की थीम",
+    "dark": "गहरी थीम"
+  },
+  "language": {
+    "label": "भाषा"
+  },
+  "drop": {
+    "title": "तस्वीरें यहाँ छोड़ें या चिपकाएँ",
+    "choose": "तस्वीरें चुनें",
+    "formats": "WEBP, PNG, JPEG, AVIF, HEIC, GIF, BMP या SVG"
+  },
+  "settings": {
+    "formats": "फ़ॉर्मैट",
+    "quality": "गुणवत्ता: {value}",
+    "note": "PNG और ICO पर लागू नहीं। AVIF बनने में ज़्यादा समय लेता है। ICO फ़ेविकॉन के लिए है, 256 px तक।",
+    "longestSide": "सबसे लंबी भुजा",
+    "original": "मूल आकार",
+    "pixels": "{size} px"
+  },
+  "batch": {
+    "progress": "{total} में से {done} बदली गईं",
+    "progressLabel": "बैच की प्रगति",
+    "cancel": "बैच रद्द करें",
+    "deferred": "इस बैच के पूरा होने पर नई सेटिंग लागू होंगी।",
+    "dontApply": "लागू न करें",
+    "dialogTitle": "एक बैच अभी बदला जा रहा है",
+    "question": "नई सेटिंग कब लागू हों?",
+    "after": "इस बैच के बाद, फिर सब दोबारा",
+    "waiting": "सिर्फ़ प्रतीक्षा वाली तस्वीरों पर",
+    "restart": "बैच रद्द करके अभी दोबारा शुरू करें",
+    "keep": "मौजूदा सेटिंग रखें"
+  },
+  "actions": {
+    "downloadAllImages": "सभी तस्वीरें डाउनलोड करें",
+    "clearAll": "सब हटाएँ",
+    "confirmClear": "क्या सभी तस्वीरें हटानी हैं?"
+  },
+  "card": {
+    "waiting": "प्रतीक्षा में",
+    "converting": "बदला जा रहा है",
+    "convert": "बदलें",
+    "convertName": "बदलें: {name}",
+    "original": "मूल {size}",
+    "downloadAs": "डाउनलोड करें: {name} · {format} · {size}",
+    "downloadAll": "सब डाउनलोड करें",
+    "downloadAllName": "सब डाउनलोड करें: {name}",
+    "remove": "हटाएँ",
+    "removeName": "हटाएँ: {name}",
+    "results": "बदली गई तस्वीरें"
+  },
+  "status": {
+    "converting": "{total} में से {pending} तस्वीरें बदली जा रही हैं",
+    "ready": "{count, plural, one {# तस्वीर डाउनलोड के लिए तैयार} other {# तस्वीरें डाउनलोड के लिए तैयार}}"
+  },
+  "errors": {
+    "unsupported": "यह फ़ाइल प्रकार समर्थित नहीं: {name}",
+    "failed": "{name} को बदला नहीं जा सका"
+  },
+  "update": {
+    "title": "नया संस्करण उपलब्ध है",
+    "description": "रीलोड करने पर जोड़ी गई तस्वीरें हट जाएँगी।",
+    "reload": "रीलोड करें"
+  },
+  "features": {
+    "label": "विशेषताएँ",
+    "privateTitle": "निजी",
+    "privateText": "कुछ भी अपलोड नहीं होता। सारा काम आपके ही डिवाइस पर होता है।",
+    "offlineTitle": "ऑफ़लाइन चलता है",
+    "offlineText": "पहली बार खोलने के बाद इंटरनेट की ज़रूरत नहीं। इसे ऐप की तरह इंस्टॉल कर सकते हैं।",
+    "batchTitle": "पूरे बैच",
+    "batchText": "एक साथ कई तस्वीरें बदलें और आकार घटाएँ, फिर एक ZIP में डाउनलोड करें।"
+  },
+  "footer": {
+    "license": "मुफ़्त और ओपन सोर्स (MIT)",
+    "source": "GitHub पर देखें"
+  }
+}

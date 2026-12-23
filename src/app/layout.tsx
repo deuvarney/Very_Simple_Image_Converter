@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import StyleRegistry from "@/components/StyleRegistry";
-import { THEME_SCRIPT } from "@/lib/theme";
+import { BOOT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin", "latin-ext", "cyrillic"] });
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH;
 
@@ -28,10 +28,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // The theme script changes <html> before React takes over
+    // The boot script changes <html> before React takes over
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
         {/* Puts component styles in the exported HTML */}
         <StyleRegistry>{children}</StyleRegistry>
       </body>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+import { IntlProvider, useTranslations } from "use-intl";
 import {
   DownloadOutlined,
   InboxOutlined,
@@ -12,34 +14,36 @@ import {
   Upload,
   theme,
 } from "antd";
+import { ANTD_LOCALES, MESSAGES } from "@/i18n";
 import type { Conversion } from "@/lib/conversionStore";
 import { downloadZip } from "@/lib/download";
 import { ACCEPT, FORMATS, isSupported, type Format } from "@/lib/formats";
+import { LANGUAGES } from "@/lib/languages";
 import BatchStatus from "./BatchStatus";
 import Features from "./Features";
+import LanguageSwitch from "./LanguageSwitch";
 import PageHeader from "./PageHeader";
 import ResultCard from "./ResultCard";
 import SettingsPanel from "./SettingsPanel";
 import ThemeSwitch from "./ThemeSwitch";
 import { useConversions } from "./useConversions";
+import { useHydrated } from "./useHydrated";
+import { useLanguage } from "./useLanguage";
 import { usePaste } from "./usePaste";
 import { useLaunchFiles, useServiceWorker } from "./usePwa";
 import { useTheme } from "./useTheme";
 import styles from "./converter.module.css";
 
-function Converter({
-  themeSwitch,
-}: {
-  themeSwitch: React.ReactNode;
-}) {
+function Converter({ switches }: { switches: React.ReactNode }) {
+  const t = useTranslations();
   const { message, notification } = App.useApp();
   const { conversions, settings, deferred, proposed, store } = useConversions(
-    (filename) => message.error(`Could not convert ${filename}`),
+    (name) => message.error(t("errors.failed", { name })),
   );
 
   function addFile(id: string, file: File) {
     if (isSupported(file)) store.add(id, file);
-    else message.error(`Unsupported file type: ${file.name}`);
+    else message.error(t("errors.unsupported", { name: file.name }));
   }
 
   useLaunchFiles((file) => addFile(crypto.randomUUID(), file));
@@ -47,11 +51,11 @@ function Converter({
   useServiceWorker((apply) =>
     notification.info({
       key: "update",
-      title: "A new version is available",
-      description: "Reloading clears the images you have added.",
+      title: t("update.title"),
+      description: t("update.description"),
       actions: (
         <Button type="primary" onClick={apply}>
-          Reload
+          {t("update.reload")}
         </Button>
       ),
       duration: false,
@@ -65,9 +69,11 @@ function Converter({
   const ready = pending === 0 && done > 0;
 
   let status = "";
-  if (pending) status = `Converting ${pending} of ${conversions.length} images`;
-  else if (done)
-    status = `${done} ${done === 1 ? "image" : "images"} ready to download`;
+  if (pending) {
+    status = t("status.converting", { pending, total: conversions.length });
+  } else if (done) {
+    status = t("status.ready", { count: done });
+  }
 
   // Removing a card must not drop keyboard focus back to the top of the page
   function removeAndKeepFocus(conversion: Conversion, index: number) {
@@ -94,7 +100,7 @@ function Converter({
 
   return (
     <main className={styles.page}>
-      {themeSwitch}
+      <div className={styles.switches}>{switches}</div>
       <PageHeader />
 
       {/* Read out by screen readers when it changes */}
@@ -118,10 +124,10 @@ function Converter({
           <p className="ant-upload-drag-icon">
             <InboxOutlined />
           </p>
-          <p className="ant-upload-text">Drop or paste images here</p>
+          <p className="ant-upload-text">{t("drop.title")}</p>
           {/* Styled as a button; the whole area is already the control */}
-          <span className={styles.choose}>Choose images</span>
-          <p className="ant-upload-hint">WEBP, PNG, JPEG, AVIF, HEIC, GIF, BMP or SVG</p>
+          <span className={styles.choose}>{t("drop.choose")}</span>
+          <p className="ant-upload-hint">{t("drop.formats")}</p>
         </Upload.Dragger>
       </div>
 
@@ -142,8 +148,8 @@ function Converter({
 
       {conversions.length > 1 && (
         <div className={styles.toolbar}>
-          <Popconfirm title="Remove every image?" onConfirm={store.clear}>
-            <Button>Clear all</Button>
+          <Popconfirm title={t("actions.confirmClear")} onConfirm={store.clear}>
+            <Button>{t("actions.clearAll")}</Button>
           </Popconfirm>
           <Button
             type="primary"
@@ -151,12 +157,12 @@ function Converter({
             disabled={!ready}
             onClick={downloadEverything}
           >
-            Download all images
+            {t("actions.downloadAllImages")}
           </Button>
         </div>
       )}
 
-      <ul className={styles.results} aria-label="Converted images">
+      <ul className={styles.results} aria-label={t("card.results")}>
         {conversions.map((conversion, index) => (
           <ResultCard
             key={conversion.id}
@@ -170,47 +176,88 @@ function Converter({
       {conversions.length === 0 && <Features />}
 
       <footer className={styles.footer}>
-        Free and open source (MIT) ·{" "}
+        {t("footer.license")} ·{" "}
         <a href="https://github.com/deuvarney/Very_Simple_Image_Converter">
-          View on GitHub
+          {t("footer.source")}
         </a>
       </footer>
     </main>
   );
 }
 
+/** Keeps the tab title and description in the chosen language. */
+function PageText() {
+  const t = useTranslations();
+  const title = t("header.title");
+  const description = t("meta.description");
+
+  useEffect(() => {
+    document.title = title;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", description);
+  }, [title, description]);
+
+  return null;
+}
+
 export default function ImageConverter() {
   const { preference, isDark, setPreference } = useTheme();
+  const { language, setLanguage } = useLanguage();
+  const { locale, dir } = LANGUAGES[language];
+  const hydrated = useHydrated();
+
+  useEffect(() => {
+    // Until then these still hold the defaults used by the exported HTML
+    if (!hydrated) return;
+    const root = document.documentElement;
+    root.dataset.theme = isDark ? "dark" : "light";
+    root.lang = locale;
+    root.dir = dir;
+    delete root.dataset.pending;
+  }, [hydrated, isDark, locale, dir]);
 
   return (
-    <ConfigProvider
-      theme={{
-        algorithm: isDark ? theme.darkAlgorithm : theme.defaultAlgorithm,
-        // The default blue is too light for white button text (4.1:1)
-        // Likewise for the red text on the Remove buttons
-        token: {
-          colorPrimary: "#0958d9",
-          colorError: isDark ? "#ff7875" : "#cf1322",
-        },
-        // The dark algorithm leaves the slider barely visible
-        components: isDark
-          ? {
-              Slider: {
-                trackBg: "#4096ff",
-                trackHoverBg: "#69b1ff",
-                handleColor: "#4096ff",
-              },
-            }
-          : undefined,
-      }}
+    <IntlProvider
+      locale={locale}
+      messages={MESSAGES[language]}
+      timeZone="UTC"
     >
-      <App>
-        <Converter
-          themeSwitch={
-            <ThemeSwitch value={preference} onChange={setPreference} />
-          }
-        />
-      </App>
-    </ConfigProvider>
+      <ConfigProvider
+        locale={ANTD_LOCALES[language]}
+        direction={dir}
+        theme={{
+          algorithm: isDark ? theme.darkAlgorithm : theme.defaultAlgorithm,
+          // The default blue is too light for white button text (4.1:1)
+          // Likewise for the red text on the Remove buttons
+          token: {
+            colorPrimary: "#0958d9",
+            colorError: isDark ? "#ff7875" : "#cf1322",
+          },
+          // The dark algorithm leaves the slider barely visible
+          components: isDark
+            ? {
+                Slider: {
+                  trackBg: "#4096ff",
+                  trackHoverBg: "#69b1ff",
+                  handleColor: "#4096ff",
+                },
+              }
+            : undefined,
+        }}
+      >
+        <App>
+          <PageText />
+          <Converter
+            switches={
+              <>
+                <LanguageSwitch value={language} onChange={setLanguage} />
+                <ThemeSwitch value={preference} onChange={setPreference} />
+              </>
+            }
+          />
+        </App>
+      </ConfigProvider>
+    </IntlProvider>
   );
 }
