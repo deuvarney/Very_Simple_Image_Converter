@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { THEME_KEY, type ThemePreference } from "@/lib/theme";
 
 const DARK_QUERY = "(prefers-color-scheme: dark)";
@@ -56,11 +56,6 @@ export function useTheme() {
     },
     () => false,
   );
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = isDark ? "dark" : "light";
-    delete document.documentElement.dataset.pending;
-  }, [isDark]);
 
   return { preference, isDark, setPreference };
 }

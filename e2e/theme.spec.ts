@@ -27,16 +27,19 @@ for (const colorScheme of ["light", "dark"] as const) {
   }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     await page.goto("./");
-    const scan = () => new AxeBuilder({ page }).analyze();
+    const scan = async () =>
+      (await new AxeBuilder({ page }).analyze()).violations;
     // Dark pages stay hidden for a moment while the app starts
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    expect((await scan()).violations).toEqual([]);
+    // Retried, because a scan made during a fade-in reports low contrast
+    await expect.poll(scan).toEqual([]);
 
     await upload(page, await image(page, "one.png"));
     await upload(page, await image(page, "two.png"));
     await expect(
       page.getByRole("button", { name: /Download all images/ }),
     ).toBeEnabled();
-    expect((await scan()).violations).toEqual([]);
+    // Retried, because a scan made during a fade-in reports low contrast
+    await expect.poll(scan).toEqual([]);
   });
 }

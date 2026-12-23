@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "description": "Bilder im Browser in WebP, PNG, JPEG, AVIF und ICO umwandeln. Dateien werden nie hochgeladen."
+  },
+  "header": {
+    "title": "Sehr einfacher Bildkonverter",
+    "tagline": "Direkt im Browser in WebP, PNG, JPEG, AVIF oder ICO umwandeln.",
+    "privacy": "Deine Bilder verlassen nie dein Gerät"
+  },
+  "theme": {
+    "label": "Farbschema",
+    "system": "Systemdesign",
+    "light": "Helles Design",
+    "dark": "Dunkles Design"
+  },
+  "language": {
+    "label": "Sprache"
+  },
+  "drop": {
+    "title": "Bilder hier ablegen oder einfügen",
+    "choose": "Bilder auswählen",
+    "formats": "WEBP, PNG, JPEG, AVIF, HEIC, GIF, BMP oder SVG"
+  },
+  "settings": {
+    "formats": "Formate",
+    "quality": "Qualität: {value}",
+    "note": "Gilt nicht für PNG und ICO. AVIF dauert länger. ICO ist für Favicons, bis 256 px.",
+    "longestSide": "Längste Seite",
+    "original": "Originalgröße",
+    "pixels": "{size} px"
+  },
+  "batch": {
+    "progress": "{done} von {total} umgewandelt",
+    "progressLabel": "Fortschritt des Stapels",
+    "cancel": "Stapel abbrechen",
+    "deferred": "Die neuen Einstellungen gelten, sobald dieser Stapel fertig ist.",
+    "dontApply": "Nicht anwenden",
+    "dialogTitle": "Ein Stapel wird noch umgewandelt",
+    "question": "Wann sollen die neuen Einstellungen gelten?",
+    "after": "Nach diesem Stapel, dann alles neu",
+    "waiting": "Nur für wartende Bilder",
+    "restart": "Stapel abbrechen und neu starten",
+    "keep": "Aktuelle Einstellungen behalten"
+  },
+  "actions": {
+    "downloadAllImages": "Alle Bilder herunterladen",
+    "clearAll": "Alle entfernen",
+    "confirmClear": "Wirklich alle Bilder entfernen?"
+  },
+  "card": {
+    "waiting": "Wartet",
+    "converting": "Wird umgewandelt",
+    "convert": "Umwandeln",
+    "convertName": "Umwandeln: {name}",
+    "original": "Original {size}",
+    "downloadAs": "{name} herunterladen als {format} · {size}",
+    "downloadAll": "Alle herunterladen",
+    "downloadAllName": "Alle herunterladen: {name}",
+    "remove": "Entfernen",
+    "removeName": "Entfernen: {name}",
+    "results": "Umgewandelte Bilder"
+  },
+  "status": {
+    "converting": "{pending} von {total} Bildern werden umgewandelt",
+    "ready": "{count, plural, one {# Bild bereit zum Herunterladen} other {# Bilder bereit zum Herunterladen}}"
+  },
+  "errors": {
+    "unsupported": "Nicht unterstützter Dateityp: {name}",
+    "failed": "{name} konnte nicht umgewandelt werden"
+  },
+  "update": {
+    "title": "Eine neue Version ist verfügbar",
+    "description": "Beim Neuladen werden die hinzugefügten Bilder entfernt.",
+    "reload": "Neu laden"
+  },
+  "features": {
+    "label": "Funktionen",
+    "privateTitle": "Privat",
+    "privateText": "Nichts wird hochgeladen. Alles passiert auf deinem eigenen Gerät.",
+    "offlineTitle": "Funktioniert offline",
+    "offlineText": "Nach dem ersten Besuch ist keine Verbindung nötig. Du kannst es als App installieren.",
+    "batchTitle": "Ganze Stapel",
+    "batchText": "Viele Bilder auf einmal umwandeln und skalieren und als eine ZIP-Datei herunterladen."
+  },
+  "footer": {
+    "license": "Kostenlos und quelloffen (MIT)",
+    "source": "Auf GitHub ansehen"
+  }
+}

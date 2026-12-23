@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "description": "在浏览器中将图片转换为 WebP、PNG、JPEG、AVIF 和 ICO。文件绝不会上传。"
+  },
+  "header": {
+    "title": "极简图片转换器",
+    "tagline": "直接在浏览器中转换为 WebP、PNG、JPEG、AVIF 或 ICO。",
+    "privacy": "您的图片绝不会离开您的设备"
+  },
+  "theme": {
+    "label": "颜色主题",
+    "system": "跟随系统",
+    "light": "浅色主题",
+    "dark": "深色主题"
+  },
+  "language": {
+    "label": "语言"
+  },
+  "drop": {
+    "title": "将图片拖放或粘贴到此处",
+    "choose": "选择图片",
+    "formats": "WEBP、PNG、JPEG、AVIF、HEIC、GIF、BMP 或 SVG"
+  },
+  "settings": {
+    "formats": "格式",
+    "quality": "质量：{value}",
+    "note": "对 PNG 和 ICO 无效。AVIF 生成较慢。ICO 用于网站图标，最大 256 px。",
+    "longestSide": "最长边",
+    "original": "原始尺寸",
+    "pixels": "{size} px"
+  },
+  "batch": {
+    "progress": "已转换 {done}/{total}",
+    "progressLabel": "批量进度",
+    "cancel": "取消批量任务",
+    "deferred": "新设置将在本批任务完成后生效。",
+    "dontApply": "不应用",
+    "dialogTitle": "仍有一批图片正在转换",
+    "question": "新设置应何时生效？",
+    "after": "本批完成后，全部重新转换",
+    "waiting": "仅用于仍在等待的图片",
+    "restart": "取消本批并立即重新开始",
+    "keep": "保留当前设置"
+  },
+  "actions": {
+    "downloadAllImages": "下载全部图片",
+    "clearAll": "全部清除",
+    "confirmClear": "要移除所有图片吗？"
+  },
+  "card": {
+    "waiting": "等待中",
+    "converting": "转换中",
+    "convert": "转换",
+    "convertName": "转换 {name}",
+    "original": "原图 {size}",
+    "downloadAs": "下载 {name}：{format} · {size}",
+    "downloadAll": "全部下载",
+    "downloadAllName": "全部下载：{name}",
+    "remove": "移除",
+    "removeName": "移除 {name}",
+    "results": "已转换的图片"
+  },
+  "status": {
+    "converting": "正在转换 {pending}/{total} 张图片",
+    "ready": "{count, plural, other {# 张图片可下载}}"
+  },
+  "errors": {
+    "unsupported": "不支持的文件类型：{name}",
+    "failed": "无法转换 {name}"
+  },
+  "update": {
+    "title": "有新版本可用",
+    "description": "重新加载将清除已添加的图片。",
+    "reload": "重新加载"
+  },
+  "features": {
+    "label": "功能特点",
+    "privateTitle": "保护隐私",
+    "privateText": "不上传任何内容，所有处理都在您自己的设备上完成。",
+    "offlineTitle": "离线可用",
+    "offlineText": "首次访问后无需联网，还可以安装为应用。",
+    "batchTitle": "批量处理",
+    "batchText": "一次转换并缩放多张图片，打包为一个 ZIP 下载。"
+  },
+  "footer": {
+    "license": "免费开源（MIT）",
+    "source": "在 GitHub 上查看"
+  }
+}

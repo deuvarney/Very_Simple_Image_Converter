@@ -1,9 +1,10 @@
+import { useTranslations } from "use-intl";
 import { DeleteOutlined, DownloadOutlined } from "@ant-design/icons";
 import { Button, Card, Image, Spin } from "antd";
 import { download, downloadZip } from "@/lib/download";
 import { ALL_FORMATS, FORMATS, type Format } from "@/lib/formats";
-import { formatBytes } from "@/lib/names";
 import type { Conversion } from "@/lib/conversionStore";
+import { useBytes } from "./useBytes";
 import styles from "./converter.module.css";
 
 export default function ResultCard({
@@ -15,6 +16,8 @@ export default function ResultCard({
   onRemove: () => void;
   onRetry: () => void;
 }) {
+  const t = useTranslations("card");
+  const formatBytes = useBytes();
   const { name, outputs, width, height, file, status } = conversion;
   const available = ALL_FORMATS.filter((format) => outputs?.[format]);
   const preview = available.length ? outputs![available[0]]!.url : undefined;
@@ -27,21 +30,30 @@ export default function ResultCard({
           {preview ? (
             <Image src={preview} alt={name} className={styles.thumbnail} />
           ) : status === "cancelled" ? (
-            <Button onClick={onRetry} aria-label={`Convert ${name}`}>
-              Convert
+            <Button onClick={onRetry} aria-label={t("convertName", { name })}>
+              {t("convert")}
             </Button>
           ) : (
             <Spin
-              description={status === "queued" ? "Waiting" : "Converting"}
+              description={t(status === "queued" ? "waiting" : "converting")}
             />
           )}
         </div>
         <h2 className={styles.name} title={name}>
-          {name}
+          {/* Isolated, so a name in another script keeps its own order */}
+          <bdi>{name}</bdi>
         </h2>
         <p className={styles.meta}>
-          {width ? `${width} × ${height} · ` : ""}
-          original {formatBytes(file.size)}
+          {width ? (
+            <>
+              {/* Width comes first even in right-to-left text */}
+              <bdi dir="ltr">
+                {width} × {height}
+              </bdi>{" "}
+              ·{" "}
+            </>
+          ) : null}
+          {t("original", { size: formatBytes(file.size) })}
         </p>
         <div className={styles.formats}>
           {available.map((format) => (
@@ -50,7 +62,11 @@ export default function ResultCard({
               block
               icon={<DownloadOutlined />}
               // The name has to contain the visible text, for voice control
-              aria-label={`Download ${name} as ${FORMATS[format].label} · ${formatBytes(outputs![format]!.blob.size)}`}
+              aria-label={t("downloadAs", {
+                name,
+                format: FORMATS[format].label,
+                size: formatBytes(outputs![format]!.blob.size),
+              })}
               onClick={() => download(outputs![format]!.blob, filename(format))}
             >
               {FORMATS[format].label} · {formatBytes(outputs![format]!.blob.size)}
@@ -61,7 +77,7 @@ export default function ResultCard({
           <Button
             type="primary"
             disabled={!available.length}
-            aria-label={`Download all formats of ${name}`}
+            aria-label={t("downloadAllName", { name })}
             onClick={() =>
               downloadZip(
                 available.map((format) => ({
@@ -72,16 +88,16 @@ export default function ResultCard({
               )
             }
           >
-            Download all
+            {t("downloadAll")}
           </Button>
           <Button
             danger
             icon={<DeleteOutlined />}
-            aria-label={`Remove ${name}`}
+            aria-label={t("removeName", { name })}
             data-remove
             onClick={onRemove}
           >
-            Remove
+            {t("remove")}
           </Button>
         </div>
       </Card>

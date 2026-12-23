@@ -207,9 +207,25 @@
   }
 }
 
-.themeSwitch {
-  align-self: flex-end;
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 8px;
+}
+
+.languageSwitch {
+  min-width: 150px;
+}
+
+/* Tight letter spacing breaks up joined scripts */
+.header h1:lang(ar),
+.header h1:lang(hi),
+.header h1:lang(zh),
+.header h1:lang(ja) {
+  letter-spacing: normal;
 }
 
 .dropArea.dropArea :global(.ant-upload-drag p.ant-upload-hint) {

@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "description": "حوّل الصور إلى WebP وPNG وJPEG وAVIF وICO داخل متصفحك. لا تُرفع الملفات أبدًا."
+  },
+  "header": {
+    "title": "محوّل صور بسيط جدًا",
+    "tagline": "حوّل إلى WebP أو PNG أو JPEG أو AVIF أو ICO مباشرةً في متصفحك.",
+    "privacy": "صورك لا تغادر جهازك أبدًا"
+  },
+  "theme": {
+    "label": "سمة الألوان",
+    "system": "سمة النظام",
+    "light": "سمة فاتحة",
+    "dark": "سمة داكنة"
+  },
+  "language": {
+    "label": "اللغة"
+  },
+  "drop": {
+    "title": "أفلِت الصور أو الصقها هنا",
+    "choose": "اختر الصور",
+    "formats": "WEBP أو PNG أو JPEG أو AVIF أو HEIC أو GIF أو BMP أو SVG"
+  },
+  "settings": {
+    "formats": "الصيغ",
+    "quality": "الجودة: {value}",
+    "note": "لا تؤثر على PNG وICO. إنشاء AVIF أبطأ. صيغة ICO لأيقونات المواقع، حتى 256 بكسل.",
+    "longestSide": "الضلع الأطول",
+    "original": "الحجم الأصلي",
+    "pixels": "{size} بكسل"
+  },
+  "batch": {
+    "progress": "تم تحويل {done} من {total}",
+    "progressLabel": "تقدّم الدفعة",
+    "cancel": "إلغاء الدفعة",
+    "deferred": "ستُطبَّق الإعدادات الجديدة عند انتهاء هذه الدفعة.",
+    "dontApply": "عدم التطبيق",
+    "dialogTitle": "لا تزال دفعة قيد التحويل",
+    "question": "متى تُطبَّق الإعدادات الجديدة؟",
+    "after": "بعد هذه الدفعة، ثم إعادة الكل",
+    "waiting": "على الصور المنتظرة فقط",
+    "restart": "إلغاء الدفعة والبدء من جديد الآن",
+    "keep": "الإبقاء على الإعدادات الحالية"
+  },
+  "actions": {
+    "downloadAllImages": "تنزيل كل الصور",
+    "clearAll": "مسح الكل",
+    "confirmClear": "هل تريد إزالة كل الصور؟"
+  },
+  "card": {
+    "waiting": "في الانتظار",
+    "converting": "قيد التحويل",
+    "convert": "تحويل",
+    "convertName": "تحويل {name}",
+    "original": "الأصل {size}",
+    "downloadAs": "تنزيل {name} بصيغة {format} · {size}",
+    "downloadAll": "تنزيل الكل",
+    "downloadAllName": "تنزيل الكل: {name}",
+    "remove": "إزالة",
+    "removeName": "إزالة {name}",
+    "results": "الصور المحوّلة"
+  },
+  "status": {
+    "converting": "جارٍ تحويل {pending} من {total} من الصور",
+    "ready": "{count, plural, zero {لا توجد صور جاهزة} one {صورة واحدة جاهزة للتنزيل} two {صورتان جاهزتان للتنزيل} few {# صور جاهزة للتنزيل} many {# صورة جاهزة للتنزيل} other {# صورة جاهزة للتنزيل}}"
+  },
+  "errors": {
+    "unsupported": "نوع ملف غير مدعوم: {name}",
+    "failed": "تعذّر تحويل {name}"
+  },
+  "update": {
+    "title": "يتوفر إصدار جديد",
+    "description": "ستؤدي إعادة التحميل إلى مسح الصور المضافة.",
+    "reload": "إعادة التحميل"
+  },
+  "features": {
+    "label": "المزايا",
+    "privateTitle": "خصوصية",
+    "privateText": "لا يُرفع أي شيء. كل العمل يتم على جهازك.",
+    "offlineTitle": "يعمل دون اتصال",
+    "offlineText": "بعد زيارتك الأولى لا حاجة إلى الإنترنت، ويمكنك تثبيته كتطبيق.",
+    "batchTitle": "دفعات كاملة",
+    "batchText": "حوّل صورًا كثيرة وغيّر حجمها دفعة واحدة، ثم نزّلها في ملف ZIP واحد."
+  },
+  "footer": {
+    "license": "مجاني ومفتوح المصدر (MIT)",
+    "source": "عرض على GitHub"
+  }
+}

@@ -1,0 +1,89 @@
+import { readdirSync, readFileSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import { LANGUAGE_CODES, LANGUAGES } from "../src/lib/languages";
+import { image, upload } from "./helpers";
+
+const messages = (code: string) =>
+  JSON.parse(readFileSync(`src/messages/${code}.json`, "utf8")) as Record<
+    string,
+    Record<string, string>
+  >;
+
+/** "group.name" → the {placeholders} it uses. */
+const shape = (code: string) =>
+  Object.fromEntries(
+    Object.entries(messages(code)).flatMap(([group, entries]) =>
+      Object.entries(entries).map(([name, text]) => [
+        `${group}.${name}`,
+        [...new Set([...text.matchAll(/\{(\w+)[,}]/g)].map((m) => m[1]))].sort(),
+      ]),
+    ),
+  );
+
+test("every language has the same messages and placeholders", () => {
+  expect(readdirSync("src/messages").sort()).toEqual(
+    LANGUAGE_CODES.map((code) => `${code}.json`).sort(),
+  );
+  for (const code of LANGUAGE_CODES) {
+    expect(shape(code), code).toEqual(shape("en"));
+  }
+});
+
+for (const code of LANGUAGE_CODES) {
+  test(`fits a phone screen and labels buttons properly in ${code}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(`./?lang=${code}`);
+    const { header, card } = messages(code);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      header.title,
+    );
+    await expect(page.locator("html")).toHaveAttribute(
+      "dir",
+      LANGUAGES[code].dir,
+    );
+    await upload(page, await image(page, "a.png"), await image(page, "b.png"));
+    await expect(
+      page.getByRole("button", { name: card.removeName.replace("{name}", "b") }),
+    ).toBeVisible();
+    await expect(page.locator(".ant-spin")).toHaveCount(0);
+
+    const width = await page.evaluate(
+      () => document.documentElement.scrollWidth,
+    );
+    expect(width).toBeLessThanOrEqual(360);
+    // Retried, because a scan made during a fade-in reports low contrast
+    await expect
+      .poll(async () => (await new AxeBuilder({ page }).analyze()).violations)
+      .toEqual([]);
+  });
+}
+
+test("switches language without losing images, and remembers it", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await upload(page, await image(page, "dot.png"));
+
+  await page.getByRole("combobox", { name: "Language" }).click();
+  await page.getByTitle("العربية").click();
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page).toHaveTitle(messages("ar").header.title);
+  await expect(page.getByRole("heading", { name: "dot" })).toBeVisible();
+
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+});
+
+test.describe("with a French browser", () => {
+  test.use({ locale: "fr-CA" });
+
+  test("starts in French", async ({ page }) => {
+    await page.goto("./");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      messages("fr").header.title,
+    );
+  });
+});

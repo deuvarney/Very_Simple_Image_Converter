@@ -1,15 +1,10 @@
+import { useTranslations } from "use-intl";
 import { Card, Checkbox, Select, Slider } from "antd";
 import { useState } from "react";
 import { ALL_FORMATS, FORMATS, type Settings } from "@/lib/formats";
 import styles from "./converter.module.css";
 
-const SIZES = [
-  { value: 0, label: "Original size" },
-  ...[3840, 1920, 1280, 640].map((size) => ({
-    value: size,
-    label: `${size} px`,
-  })),
-];
+const SIZES = [3840, 1920, 1280, 640];
 
 export default function SettingsPanel({
   settings,
@@ -18,6 +13,7 @@ export default function SettingsPanel({
   settings: Settings;
   onChange: (changes: Partial<Settings>) => void;
 }) {
+  const t = useTranslations("settings");
   // Follow the slider while dragging, but only convert once it is released
   const [quality, setQuality] = useState(settings.quality);
   const [seen, setSeen] = useState(settings.quality);
@@ -29,7 +25,7 @@ export default function SettingsPanel({
   return (
     <Card size="small" className={styles.settings}>
       <fieldset>
-        <legend>Formats</legend>
+        <legend>{t("formats")}</legend>
         <Checkbox.Group
           value={settings.formats}
           options={ALL_FORMATS.map((format) => ({
@@ -43,7 +39,7 @@ export default function SettingsPanel({
         />
       </fieldset>
       <div>
-        <span id="quality-label">Quality: {quality}</span>
+        <span id="quality-label">{t("quality", { value: quality })}</span>
         <Slider
           ariaLabelledByForHandle="quality-label"
           min={10}
@@ -54,18 +50,21 @@ export default function SettingsPanel({
             if (value !== settings.quality) onChange({ quality: value });
           }}
         />
-        <small>
-          PNG and ICO ignore this. AVIF is slower to create. ICO is for
-          favicons, up to 256 px.
-        </small>
+        <small>{t("note")}</small>
       </div>
       <div>
-        <label htmlFor="max-side">Longest side</label>
+        <label htmlFor="max-side">{t("longestSide")}</label>
         <Select
           id="max-side"
           className={styles.select}
           value={settings.maxSide}
-          options={SIZES}
+          options={[
+            { value: 0, label: t("original") },
+            ...SIZES.map((size) => ({
+              value: size,
+              label: t("pixels", { size: String(size) }),
+            })),
+          ]}
           onChange={(maxSide) => onChange({ maxSide })}
         />
       </div>

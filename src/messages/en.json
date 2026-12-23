@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "description": "Convert images to WebP, PNG, JPEG, AVIF and ICO in your browser. Files are never uploaded."
+  },
+  "header": {
+    "title": "Very Simple Image Converter",
+    "tagline": "Convert to WebP, PNG, JPEG, AVIF or ICO, right in your browser.",
+    "privacy": "Your images never leave your device"
+  },
+  "theme": {
+    "label": "Color theme",
+    "system": "System theme",
+    "light": "Light theme",
+    "dark": "Dark theme"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "drop": {
+    "title": "Drop or paste images here",
+    "choose": "Choose images",
+    "formats": "WEBP, PNG, JPEG, AVIF, HEIC, GIF, BMP or SVG"
+  },
+  "settings": {
+    "formats": "Formats",
+    "quality": "Quality: {value}",
+    "note": "PNG and ICO ignore this. AVIF is slower to create. ICO is for favicons, up to 256 px.",
+    "longestSide": "Longest side",
+    "original": "Original size",
+    "pixels": "{size} px"
+  },
+  "batch": {
+    "progress": "Converted {done} of {total}",
+    "progressLabel": "Batch progress",
+    "cancel": "Cancel batch",
+    "deferred": "Your new settings will apply when this batch finishes.",
+    "dontApply": "Don’t apply",
+    "dialogTitle": "A batch is still converting",
+    "question": "When should the new settings apply?",
+    "after": "After this batch, then redo all",
+    "waiting": "Only to images still waiting",
+    "restart": "Cancel the batch and restart now",
+    "keep": "Keep the current settings"
+  },
+  "actions": {
+    "downloadAllImages": "Download all images",
+    "clearAll": "Clear all",
+    "confirmClear": "Remove every image?"
+  },
+  "card": {
+    "waiting": "Waiting",
+    "converting": "Converting",
+    "convert": "Convert",
+    "convertName": "Convert {name}",
+    "original": "original {size}",
+    "downloadAs": "Download {name} as {format} · {size}",
+    "downloadAll": "Download all",
+    "downloadAllName": "Download all formats of {name}",
+    "remove": "Remove",
+    "removeName": "Remove {name}",
+    "results": "Converted images"
+  },
+  "status": {
+    "converting": "Converting {pending} of {total} images",
+    "ready": "{count, plural, one {# image ready to download} other {# images ready to download}}"
+  },
+  "errors": {
+    "unsupported": "Unsupported file type: {name}",
+    "failed": "Could not convert {name}"
+  },
+  "update": {
+    "title": "A new version is available",
+    "description": "Reloading clears the images you have added.",
+    "reload": "Reload"
+  },
+  "features": {
+    "label": "Features",
+    "privateTitle": "Private",
+    "privateText": "Nothing is uploaded. All the work happens on your own device.",
+    "offlineTitle": "Works offline",
+    "offlineText": "After your first visit, no connection is needed. You can install it as an app.",
+    "batchTitle": "Whole batches",
+    "batchText": "Convert and resize many images at once, then download them as one ZIP."
+  },
+  "footer": {
+    "license": "Free and open source (MIT)",
+    "source": "View on GitHub"
+  }
+}

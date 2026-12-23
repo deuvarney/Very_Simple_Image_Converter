@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
   FileZipOutlined,
   SafetyCertificateOutlined,
@@ -6,31 +7,21 @@ import {
 import styles from "./converter.module.css";
 
 const FEATURES = [
-  {
-    icon: <SafetyCertificateOutlined />,
-    title: "Private",
-    text: "Nothing is uploaded. All the work happens on your own device.",
-  },
-  {
-    icon: <ThunderboltOutlined />,
-    title: "Works offline",
-    text: "After your first visit, no connection is needed. You can install it as an app.",
-  },
-  {
-    icon: <FileZipOutlined />,
-    title: "Whole batches",
-    text: "Convert and resize many images at once, then download them as one ZIP.",
-  },
-];
+  { key: "private", icon: <SafetyCertificateOutlined /> },
+  { key: "offline", icon: <ThunderboltOutlined /> },
+  { key: "batch", icon: <FileZipOutlined /> },
+] as const;
 
 export default function Features() {
+  const t = useTranslations("features");
+
   return (
-    <ul className={styles.features} aria-label="Features">
-      {FEATURES.map(({ icon, title, text }) => (
-        <li key={title}>
+    <ul className={styles.features} aria-label={t("label")}>
+      {FEATURES.map(({ key, icon }) => (
+        <li key={key}>
           <span className={styles.featureIcon}>{icon}</span>
-          <h2>{title}</h2>
-          <p>{text}</p>
+          <h2>{t(`${key}Title`)}</h2>
+          <p>{t(`${key}Text`)}</p>
         </li>
       ))}
     </ul>
