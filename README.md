@@ -9,6 +9,7 @@ A small web app that converts images to WebP, PNG, JPEG and AVIF. Conversion hap
 - Accepts WebP, PNG, JPEG, AVIF and HEIC input, one file or many at once
 - Converts to WebP, PNG and JPEG by default, with AVIF as an option
 - Quality and maximum size settings
+- Light and dark themes, following your system unless you choose one
 - Downloads one format, all formats of an image, or everything as a ZIP
 
 ## Offline and installing

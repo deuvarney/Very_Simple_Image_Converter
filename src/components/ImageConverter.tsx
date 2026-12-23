@@ -4,18 +4,24 @@ import {
   DownloadOutlined,
   InboxOutlined,
 } from "@ant-design/icons";
-import { App, Button, Upload } from "antd";
+import { App, Button, ConfigProvider, Upload, theme } from "antd";
 import { downloadZip } from "@/lib/download";
 import { ACCEPT, FORMATS, isSupported, type Format } from "@/lib/formats";
 import Features from "./Features";
 import PageHeader from "./PageHeader";
 import ResultCard from "./ResultCard";
 import SettingsPanel from "./SettingsPanel";
+import ThemeSwitch from "./ThemeSwitch";
 import { useConversions } from "./useConversions";
 import { useLaunchFiles, useServiceWorker } from "./usePwa";
+import { useTheme } from "./useTheme";
 import styles from "./converter.module.css";
 
-function Converter() {
+function Converter({
+  themeSwitch,
+}: {
+  themeSwitch: React.ReactNode;
+}) {
   const { message, notification } = App.useApp();
   const { conversions, settings, add, remove, changeSettings } = useConversions(
     (filename) => message.error(`Could not convert ${filename}`),
@@ -56,6 +62,7 @@ function Converter() {
 
   return (
     <main className={styles.page}>
+      {themeSwitch}
       <PageHeader />
 
       <div
@@ -118,9 +125,37 @@ function Converter() {
 }
 
 export default function ImageConverter() {
+  const { preference, isDark, setPreference } = useTheme();
+
   return (
-    <App>
-      <Converter />
-    </App>
+    <ConfigProvider
+      theme={{
+        algorithm: isDark ? theme.darkAlgorithm : theme.defaultAlgorithm,
+        // The default blue is too light for white button text (4.1:1)
+        // Likewise for the red text on the Remove buttons
+        token: {
+          colorPrimary: "#0958d9",
+          colorError: isDark ? "#ff7875" : "#cf1322",
+        },
+        // The dark algorithm leaves the slider barely visible
+        components: isDark
+          ? {
+              Slider: {
+                trackBg: "#4096ff",
+                trackHoverBg: "#69b1ff",
+                handleColor: "#4096ff",
+              },
+            }
+          : undefined,
+      }}
+    >
+      <App>
+        <Converter
+          themeSwitch={
+            <ThemeSwitch value={preference} onChange={setPreference} />
+          }
+        />
+      </App>
+    </ConfigProvider>
   );
 }
