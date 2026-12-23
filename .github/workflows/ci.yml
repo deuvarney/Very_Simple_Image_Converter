@@ -3,6 +3,8 @@ name: CI
 on:
   pull_request:
     branches: ["main"]
+  # The deploy workflow runs the same checks before publishing
+  workflow_call:
 
 permissions:
   contents: read
@@ -33,6 +35,9 @@ jobs:
       - name: Type check
         run: yarn typecheck
 
+      - name: Unit tests
+        run: yarn test:unit
+
       - name: Build
         run: yarn build
 
@@ -41,3 +46,15 @@ jobs:
 
       - name: Test
         run: yarn test
+
+      - name: Lighthouse
+        run: npx --yes @lhci/cli@0.15.1 autorun
+
+      - name: Keep the Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports
+          include-hidden-files: true
+          if-no-files-found: ignore

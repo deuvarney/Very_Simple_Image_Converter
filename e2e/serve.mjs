@@ -2,6 +2,7 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
+import { gzipSync } from "node:zlib";
 
 const root = join(import.meta.dirname, "..", "out");
 // GitHub Actions builds use the repository name as the base path (next.config.mjs)
@@ -30,10 +31,14 @@ createServer(async (request, response) => {
   const file = join(root, path.endsWith("/") ? `${path}index.html` : path);
   try {
     const body = await readFile(file);
-    response.writeHead(200, {
+    const headers = {
       "content-type": types[extname(file)] ?? "application/octet-stream",
-    });
-    response.end(body);
+    };
+    // Compress as GitHub Pages does, so Lighthouse timings are realistic
+    const gzip = /\bgzip\b/.test(request.headers["accept-encoding"] ?? "");
+    if (gzip) headers["content-encoding"] = "gzip";
+    response.writeHead(200, headers);
+    response.end(gzip ? gzipSync(body) : body);
   } catch {
     response.writeHead(404).end("Not found");
   }

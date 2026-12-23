@@ -1,54 +1,96 @@
 # Very Simple Image Converter
 
-A small web app that converts images to WebP, PNG, JPEG, AVIF and ICO. Conversion happens in your browser, so your images are never uploaded to a server.
+Convert images to WebP, PNG, JPEG, AVIF and ICO in your browser. Nothing is uploaded: there is no server.
 
-**Live demo:** https://deuvarney.github.io/Very_Simple_Image_Converter/
+**[Open the app](https://deuvarney.github.io/Very_Simple_Image_Converter/)**
+
+It is a small app built the way a larger one would be: tested, accessible, translated, installable and able to work offline.
+
+![The app in the light theme with two converted images](docs/screenshot-light.png)
+
+<details>
+<summary>Dark theme, in Arabic (right-to-left)</summary>
+
+![The app in the dark theme, in Arabic](docs/screenshot-dark-arabic.png)
+
+</details>
 
 ## Features
 
-- Accepts WebP, PNG, JPEG, AVIF, HEIC, GIF, BMP and SVG input, one file or many at once (animated images keep only their first frame)
-- Converts to WebP, PNG and JPEG by default, with AVIF and ICO (favicons) as options
+- **Input:** WebP, PNG, JPEG, AVIF, HEIC, GIF, BMP and SVG (animated images keep only their first frame)
+- **Output:** WebP, PNG and JPEG by default, AVIF and ICO (favicons) as options
 - Quality and maximum size settings
-- Light and dark themes, following your system unless you choose one
+- Batches with progress and cancel; changing a setting mid-batch asks what to do
+- Download one format, every format of an image, or everything as a ZIP
+- Drop, choose or paste images
+- Light and dark themes
 - Ten languages, including right-to-left Arabic
-- Downloads one format, all formats of an image, or everything as a ZIP
+- Installable, and works offline
+
+Converted files do not keep metadata such as location or camera details.
+
+## How it works
+
+```mermaid
+flowchart LR
+  subgraph page [Page]
+    UI[React components] -->|files and settings| Store[ConversionStore<br/>queue]
+    Store -->|state| UI
+  end
+  subgraph worker [Web Worker]
+    Decode[Decode] --> Resize[Resize] --> Encode[Encode]
+  end
+  Store -->|one image at a time| Decode
+  Encode -->|Blobs| Store
+  Codecs[[WebAssembly codecs<br/>loaded on demand]] -.-> Decode
+  Codecs -.-> Encode
+  SW[(Service worker cache)] -.->|app and codecs| page
+  SW -.-> worker
+```
+
+| Choice | Why |
+|---|---|
+| Static export on GitHub Pages | No server to run or to trust with anyone's images |
+| Conversion in a Web Worker | Large images do not freeze the page |
+| Queue in a plain class, outside React | Cancelling and restarting batches is testable without a browser |
+| Browser encoders first, WebAssembly second | Smaller downloads; WebAssembly fills the gaps (AVIF, and WebP in Safari) |
+| Hand-written service worker | Full control over which files are saved first and which on demand |
+| A pre-rendered page per language | Search engines and link previews see translated text |
+
+Where to look: [the queue](src/lib/conversionStore.ts), [the worker](src/lib/convert.worker.ts), [the service worker](scripts/sw-template.js).
 
 ## Offline and installing
 
-After one visit the app works without a connection. The large AVIF, HEIC and (for Safari) WebP codecs are downloaded the first time they are needed and kept after that. If one is missing while you are offline, the app says so and finishes the image when you reconnect. Chrome and Edge offer to install it from the address bar; in Safari use **Add to Home Screen** or **Add to Dock**. Once installed in desktop Chrome or Edge, it also appears under "Open with" for images.
+After one visit the app works without a connection. Chrome and Edge offer to install it from the address bar; in Safari use **Add to Home Screen** or **Add to Dock**. Once installed in desktop Chrome or Edge, it also appears under "Open with" for images.
 
-## Usage
-
-1. Drop or paste images, or click the drop area to choose files.
-   If you change a setting while a batch is converting, you can restart it, wait for it, or apply the change only to images still waiting.
-2. Pick the output formats, quality and maximum size. Changes apply to images already added.
-3. Download a single format from an image's card, **Download all** for that image, or **Download all images** for one ZIP.
+The large AVIF, HEIC and (for Safari) WebP codecs are downloaded the first time they are needed, then kept. If one is missing while you are offline, the app says so and finishes the image when you reconnect.
 
 ## Development
 
-Requires Node.js 20.9 or later and Yarn 1.
+Requires Node.js 20.9 or later and Yarn 1. CI uses Node 24.
 
 ```bash
 yarn install
-yarn playwright install chromium webkit  # once, for the tests
-yarn dev     # http://localhost:3000
-yarn build   # static export to ./out
-yarn test    # browser tests against ./out (run yarn build first)
+yarn playwright install chromium webkit  # once, for the browser tests
+yarn dev        # http://localhost:3000
+yarn lint
+yarn typecheck
+yarn test:unit  # queue and helpers, with Vitest
+yarn build      # static export and service worker, in ./out
+yarn test       # browser and accessibility tests against ./out
 ```
 
-Pushes to `main` are deployed to GitHub Pages by GitHub Actions.
-
-## License
-
-[MIT](LICENSE). The third-party codecs below keep their own licenses.
+Pull requests run all of the above plus Lighthouse. Pushes to `main` run the same checks and then deploy to GitHub Pages.
 
 ## Translations
 
-Each language has its own pre-rendered page, such as [/fr/](https://deuvarney.github.io/Very_Simple_Image_Converter/fr/), with `hreflang` links between them. At the root address the app picks a language from your browser. Switching keeps any images you have added.
+Each language has its own page, such as [/fr/](https://deuvarney.github.io/Very_Simple_Image_Converter/fr/). At the root address the app picks a language from your browser. Switching keeps any images you have added.
 
-Each language is a file in [src/messages/](src/messages/), and English is the reference. To add one, copy `en.json`, then register it in [src/lib/languages.ts](src/lib/languages.ts), [src/i18n/messages.ts](src/i18n/messages.ts) and [src/i18n/index.ts](src/i18n/index.ts). The current translations have not been reviewed by native speakers, so corrections are welcome.
+Messages are in [src/messages/](src/messages/), with English as the reference. To add a language, copy `en.json`, then register it in [languages.ts](src/lib/languages.ts), [messages.ts](src/i18n/messages.ts) and [index.ts](src/i18n/index.ts). The current translations have not been reviewed by native speakers, so corrections are welcome.
 
-## Third-party codecs
+## License
+
+[MIT](LICENSE). The third-party codecs keep their own licenses:
 
 - [libheif-js](https://github.com/catdad-experiments/libheif-js) (LGPL-3.0) reads HEIC files
 - [jSquash](https://github.com/jamsinclair/jSquash) (Apache-2.0) writes AVIF, and WebP where the browser cannot
