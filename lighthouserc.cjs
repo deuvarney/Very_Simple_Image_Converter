@@ -18,6 +18,8 @@ module.exports = {
         "categories:best-practices": ["error", { minScore: 0.9 }],
         "categories:seo": ["error", { minScore: 0.9 }],
         // Timing varies between machines, so this one only warns
+        // The exported HTML must already be laid out like the running app
+        "cumulative-layout-shift": ["error", { maxNumericValue: 0.1 }],
         "categories:performance": ["warn", { minScore: 0.75 }],
       },
     },

@@ -16,6 +16,10 @@ updates:
       # Keep in step with the Node version used in the workflows
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # Must stay on the version antd uses (see "resolutions" in package.json)
+      - dependency-name: "@ant-design/cssinjs"
+        update-types:
+          ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: github-actions
     directory: /

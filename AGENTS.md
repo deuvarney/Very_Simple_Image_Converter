@@ -1,0 +1,36 @@
+# Very Simple Image Converter
+
+A browser-only image converter, published to GitHub Pages as a static export. It is a demo of how to build a site well, so keep it accessible, translated, offline-capable and tested. There is no server: images must never be sent anywhere.
+
+The architecture diagram and the reasons for the main choices are in [README.md](README.md).
+
+## Commands
+
+Yarn 1 (classic), Node 24 in CI.
+
+```bash
+yarn dev
+yarn lint && yarn typecheck && yarn test:unit
+yarn build   # static export, then the service worker, into ./out
+yarn test    # Playwright against ./out, so build first
+```
+
+CI serves the site under the repository's name. To reproduce that, set `GITHUB_ACTIONS=true GITHUB_REPOSITORY=deuvarney/Very_Simple_Image_Converter` for both the build and the tests.
+
+Every change goes through a pull request; the `check` job must pass. Merging to `main` deploys.
+
+## Things that break easily
+
+- **`@ant-design/cssinjs` must be a single copy, the one antd uses.** A second copy leaves the CSS variables out of the exported HTML, and the page jumps when scripts load. `resolutions` in `package.json` holds it; check antd's requirement when upgrading antd.
+- **antd styles load after CSS modules.** An override needs a more specific selector, as `.dropArea` does in `converter.module.css`.
+- **Import the single-threaded AVIF codec directly.** The `@jsquash/avif` entry point makes `next build` hang.
+- **Large codecs are not precached.** `scripts/build-sw.mjs` puts them in on-demand packs and fails the build if a pack is empty. Check it after changing a codec.
+- **Base path.** Build URLs from `NEXT_PUBLIC_BASE_PATH`, never from `/`.
+- **Keep `agentRules: false`** in `next.config.mjs`, or `next dev` rewrites this file.
+
+## Conventions
+
+- Every visible string comes from `src/messages/`. Add it to all ten files; a missing one is a type error.
+- Arabic is right-to-left: use logical CSS properties (`inline-start`, not `left`).
+- Queue behaviour belongs in `src/lib/conversionStore.ts`, outside React, with a unit test.
+- New UI must pass the axe scans in both themes.

@@ -1,5 +1,3 @@
-import JSZip from "jszip";
-
 export function download(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -14,6 +12,8 @@ export async function downloadZip(
   files: { name: string; blob: Blob }[],
   filename: string,
 ) {
+  // Loaded on first use, as most visits never make a ZIP
+  const { default: JSZip } = await import("jszip");
   const zip = new JSZip();
   for (const file of files) zip.file(file.name, file.blob);
   download(await zip.generateAsync({ type: "blob" }), filename);
