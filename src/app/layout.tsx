@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -8,7 +9,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH;
 
 export const metadata: Metadata = {
   title: "Very Simple Image Converter",
-  description: "Convert images to WebP, PNG and JPEG in your browser. Files are never uploaded.",
+  description: "Convert images to WebP, PNG, JPEG and AVIF in your browser. Files are never uploaded.",
   manifest: `${basePath}/manifest.webmanifest`,
   icons: {
     icon: `${basePath}/icons/icon-192.png`,
@@ -26,8 +27,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    // The theme script changes <html> before React takes over
+    <html lang="en" suppressHydrationWarning>
+      <body className={inter.className}>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {children}
+      </body>
     </html>
   );
 }
