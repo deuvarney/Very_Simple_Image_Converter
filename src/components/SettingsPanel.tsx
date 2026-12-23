@@ -20,6 +20,11 @@ export default function SettingsPanel({
 }) {
   // Follow the slider while dragging, but only convert once it is released
   const [quality, setQuality] = useState(settings.quality);
+  const [seen, setSeen] = useState(settings.quality);
+  if (seen !== settings.quality) {
+    setSeen(settings.quality);
+    setQuality(settings.quality);
+  }
 
   return (
     <Card size="small" className={styles.settings}>

@@ -3,17 +3,19 @@ import { Button, Card, Image, Spin } from "antd";
 import { download, downloadZip } from "@/lib/download";
 import { ALL_FORMATS, FORMATS, type Format } from "@/lib/formats";
 import { formatBytes } from "@/lib/names";
-import type { Conversion } from "./useConversions";
+import type { Conversion } from "@/lib/conversionStore";
 import styles from "./converter.module.css";
 
 export default function ResultCard({
   conversion,
   onRemove,
+  onRetry,
 }: {
   conversion: Conversion;
   onRemove: () => void;
+  onRetry: () => void;
 }) {
-  const { name, outputs, width, height, file } = conversion;
+  const { name, outputs, width, height, file, status } = conversion;
   const available = ALL_FORMATS.filter((format) => outputs?.[format]);
   const preview = available.length ? outputs![available[0]]!.url : undefined;
   const filename = (format: Format) => `${name}.${FORMATS[format].extension}`;
@@ -24,8 +26,14 @@ export default function ResultCard({
         <div className={styles.preview}>
           {preview ? (
             <Image src={preview} alt={name} className={styles.thumbnail} />
+          ) : status === "cancelled" ? (
+            <Button onClick={onRetry} aria-label={`Convert ${name}`}>
+              Convert
+            </Button>
           ) : (
-            <Spin description="Converting" />
+            <Spin
+              description={status === "queued" ? "Waiting" : "Converting"}
+            />
           )}
         </div>
         <h2 className={styles.name} title={name}>
