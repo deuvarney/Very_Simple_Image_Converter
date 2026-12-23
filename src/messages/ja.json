@@ -58,7 +58,11 @@
     "downloadAllName": "まとめてダウンロード：{name}",
     "remove": "削除",
     "removeName": "{name} を削除",
-    "results": "変換した画像"
+    "results": "変換した画像",
+    "failed": "この画像は変換できませんでした。",
+    "needsDownload": "{codec} に必要なファイルを取得するため、インターネットに接続してから再試行してください。",
+    "retry": "再試行",
+    "retryName": "再試行：{name}"
   },
   "status": {
     "converting": "{total} 枚中 {pending} 枚を変換中",
@@ -85,5 +89,14 @@
   "footer": {
     "license": "無料のオープンソース（MIT）",
     "source": "GitHub で見る"
+  },
+  "notes": {
+    "metadata": "変換後のファイルには、位置情報やカメラ情報などのメタデータは残りません。",
+    "largeBatch": "非常に大きな一括処理です。特にスマートフォンではメモリが不足することがあります。分割をおすすめします。"
+  },
+  "crash": {
+    "title": "問題が発生しました",
+    "description": "ページを再読み込みしてやり直してください。端末内のファイルに影響はありません。",
+    "reload": "再読み込み"
   }
 }

@@ -15,7 +15,7 @@ A small web app that converts images to WebP, PNG, JPEG, AVIF and ICO. Conversio
 
 ## Offline and installing
 
-After one visit the app works without a connection. Chrome and Edge offer to install it from the address bar; in Safari use **Add to Home Screen** or **Add to Dock**. Once installed in desktop Chrome or Edge, it also appears under "Open with" for images.
+After one visit the app works without a connection. The large AVIF, HEIC and (for Safari) WebP codecs are downloaded the first time they are needed and kept after that. If one is missing while you are offline, the app says so and finishes the image when you reconnect. Chrome and Edge offer to install it from the address bar; in Safari use **Add to Home Screen** or **Add to Dock**. Once installed in desktop Chrome or Edge, it also appears under "Open with" for images.
 
 ## Usage
 

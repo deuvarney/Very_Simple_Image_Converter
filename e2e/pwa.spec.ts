@@ -5,7 +5,12 @@ import { contents, image, inspect, upload } from "./helpers";
 const controlled = (page: Page) =>
   page.waitForFunction(() => navigator.serviceWorker.controller !== null);
 
-test("converts with no connection, including codecs not yet used", async ({
+const heic = "e2e/fixtures/blue.heic";
+
+const dotDownloads = (page: Page) =>
+  page.getByRole("button", { name: /^Download dot as/ });
+
+test("starts and converts offline without the large codecs", async ({
   page,
   context,
 }) => {
@@ -15,20 +20,53 @@ test("converts with no connection, including codecs not yet used", async ({
 
   await context.setOffline(true);
   await page.reload();
+  await upload(page, file);
+  await expect(dotDownloads(page)).toHaveCount(3);
+});
+
+test("asks to reconnect for a codec it lacks, then finishes", async ({
+  page,
+  context,
+}) => {
+  await page.goto("./");
+  await controlled(page);
+  const file = await image(page, "dot.png");
+
+  await context.setOffline(true);
   await page.getByRole("checkbox", { name: "AVIF" }).check();
   await upload(page, file);
-  await page
-    .locator("input[type=file]")
-    .setInputFiles("e2e/fixtures/blue.heic");
+  await page.locator("input[type=file]").setInputFiles(heic);
 
+  // The formats that need nothing extra are still produced
+  await expect(dotDownloads(page)).toHaveCount(3);
+  await expect(page.getByText(/download what AVIF needs/)).toBeVisible();
+  await expect(page.getByText(/download what HEIC needs/)).toBeVisible();
+
+  await context.setOffline(false);
   for (const name of ["dot", "blue"]) {
-    const downloading = page.waitForEvent("download");
-    await page
-      .getByRole("button", { name: `Download ${name} as AVIF` })
-      .click();
-    const bytes = await contents(await downloading);
-    expect((await inspect(page, bytes)).width).toBeGreaterThan(0);
+    await expect(
+      page.getByRole("button", { name: `Download ${name} as AVIF` }),
+    ).toBeVisible();
   }
+});
+
+test("keeps a used codec for offline use", async ({ page, context }) => {
+  await page.goto("./");
+  await controlled(page);
+  await page.getByRole("checkbox", { name: "AVIF" }).check();
+  await page.locator("input[type=file]").setInputFiles(heic);
+  await expect(
+    page.getByRole("button", { name: "Download blue as AVIF" }),
+  ).toBeVisible();
+
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByRole("checkbox", { name: "AVIF" }).check();
+  await page.locator("input[type=file]").setInputFiles(heic);
+  const downloading = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download blue as AVIF" }).click();
+  const bytes = await contents(await downloading);
+  expect((await inspect(page, bytes)).width).toBe(64);
 });
 
 test("can be installed", async ({ page, request }) => {

@@ -1,3 +1,4 @@
+import { CodecError } from "./codec";
 import type {
   ConvertRequest,
   ConvertResponse,
@@ -18,8 +19,16 @@ function createWorker() {
   created.onmessage = ({ data }: MessageEvent<ConvertResponse>) => {
     const request = pending.get(data.id);
     pending.delete(data.id);
-    if ("error" in data) request?.reject(new Error(data.error));
-    else request?.resolve(data.result);
+    const downloadFailed =
+      "error" in data ? !!data.codec : data.result.missing.length > 0;
+    // A failed import stays failed, so start afresh for the next attempt
+    if (downloadFailed) {
+      created.terminate();
+      worker = undefined;
+    }
+    if (!("error" in data)) request?.resolve(data.result);
+    else if (data.codec) request?.reject(new CodecError(data.codec));
+    else request?.reject(new Error(data.error));
   };
   created.onerror = () => {
     pending.forEach(({ reject }) => reject(new Error("Conversion failed")));

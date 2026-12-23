@@ -58,7 +58,11 @@
     "downloadAllName": "Descargar todo: {name}",
     "remove": "Quitar",
     "removeName": "Quitar {name}",
-    "results": "Imágenes convertidas"
+    "results": "Imágenes convertidas",
+    "failed": "No se pudo convertir esta imagen.",
+    "needsDownload": "Conéctate a internet para descargar lo que necesita {codec} y vuelve a intentarlo.",
+    "retry": "Reintentar",
+    "retryName": "Reintentar: {name}"
   },
   "status": {
     "converting": "Convirtiendo {pending} de {total} imágenes",
@@ -85,5 +89,14 @@
   "footer": {
     "license": "Gratis y de código abierto (MIT)",
     "source": "Ver en GitHub"
+  },
+  "notes": {
+    "metadata": "Los archivos convertidos no conservan metadatos como la ubicación o los datos de la cámara.",
+    "largeBatch": "Es un lote muy grande. Puede quedarse sin memoria, sobre todo en un teléfono. Prueba con grupos más pequeños."
+  },
+  "crash": {
+    "title": "Algo ha fallado",
+    "description": "Recarga la página para empezar de nuevo. Los archivos de tu dispositivo no se ven afectados.",
+    "reload": "Recargar"
   }
 }

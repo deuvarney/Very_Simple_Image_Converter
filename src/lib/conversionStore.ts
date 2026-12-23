@@ -1,3 +1,4 @@
+import { CodecError, type Codec } from "./codec";
 import { convert, stopConverting } from "./converter";
 import {
   ALL_FORMATS,
@@ -17,7 +18,11 @@ export interface Conversion {
   id: string;
   name: string;
   file: File;
-  status: "queued" | "converting" | "done" | "cancelled";
+  status: "queued" | "converting" | "done" | "cancelled" | "failed";
+  /** Set when failed because a codec could not be downloaded */
+  codec?: Codec;
+  /** Formats skipped because their codec could not be downloaded */
+  missing?: Format[];
   /** Part of the batch that is running now, for the progress count */
   inBatch: boolean;
   width?: number;
@@ -127,8 +132,15 @@ export class ConversionStore {
   };
 
   retry = (id: string) => {
-    this.patch(id, { status: "queued", inBatch: true });
+    this.patch(id, { status: "queued", inBatch: true, codec: undefined });
     this.pump();
+  };
+
+  /** Try again everything that was waiting for a download. */
+  retryDownloads = () => {
+    this.state.conversions
+      .filter((item) => item.codec || item.missing?.length)
+      .forEach((item) => this.retry(item.id));
   };
 
   changeSettings = (changes: Partial<Settings>) => {
@@ -213,17 +225,20 @@ export class ConversionStore {
       }
       const previous = this.find(next.id);
       if (previous) revoke(previous);
-      const { width, height } = result;
-      this.patch(next.id, { status: "done", width, height, outputs });
-    } catch {
-      if (this.active !== job) return;
-      this.takenNames.delete(next.name);
-      this.update({
-        conversions: this.state.conversions.filter(
-          (item) => item.id !== next.id,
-        ),
+      const { width, height, missing } = result;
+      this.patch(next.id, {
+        status: "done",
+        width,
+        height,
+        outputs,
+        missing,
       });
-      this.onError(next.file.name);
+    } catch (error) {
+      if (this.active !== job) return;
+      // The image stays in the list, so it can be retried or removed
+      const codec = error instanceof CodecError ? error.codec : undefined;
+      this.patch(next.id, { status: "failed", codec });
+      if (!codec) this.onError(next.file.name);
     }
 
     this.active = null;

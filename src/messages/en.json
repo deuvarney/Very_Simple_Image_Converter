@@ -58,7 +58,11 @@
     "downloadAllName": "Download all formats of {name}",
     "remove": "Remove",
     "removeName": "Remove {name}",
-    "results": "Converted images"
+    "results": "Converted images",
+    "failed": "This image could not be converted.",
+    "needsDownload": "Connect to the internet to download what {codec} needs, then try again.",
+    "retry": "Try again",
+    "retryName": "Try again: {name}"
   },
   "status": {
     "converting": "Converting {pending} of {total} images",
@@ -85,5 +89,14 @@
   "footer": {
     "license": "Free and open source (MIT)",
     "source": "View on GitHub"
+  },
+  "notes": {
+    "metadata": "Converted files do not keep metadata such as location or camera details.",
+    "largeBatch": "This is a very large batch. It may run out of memory, especially on a phone. Consider smaller groups."
+  },
+  "crash": {
+    "title": "Something went wrong",
+    "description": "Reload the page to start again. Your files on this device are not affected.",
+    "reload": "Reload"
   }
 }

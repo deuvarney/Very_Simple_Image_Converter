@@ -1,3 +1,4 @@
+import { loadCodec } from "./codec";
 import { FORMATS, type Format } from "./formats";
 import { encodeIco } from "./ico";
 
@@ -17,12 +18,9 @@ async function loadAvif() {
 }
 
 async function encodeAvif(pixels: ImageData, quality: number) {
-  // Load once, and allow another attempt if the download fails
-  avifCodec ??= loadAvif().catch((error) => {
-    avifCodec = undefined;
-    throw error;
-  });
-  const { codec, defaultOptions } = await avifCodec;
+  // Load once. After a failed download the worker is replaced, so it can retry.
+  avifCodec ??= loadAvif();
+  const { codec, defaultOptions } = await loadCodec("avif", () => avifCodec!);
   const output = codec.encode(
     new Uint8Array(pixels.data.buffer),
     pixels.width,
@@ -59,7 +57,11 @@ export async function encode(
     return new Blob([await encodeAvif(pixels, quality)], { type });
   }
   if (format === "webp") {
-    const { default: encodeWebp } = await import("@jsquash/webp/encode");
+    const encodeWebp = await loadCodec("webp", async () => {
+      const webp = await import("@jsquash/webp/encode");
+      await webp.init();
+      return webp.default;
+    });
     return new Blob([await encodeWebp(pixels, { quality })], { type });
   }
   throw new Error(`This browser cannot encode ${type}`);

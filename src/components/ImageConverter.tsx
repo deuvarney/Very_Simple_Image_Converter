@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useEffectEvent } from "react";
 import { IntlProvider, useTranslations } from "use-intl";
 import {
   DownloadOutlined,
   InboxOutlined,
 } from "@ant-design/icons";
 import {
+  Alert,
   App,
   Button,
   ConfigProvider,
@@ -19,7 +20,9 @@ import type { Conversion } from "@/lib/conversionStore";
 import { downloadZip } from "@/lib/download";
 import { ACCEPT, FORMATS, isSupported, type Format } from "@/lib/formats";
 import { LANGUAGES } from "@/lib/languages";
+import { isLargeBatch } from "@/lib/limits";
 import BatchStatus from "./BatchStatus";
+import ErrorBoundary from "./ErrorBoundary";
 import Features from "./Features";
 import LanguageSwitch from "./LanguageSwitch";
 import PageHeader from "./PageHeader";
@@ -61,6 +64,13 @@ function Converter({ switches }: { switches: React.ReactNode }) {
       duration: false,
     }),
   );
+
+  // Finish downloads that failed offline once the connection is back
+  const reconnected = useEffectEvent(() => store.retryDownloads());
+  useEffect(() => {
+    window.addEventListener("online", reconnected);
+    return () => window.removeEventListener("online", reconnected);
+  }, []);
 
   const count = (status: Conversion["status"]) =>
     conversions.filter((item) => item.status === status).length;
@@ -137,6 +147,17 @@ function Converter({ switches }: { switches: React.ReactNode }) {
         onChange={store.changeSettings}
       />
 
+      <p className={styles.hint}>{t("notes.metadata")}</p>
+
+      {isLargeBatch(conversions.map((item) => item.file)) && (
+        <Alert
+          className={styles.notice}
+          type="warning"
+          showIcon
+          title={t("notes.largeBatch")}
+        />
+      )}
+
       <BatchStatus
         conversions={conversions}
         deferred={deferred}
@@ -182,6 +203,19 @@ function Converter({ switches }: { switches: React.ReactNode }) {
         </a>
       </footer>
     </main>
+  );
+}
+
+function Guarded({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("crash");
+  return (
+    <ErrorBoundary
+      title={t("title")}
+      description={t("description")}
+      action={t("reload")}
+    >
+      {children}
+    </ErrorBoundary>
   );
 }
 
@@ -248,14 +282,16 @@ export default function ImageConverter() {
       >
         <App>
           <PageText />
-          <Converter
-            switches={
-              <>
-                <LanguageSwitch value={language} onChange={setLanguage} />
-                <ThemeSwitch value={preference} onChange={setPreference} />
-              </>
-            }
-          />
+          <Guarded>
+            <Converter
+              switches={
+                <>
+                  <LanguageSwitch value={language} onChange={setLanguage} />
+                  <ThemeSwitch value={preference} onChange={setPreference} />
+                </>
+              }
+            />
+          </Guarded>
         </App>
       </ConfigProvider>
     </IntlProvider>

@@ -85,6 +85,11 @@ test("rejects unsupported and unreadable files", async ({ page }) => {
     buffer: Buffer.from("not really a png"),
   });
   await expect(page.getByText("Could not convert broken.png")).toBeVisible();
+  // It stays listed, with a reason and a way to retry or remove it
+  await expect(cards(page)).toContainText("This image could not be converted.");
+  await page.getByRole("button", { name: "Try again: broken" }).click();
+  await expect(cards(page)).toContainText("This image could not be converted.");
+  await page.getByRole("button", { name: "Remove broken" }).click();
   await expect(cards(page)).toHaveCount(0);
 });
 

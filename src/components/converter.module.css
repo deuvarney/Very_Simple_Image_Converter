@@ -256,3 +256,19 @@
   gap: 8px;
   margin-top: 16px;
 }
+
+.hint {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.noPreview {
+  font-size: 3rem;
+  color: var(--muted);
+}
+
+.problem {
+  margin-top: 12px;
+}
