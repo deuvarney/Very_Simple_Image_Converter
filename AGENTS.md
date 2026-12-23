@@ -19,6 +19,8 @@ CI serves the site under the repository's name. To reproduce that, set `GITHUB_A
 
 Every change goes through a pull request; the `check` job must pass. Merging to `main` deploys.
 
+The `skip-e2e` label skips the browser tests and Lighthouse on a pull request, for changes that cannot affect them or urgent fixes. It is for a person to add, not an agent. The deploy still runs everything, so a failure then leaves `main` ahead of the live site.
+
 ## Things that break easily
 
 - **`@ant-design/cssinjs` must be a single copy, the one antd uses.** A second copy leaves the CSS variables out of the exported HTML, and the page jumps when scripts load. `resolutions` in `package.json` holds it; check antd's requirement when upgrading antd.

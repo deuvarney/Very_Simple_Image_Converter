@@ -3,6 +3,8 @@ name: CI
 on:
   pull_request:
     branches: ["main"]
+    # The label events let adding or removing "skip-e2e" take effect at once
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   # The deploy workflow runs the same checks before publishing
   workflow_call:
 
@@ -16,6 +18,10 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      # False only for a pull request labelled "skip-e2e". Pushes have no
+      # labels, so everything always runs before a deploy.
+      E2E: ${{ !contains(github.event.pull_request.labels.*.name, 'skip-e2e') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -41,13 +47,20 @@ jobs:
       - name: Build
         run: yarn build
 
+      - name: Note the skipped tests
+        if: env.E2E != 'true'
+        run: echo "::warning::Browser tests and Lighthouse were skipped (skip-e2e label)"
+
       - name: Install test browsers
+        if: env.E2E == 'true'
         run: yarn playwright install --with-deps chromium webkit
 
       - name: Test
+        if: env.E2E == 'true'
         run: yarn test
 
       - name: Lighthouse
+        if: env.E2E == 'true'
         run: npx --yes @lhci/cli@0.15.1 autorun
 
       - name: Keep the Lighthouse reports
@@ -58,3 +71,27 @@ jobs:
           path: .lighthouseci/reports
           include-hidden-files: true
           if-no-files-found: ignore
+
+  # Kept apart from "check" so only this small job can write to the pull request
+  label:
+    needs: check
+    if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Record whether the browser tests ran
+        # Pull requests from forks get a read-only token
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LABELS: repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels
+          SKIPPED: ${{ contains(github.event.pull_request.labels.*.name, 'skip-e2e') }}
+          RESULT: ${{ needs.check.result }}
+        # The mark is removed only once the tests have run and passed
+        run: |
+          if [ "$SKIPPED" = true ]; then
+            gh api "$LABELS" -f "labels[]=e2e-not-run"
+          elif [ "$RESULT" = success ]; then
+            gh api -X DELETE "$LABELS/e2e-not-run" || true
+          fi
