@@ -1,17 +1,61 @@
 .page {
-  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  max-width: 920px;
+  min-height: 100vh;
   margin: 0 auto;
-  padding: 32px 16px 64px;
+  padding: 40px 16px 24px;
 }
 
 .header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 32px;
 }
 
 .header h1 {
   font-size: clamp(1.5rem, 6vw, 2.25rem);
+  letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+.badge {
+  padding: 4px 14px;
+  border: 1px solid #b7eb8f;
+  border-radius: 999px;
+  background: #f6ffed;
+  color: #237804;
+  font-size: 0.85rem;
+}
+
+.dropArea {
+  margin-bottom: 16px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(22 119 255 / 12%);
+}
+
+.dropArea :global(.ant-upload-drag) {
+  border: 2px dashed #91caff;
+  border-radius: 16px;
+  background: transparent;
+}
+
+.dropArea :global(.ant-upload-btn) {
+  padding: 40px 16px;
+}
+
+.choose {
+  display: inline-block;
+  margin: 8px 0 12px;
+  padding: 10px 28px;
+  border-radius: 8px;
+  background: #1677ff;
+  color: #fff;
+  font-weight: 600;
 }
 
 .header p,
@@ -71,13 +115,13 @@
 }
 
 .settings {
-  margin-bottom: 16px;
+  flex-shrink: 0;
 }
 
 .settings > div {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 16px 32px;
+  gap: 16px 24px;
 }
 
 .settings fieldset {
@@ -93,4 +137,67 @@
   display: flex;
   justify-content: flex-end;
   margin-top: 24px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
+  margin-top: 40px;
+  list-style: none;
+  text-align: center;
+}
+
+.features h2 {
+  margin: 12px 0 4px;
+  font-size: 1rem;
+}
+
+.features p {
+  color: #595959;
+  font-size: 0.9rem;
+}
+
+.featureIcon {
+  display: inline-flex;
+  padding: 12px;
+  border-radius: 12px;
+  background: #e6f4ff;
+  color: #1677ff;
+  font-size: 1.5rem;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 48px;
+  color: #595959;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.footer a {
+  color: #0958d9;
+  text-decoration: underline;
+}
+
+/* Once there are results, give them the room */
+.compact :global(.ant-upload-btn) {
+  padding: 4px 16px;
+}
+
+.compact :global(.ant-upload-drag-icon),
+.compact :global(.ant-upload-text),
+.compact :global(.ant-upload-hint) {
+  display: none;
+}
+
+.compact .choose {
+  margin: 12px 0;
+}
+
+/* The four format checkboxes need a wider first column to stay on one line */
+@media (min-width: 860px) {
+  .settings > div {
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
 }
