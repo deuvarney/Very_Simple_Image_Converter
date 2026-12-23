@@ -61,6 +61,10 @@ test("keeps files with the same name separate", async ({ page }) => {
   await upload(page, await image(page, "same.png"));
   await upload(page, await image(page, "same.jpg"));
   await expect(cards(page)).toHaveCount(2);
+  // Wait for the cards to stop changing size before clicking
+  await expect(page.getByRole("status")).toHaveText(
+    "2 images ready to download",
+  );
 
   await page.getByRole("button", { name: "Remove same", exact: true }).click();
   await expect(cards(page)).toHaveCount(1);

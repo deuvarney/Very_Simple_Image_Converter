@@ -3,6 +3,7 @@ export const FORMATS = {
   png: { label: "PNG", mime: "image/png", extension: "png" },
   jpeg: { label: "JPEG", mime: "image/jpeg", extension: "jpg" },
   avif: { label: "AVIF", mime: "image/avif", extension: "avif" },
+  ico: { label: "ICO", mime: "image/x-icon", extension: "ico" },
 } as const;
 
 export type Format = keyof typeof FORMATS;
@@ -31,10 +32,14 @@ const INPUT_TYPES = [
   "image/avif",
   "image/heic",
   "image/heif",
+  "image/gif",
+  "image/bmp",
+  "image/x-ms-bmp",
+  "image/svg+xml",
 ];
 
 // Many browsers leave the MIME type of HEIC files empty, so check names too
-const INPUT_EXTENSIONS = [".heic", ".heif", ".avif"];
+const INPUT_EXTENSIONS = [".heic", ".heif", ".avif", ".gif", ".bmp", ".svg"];
 
 export const ACCEPT = [...INPUT_TYPES, ...INPUT_EXTENSIONS].join(",");
 

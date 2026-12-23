@@ -1,4 +1,5 @@
 import { FORMATS, type Format } from "./formats";
+import { encodeIco } from "./ico";
 
 /**
  * Uses the single-threaded codec directly. The package's own entry point also
@@ -41,6 +42,8 @@ export async function encode(
   format: Format,
   quality: number,
 ) {
+  if (format === "ico") return encodeIco(canvas);
+
   const type = FORMATS[format].mime;
   if (format !== "avif") {
     const blob = await canvas.convertToBlob({ type, quality: quality / 100 });

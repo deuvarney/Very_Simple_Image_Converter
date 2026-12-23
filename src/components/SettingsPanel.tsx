@@ -54,7 +54,10 @@ export default function SettingsPanel({
             if (value !== settings.quality) onChange({ quality: value });
           }}
         />
-        <small>PNG is lossless and ignores this. AVIF is slower to create.</small>
+        <small>
+          PNG and ICO ignore this. AVIF is slower to create. ICO is for
+          favicons, up to 256 px.
+        </small>
       </div>
       <div>
         <label htmlFor="max-side">Longest side</label>

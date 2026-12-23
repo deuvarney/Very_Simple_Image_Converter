@@ -13,7 +13,7 @@ export default function PageHeader() {
         unoptimized
       />
       <h1>Very Simple Image Converter</h1>
-      <p>Convert to WebP, PNG, JPEG or AVIF, right in your browser.</p>
+      <p>Convert to WebP, PNG, JPEG, AVIF or ICO, right in your browser.</p>
       <span className={styles.badge}>
         <LockOutlined /> Your images never leave your device
       </span>

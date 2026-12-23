@@ -121,7 +121,7 @@ function Converter({
           <p className="ant-upload-text">Drop or paste images here</p>
           {/* Styled as a button; the whole area is already the control */}
           <span className={styles.choose}>Choose images</span>
-          <p className="ant-upload-hint">WEBP, PNG, JPEG, AVIF or HEIC</p>
+          <p className="ant-upload-hint">WEBP, PNG, JPEG, AVIF, HEIC, GIF, BMP or SVG</p>
         </Upload.Dragger>
       </div>
 
