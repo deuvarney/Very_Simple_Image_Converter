@@ -18,7 +18,8 @@ After one visit the app works without a connection. Chrome and Edge offer to ins
 
 ## Usage
 
-1. Drop images onto the drop area, or click it to choose files.
+1. Drop or paste images, or click the drop area to choose files.
+   If you change a setting while a batch is converting, you can restart it, wait for it, or apply the change only to images still waiting.
 2. Pick the output formats, quality and maximum size. Changes apply to images already added.
 3. Download a single format from an image's card, **Download all** for that image, or **Download all images** for one ZIP.
 

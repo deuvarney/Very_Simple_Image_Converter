@@ -30,6 +30,14 @@ function createWorker() {
   return created;
 }
 
+/** Abandon whatever is being converted, freeing the CPU immediately. */
+export function stopConverting() {
+  worker?.terminate();
+  worker = undefined;
+  pending.forEach(({ reject }) => reject(new Error("Conversion stopped")));
+  pending.clear();
+}
+
 export function convert(request: Omit<ConvertRequest, "id">) {
   worker ??= createWorker();
   const id = nextId++;

@@ -4,15 +4,25 @@ import {
   DownloadOutlined,
   InboxOutlined,
 } from "@ant-design/icons";
-import { App, Button, ConfigProvider, Upload, theme } from "antd";
+import {
+  App,
+  Button,
+  ConfigProvider,
+  Popconfirm,
+  Upload,
+  theme,
+} from "antd";
+import type { Conversion } from "@/lib/conversionStore";
 import { downloadZip } from "@/lib/download";
 import { ACCEPT, FORMATS, isSupported, type Format } from "@/lib/formats";
+import BatchStatus from "./BatchStatus";
 import Features from "./Features";
 import PageHeader from "./PageHeader";
 import ResultCard from "./ResultCard";
 import SettingsPanel from "./SettingsPanel";
 import ThemeSwitch from "./ThemeSwitch";
-import { useConversions, type Conversion } from "./useConversions";
+import { useConversions } from "./useConversions";
+import { usePaste } from "./usePaste";
 import { useLaunchFiles, useServiceWorker } from "./usePwa";
 import { useTheme } from "./useTheme";
 import styles from "./converter.module.css";
@@ -23,16 +33,17 @@ function Converter({
   themeSwitch: React.ReactNode;
 }) {
   const { message, notification } = App.useApp();
-  const { conversions, settings, add, remove, changeSettings } = useConversions(
+  const { conversions, settings, deferred, proposed, store } = useConversions(
     (filename) => message.error(`Could not convert ${filename}`),
   );
 
   function addFile(id: string, file: File) {
-    if (isSupported(file)) add(id, file);
+    if (isSupported(file)) store.add(id, file);
     else message.error(`Unsupported file type: ${file.name}`);
   }
 
   useLaunchFiles((file) => addFile(crypto.randomUUID(), file));
+  usePaste((file) => addFile(crypto.randomUUID(), file));
   useServiceWorker((apply) =>
     notification.info({
       key: "update",
@@ -47,17 +58,20 @@ function Converter({
     }),
   );
 
-  const pending = conversions.filter((conversion) => !conversion.outputs).length;
-  const ready = pending === 0;
+  const count = (status: Conversion["status"]) =>
+    conversions.filter((item) => item.status === status).length;
+  const pending = count("queued") + count("converting");
+  const done = count("done");
+  const ready = pending === 0 && done > 0;
 
   let status = "";
   if (pending) status = `Converting ${pending} of ${conversions.length} images`;
-  else if (conversions.length)
-    status = `${conversions.length} ${conversions.length === 1 ? "image" : "images"} ready to download`;
+  else if (done)
+    status = `${done} ${done === 1 ? "image" : "images"} ready to download`;
 
   // Removing a card must not drop keyboard focus back to the top of the page
   function removeAndKeepFocus(conversion: Conversion, index: number) {
-    remove(conversion);
+    store.remove(conversion.id);
     requestAnimationFrame(() => {
       const buttons = document.querySelectorAll<HTMLElement>("[data-remove]");
       const next =
@@ -104,17 +118,33 @@ function Converter({
           <p className="ant-upload-drag-icon">
             <InboxOutlined />
           </p>
-          <p className="ant-upload-text">Drop images here</p>
+          <p className="ant-upload-text">Drop or paste images here</p>
           {/* Styled as a button; the whole area is already the control */}
           <span className={styles.choose}>Choose images</span>
           <p className="ant-upload-hint">WEBP, PNG, JPEG, AVIF or HEIC</p>
         </Upload.Dragger>
       </div>
 
-      <SettingsPanel settings={settings} onChange={changeSettings} />
+      <SettingsPanel
+        // Show what was last chosen, even before it takes effect
+        settings={proposed ?? deferred ?? settings}
+        onChange={store.changeSettings}
+      />
+
+      <BatchStatus
+        conversions={conversions}
+        deferred={deferred}
+        proposed={proposed}
+        onCancel={store.cancel}
+        onResolve={store.resolve}
+        onDropDeferred={store.dropDeferred}
+      />
 
       {conversions.length > 1 && (
         <div className={styles.toolbar}>
+          <Popconfirm title="Remove every image?" onConfirm={store.clear}>
+            <Button>Clear all</Button>
+          </Popconfirm>
           <Button
             type="primary"
             icon={<DownloadOutlined />}
@@ -132,6 +162,7 @@ function Converter({
             key={conversion.id}
             conversion={conversion}
             onRemove={() => removeAndKeepFocus(conversion, index)}
+            onRetry={() => store.retry(conversion.id)}
           />
         ))}
       </ul>

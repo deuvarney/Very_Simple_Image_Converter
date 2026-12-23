@@ -140,6 +140,7 @@
 .toolbar {
   display: flex;
   justify-content: flex-end;
+  gap: 8px;
   margin-top: 24px;
 }
 
@@ -213,4 +214,25 @@
 
 .dropArea.dropArea :global(.ant-upload-drag p.ant-upload-hint) {
   color: var(--muted);
+}
+
+.batch {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.batch > :global(.ant-progress) {
+  flex: 1;
+}
+
+.notice {
+  margin-top: 16px;
+}
+
+.choices {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
 }
