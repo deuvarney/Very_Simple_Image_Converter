@@ -87,3 +87,37 @@ test.describe("with a French browser", () => {
     );
   });
 });
+
+test("has a pre-rendered page for each language", async ({ request }) => {
+  for (const code of LANGUAGE_CODES) {
+    const path = code === "en" ? "./" : `./${code}/`;
+    const html = await (await request.get(path)).text();
+    const { header } = messages(code);
+    expect(html).toContain(`<html lang="${LANGUAGES[code].locale}"`);
+    expect(html).toContain(`<title>${header.title}</title>`);
+    expect(html).toContain('hrefLang="x-default"');
+    expect(html).toContain("og.png");
+  }
+});
+
+test("moves to the language's address without losing images", async ({
+  page,
+}) => {
+  await page.goto("./fr/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    messages("fr").header.title,
+  );
+  await upload(page, await image(page, "dot.png"));
+
+  await page.getByRole("combobox", { name: "Langue" }).click();
+  await page.getByTitle("Deutsch").click();
+  await expect(page).toHaveURL(/\/de\/$/);
+  await expect(page.getByRole("heading", { name: "dot" })).toBeVisible();
+
+  await page.getByRole("combobox", { name: "Sprache" }).click();
+  await page.getByTitle("English").click();
+  await expect(page).not.toHaveURL(/\/de\/$/);
+  await expect(page.getByRole("heading", { name: "dot" })).toBeVisible();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});

@@ -17,7 +17,15 @@ if (isGithubActions) {
 
 nextConfig.assetPrefix = assetPrefix
 nextConfig.basePath = basePath
-nextConfig.env = { NEXT_PUBLIC_BASE_PATH: basePath }
+const owner = (process.env.GITHUB_REPOSITORY ?? '').split('/')[0]
+nextConfig.env = {
+  NEXT_PUBLIC_BASE_PATH: basePath,
+  NEXT_PUBLIC_SITE_URL: isGithubActions
+    ? `https://${owner}.github.io${basePath}`
+    : 'http://localhost:3000',
+}
+// Each language page is a folder, such as /fr/
+nextConfig.trailingSlash = true
 nextConfig.output = 'export'
 
 export default nextConfig;

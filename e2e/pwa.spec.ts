@@ -135,3 +135,13 @@ test("offers to reload when a new version is deployed", async ({ page }) => {
     await writeFile("out/sw.js", original);
   }
 });
+
+test("opens a language page offline", async ({ page, context }) => {
+  await page.goto("./");
+  await controlled(page);
+  await context.setOffline(true);
+  await page.goto("./ja/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+  await upload(page, await image(page, "dot.png"));
+  await expect(page.getByRole("heading", { name: "dot" })).toBeVisible();
+});

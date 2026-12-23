@@ -12,6 +12,9 @@ const files = entries
   .map((entry) => relative(out, join(entry.parentPath, entry.name)))
   // Skip dotfiles, a previous service worker, and copied TypeScript sources
   .filter((file) => !/(^|[\\/])\.|^sw\.js$|\.ts$/.test(file))
+  // Not needed offline: the link preview image, and the data Next fetches when
+  // navigating between pages, which this app never does
+  .filter((file) => !/^og\.png$|^[a-z]{2}[\\/].*\.txt$/.test(file))
   .sort();
 
 // The large codecs are left out of the first download (see sw-template.js)
@@ -35,10 +38,11 @@ for (const file of files) hash.update(file).update(await readFile(join(out, file
 const version = hash.digest("hex").slice(0, 12);
 
 // URLs are relative to the service worker, so any base path works
-const toURL = (file) =>
-  file === "index.html"
-    ? "./"
-    : file.split(sep).map(encodeURIComponent).join("/");
+const toURL = (file) => {
+  const url = file.split(sep).map(encodeURIComponent).join("/");
+  // Pages are requested as folders
+  return url === "index.html" ? "./" : url.replace(/\/index\.html$/, "/");
+};
 
 const core = [];
 const packs = { avif: [], webp: [], heic: [] };
