@@ -58,7 +58,11 @@
     "downloadAllName": "Tout télécharger : {name}",
     "remove": "Retirer",
     "removeName": "Retirer {name}",
-    "results": "Images converties"
+    "results": "Images converties",
+    "failed": "Impossible de convertir cette image.",
+    "needsDownload": "Connectez-vous à Internet pour télécharger ce qu’il faut pour {codec}, puis réessayez.",
+    "retry": "Réessayer",
+    "retryName": "Réessayer : {name}"
   },
   "status": {
     "converting": "Conversion de {pending} images sur {total}",
@@ -85,5 +89,14 @@
   "footer": {
     "license": "Gratuit et open source (MIT)",
     "source": "Voir sur GitHub"
+  },
+  "notes": {
+    "metadata": "Les fichiers convertis ne conservent pas les métadonnées, comme la position ou l’appareil photo.",
+    "largeBatch": "Ce lot est très volumineux. La mémoire peut manquer, surtout sur un téléphone. Essayez des groupes plus petits."
+  },
+  "crash": {
+    "title": "Une erreur s’est produite",
+    "description": "Rechargez la page pour recommencer. Les fichiers de votre appareil ne sont pas touchés.",
+    "reload": "Recharger"
   }
 }

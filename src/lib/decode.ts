@@ -1,3 +1,5 @@
+import { loadCodec } from "./codec";
+
 /** Decode natively where possible, falling back to libheif for HEIC. */
 export async function decode(file: Blob): Promise<ImageBitmap> {
   try {
@@ -16,7 +18,10 @@ function isHeif(bytes: Uint8Array) {
 }
 
 async function decodeHeif(bytes: Uint8Array) {
-  const { default: libheif } = await import("libheif-js/wasm-bundle");
+  const { default: libheif } = await loadCodec(
+    "heic",
+    () => import("libheif-js/wasm-bundle"),
+  );
   const images = new libheif.HeifDecoder().decode(bytes);
   if (!images.length) throw new Error("No image found in HEIF file");
   try {

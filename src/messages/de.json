@@ -58,7 +58,11 @@
     "downloadAllName": "Alle herunterladen: {name}",
     "remove": "Entfernen",
     "removeName": "Entfernen: {name}",
-    "results": "Umgewandelte Bilder"
+    "results": "Umgewandelte Bilder",
+    "failed": "Dieses Bild konnte nicht umgewandelt werden.",
+    "needsDownload": "Verbinde dich mit dem Internet, um das für {codec} Nötige zu laden, und versuche es erneut.",
+    "retry": "Erneut versuchen",
+    "retryName": "Erneut versuchen: {name}"
   },
   "status": {
     "converting": "{pending} von {total} Bildern werden umgewandelt",
@@ -85,5 +89,14 @@
   "footer": {
     "license": "Kostenlos und quelloffen (MIT)",
     "source": "Auf GitHub ansehen"
+  },
+  "notes": {
+    "metadata": "Umgewandelte Dateien behalten keine Metadaten wie Standort oder Kameradaten.",
+    "largeBatch": "Das ist ein sehr großer Stapel. Der Speicher kann ausgehen, besonders auf dem Handy. Nimm kleinere Gruppen."
+  },
+  "crash": {
+    "title": "Etwas ist schiefgelaufen",
+    "description": "Lade die Seite neu. Die Dateien auf deinem Gerät sind nicht betroffen.",
+    "reload": "Neu laden"
   }
 }

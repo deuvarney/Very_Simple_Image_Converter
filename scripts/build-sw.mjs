@@ -14,22 +14,50 @@ const files = entries
   .filter((file) => !/(^|[\\/])\.|^sw\.js$|\.ts$/.test(file))
   .sort();
 
+// The large codecs are left out of the first download (see sw-template.js)
+async function packOf(file) {
+  if (file.endsWith(".wasm")) {
+    if (file.includes("avif")) return "avif";
+    if (file.includes("webp")) return "webp";
+  }
+  if (file.endsWith(".js")) {
+    const source = await readFile(join(out, file), "utf8");
+    // libheif carries its WebAssembly inside the script
+    if (source.length > 1_000_000 && source.includes("HeifDecoder")) {
+      return "heic";
+    }
+  }
+}
+
 const template = await readFile(join(import.meta.dirname, "sw-template.js"), "utf8");
 const hash = createHash("sha256").update(template);
 for (const file of files) hash.update(file).update(await readFile(join(out, file)));
 const version = hash.digest("hex").slice(0, 12);
 
 // URLs are relative to the service worker, so any base path works
-const urls = files.map((file) =>
+const toURL = (file) =>
   file === "index.html"
     ? "./"
-    : file.split(sep).map(encodeURIComponent).join("/"),
-);
+    : file.split(sep).map(encodeURIComponent).join("/");
+
+const core = [];
+const packs = { avif: [], webp: [], heic: [] };
+for (const file of files) {
+  const pack = await packOf(file);
+  (pack ? packs[pack] : core).push(toURL(file));
+}
+// A renamed or moved codec must not slip back into the first download unnoticed
+for (const [pack, urls] of Object.entries(packs)) {
+  if (!urls.length) throw new Error(`No files found for the ${pack} codec`);
+}
 
 await writeFile(
   join(out, "sw.js"),
   template
     .replace('"__VERSION__"', JSON.stringify(version))
-    .replace("__FILES__", JSON.stringify(urls, null, 2)),
+    .replace("__FILES__", JSON.stringify(core, null, 2))
+    .replace("__PACKS__", JSON.stringify(packs, null, 2)),
 );
-console.log(`Service worker ${version}: ${files.length} files`);
+console.log(
+  `Service worker ${version}: ${core.length} files, plus codecs on demand`,
+);

@@ -1,6 +1,10 @@
 import { useTranslations } from "use-intl";
-import { DeleteOutlined, DownloadOutlined } from "@ant-design/icons";
-import { Button, Card, Image, Spin } from "antd";
+import {
+  DeleteOutlined,
+  DownloadOutlined,
+  FileImageOutlined,
+} from "@ant-design/icons";
+import { Alert, Button, Card, Image, Spin } from "antd";
 import { download, downloadZip } from "@/lib/download";
 import { ALL_FORMATS, FORMATS, type Format } from "@/lib/formats";
 import type { Conversion } from "@/lib/conversionStore";
@@ -18,7 +22,13 @@ export default function ResultCard({
 }) {
   const t = useTranslations("card");
   const formatBytes = useBytes();
-  const { name, outputs, width, height, file, status } = conversion;
+  const { name, outputs, width, height, file, status, codec, missing } =
+    conversion;
+  const failed = status === "failed";
+  // Which codecs need a connection before this image is complete
+  const needs = codec
+    ? [codec.toUpperCase()]
+    : (missing ?? []).map((format) => FORMATS[format].label);
   const available = ALL_FORMATS.filter((format) => outputs?.[format]);
   const preview = available.length ? outputs![available[0]]!.url : undefined;
   const filename = (format: Format) => `${name}.${FORMATS[format].extension}`;
@@ -33,6 +43,8 @@ export default function ResultCard({
             <Button onClick={onRetry} aria-label={t("convertName", { name })}>
               {t("convert")}
             </Button>
+          ) : failed || status === "done" ? (
+            <FileImageOutlined className={styles.noPreview} />
           ) : (
             <Spin
               description={t(status === "queued" ? "waiting" : "converting")}
@@ -55,6 +67,26 @@ export default function ResultCard({
           ) : null}
           {t("original", { size: formatBytes(file.size) })}
         </p>
+        {(failed || needs.length > 0) && (
+          <Alert
+            className={styles.problem}
+            type="warning"
+            title={
+              needs.length
+                ? t("needsDownload", { codec: needs.join(", ") })
+                : t("failed")
+            }
+            action={
+              <Button
+                size="small"
+                onClick={onRetry}
+                aria-label={t("retryName", { name })}
+              >
+                {t("retry")}
+              </Button>
+            }
+          />
+        )}
         <div className={styles.formats}>
           {available.map((format) => (
             <Button

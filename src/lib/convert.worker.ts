@@ -1,3 +1,4 @@
+import { CodecError, type Codec } from "./codec";
 import { decode } from "./decode";
 import { encode } from "./encode";
 import type { Format, Settings } from "./formats";
@@ -12,11 +13,13 @@ export interface ConvertResult {
   width: number;
   height: number;
   outputs: Partial<Record<Format, Blob>>;
+  /** Formats skipped because their codec could not be downloaded */
+  missing: Format[];
 }
 
 export type ConvertResponse =
   | { id: number; result: ConvertResult }
-  | { id: number; error: string };
+  | { id: number; error: string; codec?: Codec };
 
 function render(
   bitmap: ImageBitmap,
@@ -48,13 +51,19 @@ async function convert({ file, settings }: ConvertRequest) {
   const bitmap = await decode(file);
   try {
     const size = fit(bitmap, settings.maxSide);
-    const result: ConvertResult = { ...size, outputs: {} };
+    const result: ConvertResult = { ...size, outputs: {}, missing: [] };
     for (const format of settings.formats) {
-      result.outputs[format] = await encode(
-        render(bitmap, format, size),
-        format,
-        settings.quality,
-      );
+      try {
+        result.outputs[format] = await encode(
+          render(bitmap, format, size),
+          format,
+          settings.quality,
+        );
+      } catch (error) {
+        // The other formats are still worth having
+        if (!(error instanceof CodecError)) throw error;
+        result.missing.push(format);
+      }
     }
     return result;
   } finally {
@@ -71,7 +80,11 @@ self.onmessage = ({ data }: MessageEvent<ConvertRequest>) => {
     try {
       response = { id: data.id, result: await convert(data) };
     } catch (error) {
-      response = { id: data.id, error: String(error) };
+      response = {
+        id: data.id,
+        error: String(error),
+        codec: error instanceof CodecError ? error.codec : undefined,
+      };
     }
     self.postMessage(response);
   });

@@ -58,7 +58,11 @@
     "downloadAllName": "全部下载：{name}",
     "remove": "移除",
     "removeName": "移除 {name}",
-    "results": "已转换的图片"
+    "results": "已转换的图片",
+    "failed": "无法转换这张图片。",
+    "needsDownload": "请连接网络以下载 {codec} 所需的组件，然后重试。",
+    "retry": "重试",
+    "retryName": "重试：{name}"
   },
   "status": {
     "converting": "正在转换 {pending}/{total} 张图片",
@@ -85,5 +89,14 @@
   "footer": {
     "license": "免费开源（MIT）",
     "source": "在 GitHub 上查看"
+  },
+  "notes": {
+    "metadata": "转换后的文件不保留位置、相机信息等元数据。",
+    "largeBatch": "这批图片很大，可能会耗尽内存（尤其是在手机上）。建议分批处理。"
+  },
+  "crash": {
+    "title": "出错了",
+    "description": "请重新加载页面重新开始。您设备上的文件不受影响。",
+    "reload": "重新加载"
   }
 }
