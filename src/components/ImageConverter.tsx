@@ -3,11 +3,12 @@
 import {
   DownloadOutlined,
   InboxOutlined,
-  LockOutlined,
 } from "@ant-design/icons";
 import { App, Button, Upload } from "antd";
 import { downloadZip } from "@/lib/download";
 import { ACCEPT, FORMATS, isSupported, type Format } from "@/lib/formats";
+import Features from "./Features";
+import PageHeader from "./PageHeader";
 import ResultCard from "./ResultCard";
 import SettingsPanel from "./SettingsPanel";
 import { useConversions } from "./useConversions";
@@ -55,31 +56,31 @@ function Converter() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <h1>Very Simple Image Converter</h1>
-        <p>
-          <LockOutlined /> Your images never leave your device. Everything is
-          converted in your browser.
-        </p>
-      </header>
+      <PageHeader />
+
+      <div
+        className={`${styles.dropArea} ${conversions.length ? styles.compact : ""}`}
+      >
+        <Upload.Dragger
+          accept={ACCEPT}
+          multiple
+          showUploadList={false}
+          beforeUpload={(file) => {
+            addFile(file.uid, file);
+            return false; // Never send the file anywhere
+          }}
+        >
+          <p className="ant-upload-drag-icon">
+            <InboxOutlined />
+          </p>
+          <p className="ant-upload-text">Drop images here</p>
+          {/* Styled as a button; the whole area is already the control */}
+          <span className={styles.choose}>Choose images</span>
+          <p className="ant-upload-hint">WEBP, PNG, JPEG, AVIF or HEIC</p>
+        </Upload.Dragger>
+      </div>
 
       <SettingsPanel settings={settings} onChange={changeSettings} />
-
-      <Upload.Dragger
-        accept={ACCEPT}
-        multiple
-        showUploadList={false}
-        beforeUpload={(file) => {
-          addFile(file.uid, file);
-          return false; // Never send the file anywhere
-        }}
-      >
-        <p className="ant-upload-drag-icon">
-          <InboxOutlined />
-        </p>
-        <p className="ant-upload-text">Drop images here, or click to choose</p>
-        <p className="ant-upload-hint">WEBP, PNG, JPEG, AVIF or HEIC</p>
-      </Upload.Dragger>
 
       {conversions.length > 1 && (
         <div className={styles.toolbar}>
@@ -103,6 +104,15 @@ function Converter() {
           />
         ))}
       </ul>
+
+      {conversions.length === 0 && <Features />}
+
+      <footer className={styles.footer}>
+        Free and open source (MIT) ·{" "}
+        <a href="https://github.com/deuvarney/Very_Simple_Image_Converter">
+          View on GitHub
+        </a>
+      </footer>
     </main>
   );
 }

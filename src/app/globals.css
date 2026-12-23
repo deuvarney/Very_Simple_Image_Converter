@@ -6,5 +6,7 @@
 
 body {
   color: #1f1f1f;
-  background: #f7f8fa;
+  background:
+    radial-gradient(ellipse 90% 420px at 50% 0, #dbeafe, transparent) no-repeat,
+    #f7f8fa;
 }
