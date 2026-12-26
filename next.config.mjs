@@ -4,7 +4,9 @@ const nextConfig = {
   agentRules: false,
 };
 
-const isGithubActions = process.env.GITHUB_ACTIONS || false
+// Storybook and its tests read this file too, but serve from their own root
+const isStorybook = process.env.STORYBOOK || process.env.VITEST
+const isGithubActions = (!isStorybook && process.env.GITHUB_ACTIONS) || false
 
 let assetPrefix = ''
 let basePath = ''

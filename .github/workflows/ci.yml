@@ -44,16 +44,22 @@ jobs:
       - name: Unit tests
         run: yarn test:unit
 
+      - name: Install test browsers
+        # The stories need Chromium; the end-to-end tests also need WebKit
+        run: yarn playwright install --with-deps ${{ env.E2E == 'true' && 'chromium webkit' || 'chromium' }}
+
+      - name: Component tests
+        run: yarn test:stories
+
+      - name: Build Storybook
+        run: yarn build-storybook
+
       - name: Build
         run: yarn build
 
       - name: Note the skipped tests
         if: env.E2E != 'true'
         run: echo "::warning::Browser tests and Lighthouse were skipped (skip-e2e label)"
-
-      - name: Install test browsers
-        if: env.E2E == 'true'
-        run: yarn playwright install --with-deps chromium webkit
 
       - name: Test
         if: env.E2E == 'true'

@@ -59,6 +59,10 @@ flowchart LR
 
 Where to look: [the queue](src/lib/conversionStore.ts), [the worker](src/lib/convert.worker.ts), [the service worker](scripts/sw-template.js).
 
+## Components
+
+The interface is built with [Ant Design](https://ant.design/). Storybook shows each part in the states that are awkward to reach in the app, such as a missing codec or the crash screen, with theme and language switches in the toolbar. Every story is also a test, including an accessibility scan.
+
 ## Offline and installing
 
 After one visit the app works without a connection. Chrome and Edge offer to install it from the address bar; in Safari use **Add to Home Screen** or **Add to Dock**. Once installed in desktop Chrome or Edge, it also appears under "Open with" for images.
@@ -76,6 +80,8 @@ yarn dev        # http://localhost:3000
 yarn lint
 yarn typecheck
 yarn test:unit  # queue and helpers, with Vitest
+yarn storybook  # the components on their own, at http://localhost:6006
+yarn test:stories  # renders, scans and clicks through every story
 yarn build      # static export and service worker, in ./out
 yarn test       # browser and accessibility tests against ./out
 ```

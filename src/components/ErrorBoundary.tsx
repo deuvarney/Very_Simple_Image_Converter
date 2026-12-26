@@ -24,17 +24,19 @@ export default class ErrorBoundary extends Component<
     if (!this.state.failed) return children;
 
     return (
-      <main role="alert">
-        <Result
-          status="error"
-          title={title}
-          subTitle={description}
-          extra={
-            <Button type="primary" onClick={() => window.location.reload()}>
-              {action}
-            </Button>
-          }
-        />
+      <main>
+        <div role="alert">
+          <Result
+            status="error"
+            title={title}
+            subTitle={description}
+            extra={
+              <Button type="primary" onClick={() => window.location.reload()}>
+                {action}
+              </Button>
+            }
+          />
+        </div>
       </main>
     );
   }
