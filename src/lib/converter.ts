@@ -31,6 +31,9 @@ function createWorker() {
     else request?.reject(new Error(data.error));
   };
   created.onerror = () => {
+    // A worker stopped while still loading can report an error afterwards, when
+    // the pending request belongs to its replacement
+    if (worker !== created) return;
     pending.forEach(({ reject }) => reject(new Error("Conversion failed")));
     pending.clear();
     created.terminate();
