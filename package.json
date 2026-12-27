@@ -5,7 +5,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/build-sw.mjs && yarn build-storybook:site",
+    "build": "next build && node scripts/add-csp.mjs && node scripts/build-sw.mjs && yarn build-storybook:site",
     "test": "playwright test",
     "test:unit": "vitest run --project unit",
     "test:stories": "vitest run --project storybook",
