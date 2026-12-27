@@ -18,6 +18,8 @@ const types = {
   ".wasm": "application/wasm",
   ".ico": "image/x-icon",
   ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".json": "application/json",
   ".webmanifest": "application/manifest+json",
   ".woff2": "font/woff2",
 };

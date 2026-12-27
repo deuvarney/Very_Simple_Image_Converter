@@ -17,6 +17,15 @@ if (isGithubActions) {
   basePath = `/${repo}`
 }
 
+// The copy of Storybook published with the site lives one folder further down
+if (process.env.STORYBOOK_SITE) {
+  const repo = process.env.GITHUB_ACTIONS
+    ? `/${process.env.GITHUB_REPOSITORY.replace(/.*?\//, '')}`
+    : ''
+  basePath = `${repo}/storybook`
+  assetPrefix = `${basePath}/`
+}
+
 nextConfig.assetPrefix = assetPrefix
 nextConfig.basePath = basePath
 const owner = (process.env.GITHUB_REPOSITORY ?? '').split('/')[0]

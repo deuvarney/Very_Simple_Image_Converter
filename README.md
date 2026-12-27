@@ -2,7 +2,7 @@
 
 Convert images to WebP, PNG, JPEG, AVIF and ICO in your browser. Nothing is uploaded: there is no server.
 
-**[Open the app](https://deuvarney.github.io/Very_Simple_Image_Converter/)**
+**[Open the app](https://deuvarney.github.io/Very_Simple_Image_Converter/)** · **[Browse the components](https://deuvarney.github.io/Very_Simple_Image_Converter/storybook/)**
 
 It is a small app built the way a larger one would be: tested, accessible, translated, installable and able to work offline.
 
@@ -82,7 +82,7 @@ yarn typecheck
 yarn test:unit  # queue and helpers, with Vitest
 yarn storybook  # the components on their own, at http://localhost:6006
 yarn test:stories  # renders, scans and clicks through every story
-yarn build      # static export and service worker, in ./out
+yarn build      # static export, service worker and Storybook, in ./out
 yarn test       # browser and accessibility tests against ./out
 ```
 
