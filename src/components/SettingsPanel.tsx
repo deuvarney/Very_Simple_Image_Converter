@@ -1,10 +1,15 @@
 import { useTranslations } from "use-intl";
-import { Card, Checkbox, Select, Slider } from "antd";
+import { Button, Card, Checkbox, Select, Slider } from "antd";
 import { useState } from "react";
-import { ALL_FORMATS, FORMATS, type Settings } from "@/lib/formats";
+import {
+  ALL_FORMATS,
+  DEFAULT_SETTINGS,
+  FORMATS,
+  MAX_SIDES,
+  type Settings,
+} from "@/lib/formats";
+import { isDefault } from "@/lib/settings";
 import styles from "./converter.module.css";
-
-const SIZES = [3840, 1920, 1280, 640];
 
 export default function SettingsPanel({
   settings,
@@ -60,13 +65,22 @@ export default function SettingsPanel({
           value={settings.maxSide}
           options={[
             { value: 0, label: t("original") },
-            ...SIZES.map((size) => ({
+            ...MAX_SIDES.slice(1).map((size) => ({
               value: size,
               label: t("pixels", { size: String(size) }),
             })),
           ]}
           onChange={(maxSide) => onChange({ maxSide })}
         />
+        {/* Always there, so nothing moves when saved settings load */}
+        <Button
+          type="link"
+          className={styles.reset}
+          disabled={isDefault(settings)}
+          onClick={() => onChange(DEFAULT_SETTINGS)}
+        >
+          {t("reset")}
+        </Button>
       </div>
     </Card>
   );

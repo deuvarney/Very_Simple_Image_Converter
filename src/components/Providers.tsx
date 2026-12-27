@@ -27,6 +27,7 @@ export default function Providers({
           // Likewise for the red text on the Remove buttons
           token: {
             colorPrimary: "#0958d9",
+            colorLink: isDark ? "#69b1ff" : "#0958d9",
             colorError: isDark ? "#ff7875" : "#cf1322",
           },
           // The dark algorithm leaves the slider barely visible

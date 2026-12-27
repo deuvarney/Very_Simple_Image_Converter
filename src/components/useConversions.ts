@@ -17,6 +17,8 @@ export function useConversions(onError: (filename: string) => void) {
 
   useEffect(() => {
     store.setErrorHandler((filename) => report(filename));
+    // After the first render, which has to match the exported HTML
+    store.remember(() => window.localStorage);
   }, [store]);
 
   return { ...state, store };

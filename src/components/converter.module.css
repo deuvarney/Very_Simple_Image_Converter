@@ -183,6 +183,10 @@
   white-space: normal;
 }
 
+.reset:global(.ant-btn) {
+  padding: 0;
+}
+
 .footer {
   margin-top: auto;
   padding-top: 48px;

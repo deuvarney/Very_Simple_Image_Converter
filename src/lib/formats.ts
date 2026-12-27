@@ -18,6 +18,9 @@ export interface Settings {
   maxSide: number;
 }
 
+/** The choices offered for the longest side. */
+export const MAX_SIDES = [0, 3840, 1920, 1280, 640];
+
 export const DEFAULT_SETTINGS: Settings = {
   // AVIF is slow to encode, so it is opt-in
   formats: ["webp", "png", "jpeg"],

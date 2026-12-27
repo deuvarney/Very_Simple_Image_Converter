@@ -27,7 +27,8 @@
     "note": "对 PNG 和 ICO 无效。AVIF 生成较慢。ICO 用于网站图标，最大 256 px。",
     "longestSide": "最长边",
     "original": "原始尺寸",
-    "pixels": "{size} px"
+    "pixels": "{size} px",
+    "reset": "重置设置"
   },
   "batch": {
     "progress": "已转换 {done}/{total}",

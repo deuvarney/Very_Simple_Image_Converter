@@ -27,7 +27,8 @@
     "note": "PNG と ICO には影響しません。AVIF は作成に時間がかかります。ICO はファビコン用（最大 256 px）です。",
     "longestSide": "長辺",
     "original": "元のサイズ",
-    "pixels": "{size} px"
+    "pixels": "{size} px",
+    "reset": "設定をリセット"
   },
   "batch": {
     "progress": "{total} 件中 {done} 件を変換済み",

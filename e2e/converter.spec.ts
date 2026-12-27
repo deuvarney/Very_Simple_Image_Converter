@@ -220,3 +220,18 @@ test("says how much smaller or larger each result is", async ({ page }) => {
     /WEBP \d+% smaller/,
   );
 });
+
+test("remembers settings between visits, and can reset them", async ({
+  page,
+}) => {
+  await page.goto("./");
+  const avif = page.getByRole("checkbox", { name: "AVIF" });
+  const reset = page.getByRole("button", { name: "Reset settings" });
+  await expect(reset).toBeDisabled();
+  await avif.check();
+
+  await page.reload();
+  await expect(avif).toBeChecked();
+  await reset.click();
+  await expect(avif).not.toBeChecked();
+});

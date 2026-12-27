@@ -27,7 +27,8 @@
     "note": "PNG और ICO पर लागू नहीं। AVIF बनने में ज़्यादा समय लेता है। ICO फ़ेविकॉन के लिए है, 256 px तक।",
     "longestSide": "सबसे लंबी भुजा",
     "original": "मूल आकार",
-    "pixels": "{size} px"
+    "pixels": "{size} px",
+    "reset": "सेटिंग रीसेट करें"
   },
   "batch": {
     "progress": "{total} में से {done} बदली गईं",

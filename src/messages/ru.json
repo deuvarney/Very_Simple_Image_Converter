@@ -27,7 +27,8 @@
     "note": "Не влияет на PNG и ICO. AVIF создаётся дольше. ICO — для значков сайта, до 256 px.",
     "longestSide": "Длинная сторона",
     "original": "Исходный размер",
-    "pixels": "{size} px"
+    "pixels": "{size} px",
+    "reset": "Сбросить настройки"
   },
   "batch": {
     "progress": "Преобразовано {done} из {total}",
