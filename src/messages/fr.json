@@ -66,7 +66,10 @@
     "retryName": "Réessayer : {name}",
     "overTarget": "Impossible de passer sous la taille visée pour {formats}.",
     "compare": "Comparer",
-    "compareName": "Comparer : {name}"
+    "compareName": "Comparer : {name}",
+    "animationKept": "Image animée. Seul le WEBP conserve l’animation.",
+    "animationAvailable": "Image animée. Choisissez WEBP pour conserver l’animation.",
+    "animationUnsupported": "Image animée, mais ce navigateur ne peut convertir que la première image."
   },
   "status": {
     "converting": "Conversion de {pending} images sur {total}",

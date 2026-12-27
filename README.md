@@ -17,7 +17,7 @@ It is a small app built the way a larger one would be: tested, accessible, trans
 
 ## Features
 
-- **Input:** WebP, PNG, JPEG, AVIF, HEIC, GIF, BMP and SVG (animated images keep only their first frame)
+- **Input:** WebP, PNG, JPEG, AVIF, HEIC, GIF, BMP and SVG (animated GIF, PNG and WebP stay animated when converted to WebP, in browsers with ImageDecoder)
 - **Output:** WebP, PNG and JPEG by default, AVIF and ICO (favicons) as options
 - Quality and maximum size settings
 - Advanced options: rotate, flip, a target file size, lossless WebP, JPEG background colour and a file name pattern

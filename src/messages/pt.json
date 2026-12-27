@@ -66,7 +66,10 @@
     "retryName": "Tentar de novo: {name}",
     "overTarget": "Não foi possível deixar {formats} abaixo do tamanho desejado.",
     "compare": "Comparar",
-    "compareName": "Comparar: {name}"
+    "compareName": "Comparar: {name}",
+    "animationKept": "Animada. Apenas WEBP mantém a animação.",
+    "animationAvailable": "Animada. Escolha WEBP para manter a animação.",
+    "animationUnsupported": "Animada, mas este navegador só consegue converter o primeiro quadro."
   },
   "status": {
     "converting": "Convertendo {pending} de {total} imagens",

@@ -11,7 +11,7 @@ export default defineConfig({
     // The logic that unit tests own; the browser code is covered by e2e/
     coverage: {
       include: [
-        "src/lib/{conversionStore,converter,formats,languages,limits,names,settings,sizes,target}.ts",
+        "src/lib/{animation,conversionStore,converter,formats,languages,limits,names,settings,sizes,target}.ts",
       ],
       thresholds: { statements: 80, branches: 70, functions: 80, lines: 80 },
     },
