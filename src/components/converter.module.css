@@ -351,3 +351,8 @@
   justify-content: space-between;
   gap: 4px 16px;
 }
+
+/* The browser default for <small> is under 12px */
+.settings small {
+  font-size: 0.75rem;
+}
