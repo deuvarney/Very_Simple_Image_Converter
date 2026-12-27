@@ -24,6 +24,7 @@ export interface Conversion {
   codec?: Codec;
   /** Formats skipped because their codec could not be downloaded */
   missing?: Format[];
+  overTarget?: Format[];
   /** Part of the batch that is running now, for the progress count */
   inBatch: boolean;
   width?: number;
@@ -240,13 +241,14 @@ export class ConversionStore {
       }
       const previous = this.find(next.id);
       if (previous) revoke(previous);
-      const { width, height, missing } = result;
+      const { width, height, missing, overTarget } = result;
       this.patch(next.id, {
         status: "done",
         width,
         height,
         outputs,
         missing,
+        overTarget,
       });
     } catch (error) {
       if (this.active !== job) return;

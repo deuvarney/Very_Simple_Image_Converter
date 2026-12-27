@@ -9,14 +9,20 @@ import {
   type Settings,
 } from "@/lib/formats";
 import { isDefault } from "@/lib/settings";
+import { DEFAULT_PATTERN } from "@/lib/names";
+import AdvancedSettings from "./AdvancedSettings";
 import styles from "./converter.module.css";
 
 export default function SettingsPanel({
   settings,
   onChange,
+  pattern = DEFAULT_PATTERN,
+  onPatternChange = () => {},
 }: {
   settings: Settings;
   onChange: (changes: Partial<Settings>) => void;
+  pattern?: string;
+  onPatternChange?: (pattern: string) => void;
 }) {
   const t = useTranslations("settings");
   // Follow the slider while dragging, but only convert once it is released
@@ -76,12 +82,21 @@ export default function SettingsPanel({
         <Button
           type="link"
           className={styles.reset}
-          disabled={isDefault(settings)}
-          onClick={() => onChange(DEFAULT_SETTINGS)}
+          disabled={isDefault(settings) && pattern === DEFAULT_PATTERN}
+          onClick={() => {
+            onPatternChange(DEFAULT_PATTERN);
+            if (!isDefault(settings)) onChange(DEFAULT_SETTINGS);
+          }}
         >
           {t("reset")}
         </Button>
       </div>
+      <AdvancedSettings
+        settings={settings}
+        onChange={onChange}
+        pattern={pattern}
+        onPatternChange={onPatternChange}
+      />
     </Card>
   );
 }

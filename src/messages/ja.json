@@ -63,7 +63,8 @@
     "failed": "この画像は変換できませんでした。",
     "needsDownload": "{codec} に必要なファイルを取得するため、インターネットに接続してから再試行してください。",
     "retry": "再試行",
-    "retryName": "再試行：{name}"
+    "retryName": "再試行：{name}",
+    "overTarget": "{formats} は目標サイズ以下にできませんでした。"
   },
   "status": {
     "converting": "{total} 枚中 {pending} 枚を変換中",
@@ -106,5 +107,17 @@
     "larger": "{percent} 増加",
     "same": "同じサイズ",
     "totals": "すべての画像（元画像との比較）:"
+  },
+  "advanced": {
+    "title": "詳細設定",
+    "rotate": "回転",
+    "none": "なし",
+    "flip": "左右反転",
+    "targetSize": "目標ファイルサイズ",
+    "targetHelp": "WebP、JPEG、AVIF が対象です。品質は必要な分だけ下げます。",
+    "background": "JPEG の背景色",
+    "lossless": "ロスレス WebP",
+    "fileName": "ファイル名",
+    "fileNameHelp": "{tokens} を使用できます"
   }
 }

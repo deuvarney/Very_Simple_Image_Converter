@@ -63,7 +63,8 @@
     "failed": "تعذّر تحويل هذه الصورة.",
     "needsDownload": "اتصل بالإنترنت لتنزيل ما تحتاجه صيغة {codec} ثم أعد المحاولة.",
     "retry": "إعادة المحاولة",
-    "retryName": "إعادة المحاولة: {name}"
+    "retryName": "إعادة المحاولة: {name}",
+    "overTarget": "تعذّر تصغير {formats} إلى الحجم المستهدف."
   },
   "status": {
     "converting": "جارٍ تحويل {pending} من {total} من الصور",
@@ -106,5 +107,17 @@
     "larger": "أكبر بنسبة {percent}",
     "same": "الحجم نفسه",
     "totals": "كل الصور مقارنةً بالأصلية:"
+  },
+  "advanced": {
+    "title": "خيارات متقدمة",
+    "rotate": "تدوير",
+    "none": "بلا",
+    "flip": "قلب أفقي",
+    "targetSize": "حجم الملف المستهدف",
+    "targetHelp": "لصيغ WebP وJPEG وAVIF. تُخفَّض الجودة بقدر الحاجة فقط.",
+    "background": "لون خلفية JPEG",
+    "lossless": "WebP دون فقدان",
+    "fileName": "اسم الملف",
+    "fileNameHelp": "يمكنك استخدام {tokens}"
   }
 }

@@ -36,7 +36,7 @@ beforeEach(() => {
                 .filter((format) => !missing.includes(format))
                 .map((format) => [format, new Blob(["y"])]),
             );
-            resolve({ width: 1, height: 1, outputs, missing });
+            resolve({ width: 1, height: 1, outputs, missing, overTarget: [] });
             await settle();
           },
           fail: async (error) => {
