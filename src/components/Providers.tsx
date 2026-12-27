@@ -1,25 +1,25 @@
 import { App, ConfigProvider, theme } from "antd";
 import { IntlProvider } from "use-intl";
-import { ANTD_LOCALES } from "@/i18n";
-import { MESSAGES } from "@/i18n/messages";
-import { LANGUAGES, type Language } from "@/lib/languages";
+import type { Bundle } from "@/i18n/bundle";
+import "@/i18n";
+import { LANGUAGES } from "@/lib/languages";
 
 /** Language and theme for everything inside. The app and Storybook share it. */
 export default function Providers({
-  language,
+  bundle: { language, messages, antd },
   isDark,
   children,
 }: {
-  language: Language;
+  bundle: Bundle;
   isDark: boolean;
   children: React.ReactNode;
 }) {
   const { locale, dir } = LANGUAGES[language];
 
   return (
-    <IntlProvider locale={locale} messages={MESSAGES[language]} timeZone="UTC">
+    <IntlProvider locale={locale} messages={messages} timeZone="UTC">
       <ConfigProvider
-        locale={ANTD_LOCALES[language]}
+        locale={antd}
         direction={dir}
         theme={{
           algorithm: isDark ? theme.darkAlgorithm : theme.defaultAlgorithm,

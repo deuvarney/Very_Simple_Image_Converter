@@ -7,7 +7,8 @@ import { Alert, App, Button, Popconfirm, Upload } from "antd";
 import type { Conversion } from "@/lib/conversionStore";
 import { downloadZip } from "@/lib/download";
 import { ACCEPT, FORMATS, isSupported, type Format } from "@/lib/formats";
-import { LANGUAGES, type Language } from "@/lib/languages";
+import type { Bundle } from "@/i18n/bundle";
+import { LANGUAGES } from "@/lib/languages";
 import { isLargeBatch } from "@/lib/limits";
 import { fileName, uniqueName } from "@/lib/names";
 import BatchStatus from "./BatchStatus";
@@ -20,6 +21,7 @@ import ResultCard from "./ResultCard";
 import SettingsPanel from "./SettingsPanel";
 import SizeSummary from "./SizeSummary";
 import ThemeSwitch from "./ThemeSwitch";
+import { useBundle } from "./useBundle";
 import { useConversions } from "./useConversions";
 import { useHydrated } from "./useHydrated";
 import { useLanguage } from "./useLanguage";
@@ -251,13 +253,15 @@ function PageText() {
 }
 
 export default function ImageConverter({
-  initialLanguage,
+  initial,
 }: {
-  initialLanguage: Language;
+  /** The language this page was exported in */
+  initial: Bundle;
 }) {
   const { preference, isDark, setPreference } = useTheme();
-  const { language, setLanguage } = useLanguage(initialLanguage);
-  const { locale, dir } = LANGUAGES[language];
+  const { language, setLanguage } = useLanguage(initial.language);
+  const { bundle, ready: translated } = useBundle(language, initial);
+  const { locale, dir } = LANGUAGES[bundle.language];
   const hydrated = useHydrated();
 
   useEffect(() => {
@@ -267,11 +271,12 @@ export default function ImageConverter({
     root.dataset.theme = isDark ? "dark" : "light";
     root.lang = locale;
     root.dir = dir;
-    delete root.dataset.pending;
-  }, [hydrated, isDark, locale, dir]);
+    // Stay hidden rather than show the wrong language for a moment
+    if (translated) delete root.dataset.pending;
+  }, [hydrated, translated, isDark, locale, dir]);
 
   return (
-    <Providers language={language} isDark={isDark}>
+    <Providers bundle={bundle} isDark={isDark}>
       <PageText />
       <Guarded>
         <Converter

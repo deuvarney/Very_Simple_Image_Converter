@@ -100,7 +100,7 @@ Pull requests run all of the above plus Lighthouse. Adding the `skip-e2e` label 
 
 Each language has its own page, such as [/fr/](https://deuvarney.github.io/Very_Simple_Image_Converter/fr/). At the root address the app picks a language from your browser. Switching keeps any images you have added.
 
-Messages are in [src/messages/](src/messages/), with English as the reference. To add a language, copy `en.json`, then register it in [languages.ts](src/lib/languages.ts), [messages.ts](src/i18n/messages.ts) and [index.ts](src/i18n/index.ts). The current translations have not been reviewed by native speakers, so corrections are welcome.
+Messages are in [src/messages/](src/messages/), with English as the reference. To add a language, copy `en.json`, then register it in [languages.ts](src/lib/languages.ts), [load.ts](src/i18n/load.ts) and [all.ts](src/i18n/all.ts). The current translations have not been reviewed by native speakers, so corrections are welcome.
 
 ## License
 

@@ -39,6 +39,7 @@ The `skip-e2e` label skips the browser tests and Lighthouse on a pull request, f
 ## Conventions
 
 - Every visible string comes from `src/messages/`. Add it to all ten files; a missing one is a type error.
+- Client code loads one language at a time through `src/i18n/load.ts`. Never import `src/i18n/all.ts` from a client component.
 - Arabic is right-to-left: use logical CSS properties (`inline-start`, not `left`).
 - Queue behaviour belongs in `src/lib/conversionStore.ts`, outside React, with a unit test.
 - New UI must pass the axe scans in both themes.

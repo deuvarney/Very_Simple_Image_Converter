@@ -2,6 +2,7 @@ import type { Decorator, Preview } from "@storybook/nextjs-vite";
 import { Inter } from "next/font/google";
 import { useEffect } from "react";
 import Providers from "../src/components/Providers";
+import { bundleFor } from "../src/i18n/all";
 import { LANGUAGE_CODES, LANGUAGES, type Language } from "../src/lib/languages";
 import "../src/app/globals.css";
 
@@ -26,7 +27,7 @@ function Page({
   }, [language, isDark]);
 
   return (
-    <Providers language={language} isDark={isDark}>
+    <Providers bundle={bundleFor(language)} isDark={isDark}>
       {children}
     </Providers>
   );
