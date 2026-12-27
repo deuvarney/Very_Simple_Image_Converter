@@ -9,6 +9,7 @@ import { downloadZip } from "@/lib/download";
 import { ACCEPT, FORMATS, isSupported, type Format } from "@/lib/formats";
 import { LANGUAGES, type Language } from "@/lib/languages";
 import { isLargeBatch } from "@/lib/limits";
+import { fileName, uniqueName } from "@/lib/names";
 import BatchStatus from "./BatchStatus";
 import ErrorBoundary from "./ErrorBoundary";
 import Features from "./Features";
@@ -23,6 +24,7 @@ import { useConversions } from "./useConversions";
 import { useHydrated } from "./useHydrated";
 import { useLanguage } from "./useLanguage";
 import { usePaste } from "./usePaste";
+import { usePattern } from "./usePattern";
 import { useLaunchFiles, useServiceWorker } from "./usePwa";
 import { useTheme } from "./useTheme";
 import styles from "./converter.module.css";
@@ -33,6 +35,16 @@ function Converter({ switches }: { switches: React.ReactNode }) {
   const { conversions, settings, deferred, proposed, store } = useConversions(
     (name) => message.error(t("errors.failed", { name })),
   );
+
+  const [pattern, setPattern] = usePattern();
+  const downloadNames = (() => {
+    const taken = new Set<string>();
+    return conversions.map(({ name, width, height }, index) => {
+      const wanted = fileName(pattern, { name, width, height, n: index + 1 });
+      // A pattern without {name} or {n} could repeat within a ZIP
+      return uniqueName(`${wanted}.x`, taken);
+    });
+  })();
 
   function addFile(id: string, file: File) {
     if (isSupported(file)) store.add(id, file);
@@ -89,9 +101,9 @@ function Converter({ switches }: { switches: React.ReactNode }) {
 
   const downloadEverything = () =>
     downloadZip(
-      conversions.flatMap(({ name, outputs }) =>
+      conversions.flatMap(({ outputs }, index) =>
         Object.entries(outputs ?? {}).map(([format, { blob }]) => ({
-          name: `${name}.${FORMATS[format as Format].extension}`,
+          name: `${downloadNames[index]}.${FORMATS[format as Format].extension}`,
           blob,
         })),
       ),
@@ -135,6 +147,8 @@ function Converter({ switches }: { switches: React.ReactNode }) {
         // Show what was last chosen, even before it takes effect
         settings={proposed ?? deferred ?? settings}
         onChange={store.changeSettings}
+        pattern={pattern}
+        onPatternChange={setPattern}
       />
 
       <p className={styles.hint}>{t("notes.metadata")}</p>
@@ -180,6 +194,7 @@ function Converter({ switches }: { switches: React.ReactNode }) {
           <ResultCard
             key={conversion.id}
             conversion={conversion}
+            downloadName={downloadNames[index]}
             onRemove={() => removeAndKeepFocus(conversion, index)}
             onRetry={() => store.retry(conversion.id)}
           />

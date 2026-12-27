@@ -4,7 +4,17 @@ import { isDefault, parseSettings } from "./settings";
 
 describe("saved settings", () => {
   it("are restored", () => {
-    const saved = { formats: ["avif"], quality: 40, maxSide: 640 };
+    const saved = {
+      ...DEFAULT_SETTINGS,
+      formats: ["avif"],
+      quality: 40,
+      maxSide: 640,
+      rotate: 90,
+      flip: true,
+      background: "#000000",
+      lossless: true,
+      targetKB: 200,
+    };
     expect(parseSettings(JSON.stringify(saved))).toEqual(saved);
     expect(isDefault(parseSettings(JSON.stringify(saved)))).toBe(false);
   });

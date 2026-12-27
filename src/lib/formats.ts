@@ -16,16 +16,33 @@ export interface Settings {
   quality: number;
   /** Longest side of the output in pixels; 0 keeps the original size */
   maxSide: number;
+  /** Degrees clockwise */
+  rotate: number;
+  /** Mirror left to right, before rotating */
+  flip: boolean;
+  /** Fills transparent areas in JPEG, which has no transparency */
+  background: string;
+  /** WebP without loss of detail */
+  lossless: boolean;
+  /** Largest wanted size for lossy formats, in kB; 0 for no limit */
+  targetKB: number;
 }
 
 /** The choices offered for the longest side. */
 export const MAX_SIDES = [0, 3840, 1920, 1280, 640];
+
+export const ROTATIONS = [0, 90, 180, 270];
 
 export const DEFAULT_SETTINGS: Settings = {
   // AVIF is slow to encode, so it is opt-in
   formats: ["webp", "png", "jpeg"],
   quality: 85,
   maxSide: 0,
+  rotate: 0,
+  flip: false,
+  background: "#ffffff",
+  lossless: false,
+  targetKB: 0,
 };
 
 const INPUT_TYPES = [

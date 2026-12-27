@@ -20,6 +20,8 @@ It is a small app built the way a larger one would be: tested, accessible, trans
 - **Input:** WebP, PNG, JPEG, AVIF, HEIC, GIF, BMP and SVG (animated images keep only their first frame)
 - **Output:** WebP, PNG and JPEG by default, AVIF and ICO (favicons) as options
 - Quality and maximum size settings
+- Advanced options: rotate, flip, a target file size, lossless WebP, JPEG background colour and a file name pattern
+- Shows how much smaller or larger each result is, and remembers your settings
 - Batches with progress and cancel; changing a setting mid-batch asks what to do
 - Download one format, every format of an image, or everything as a ZIP
 - Drop, choose or paste images

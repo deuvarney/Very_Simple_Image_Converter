@@ -63,7 +63,8 @@
     "failed": "Não foi possível converter esta imagem.",
     "needsDownload": "Conecte-se à internet para baixar o que {codec} precisa e tente de novo.",
     "retry": "Tentar de novo",
-    "retryName": "Tentar de novo: {name}"
+    "retryName": "Tentar de novo: {name}",
+    "overTarget": "Não foi possível deixar {formats} abaixo do tamanho desejado."
   },
   "status": {
     "converting": "Convertendo {pending} de {total} imagens",
@@ -106,5 +107,17 @@
     "larger": "{percent} maior",
     "same": "mesmo tamanho",
     "totals": "Todas as imagens, em relação às originais:"
+  },
+  "advanced": {
+    "title": "Avançado",
+    "rotate": "Girar",
+    "none": "Nenhum",
+    "flip": "Inverter horizontalmente",
+    "targetSize": "Tamanho de arquivo desejado",
+    "targetHelp": "Para WebP, JPEG e AVIF. A qualidade só é reduzida o necessário.",
+    "background": "Cor de fundo no JPEG",
+    "lossless": "WebP sem perdas",
+    "fileName": "Nome do arquivo",
+    "fileNameHelp": "Você pode usar {tokens}"
   }
 }

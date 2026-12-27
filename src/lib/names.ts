@@ -6,3 +6,20 @@ export function uniqueName(filename: string, taken: Set<string>) {
   taken.add(name);
   return name;
 }
+
+export const DEFAULT_PATTERN = "{name}";
+
+/** A download name, without extension, from a pattern such as "{name}-{width}". */
+export function fileName(
+  pattern: string,
+  values: { name: string; width?: number; height?: number; n: number },
+) {
+  const filled = pattern.replace(
+    /\{(name|width|height|n)\}/g,
+    (_, key: keyof typeof values) => String(values[key] ?? ""),
+  );
+  // Characters that file systems reject
+  return (
+    filled.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "-").trim() || values.name
+  );
+}

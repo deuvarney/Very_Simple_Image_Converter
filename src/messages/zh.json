@@ -63,7 +63,8 @@
     "failed": "无法转换这张图片。",
     "needsDownload": "请连接网络以下载 {codec} 所需的组件，然后重试。",
     "retry": "重试",
-    "retryName": "重试：{name}"
+    "retryName": "重试：{name}",
+    "overTarget": "{formats} 无法压缩到目标大小以下。"
   },
   "status": {
     "converting": "正在转换 {pending}/{total} 张图片",
@@ -106,5 +107,17 @@
     "larger": "增大 {percent}",
     "same": "大小相同",
     "totals": "所有图片，与原图相比："
+  },
+  "advanced": {
+    "title": "高级",
+    "rotate": "旋转",
+    "none": "无",
+    "flip": "水平翻转",
+    "targetSize": "目标文件大小",
+    "targetHelp": "适用于 WebP、JPEG 和 AVIF。仅在需要时降低质量。",
+    "background": "JPEG 背景色",
+    "lossless": "无损 WebP",
+    "fileName": "文件名",
+    "fileNameHelp": "可使用 {tokens}"
   }
 }

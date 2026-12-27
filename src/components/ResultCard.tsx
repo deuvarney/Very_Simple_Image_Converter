@@ -14,10 +14,13 @@ import styles from "./converter.module.css";
 
 export default function ResultCard({
   conversion,
+  downloadName = conversion.name,
   onRemove,
   onRetry,
 }: {
   conversion: Conversion;
+  /** Without extension */
+  downloadName?: string;
   onRemove: () => void;
   onRetry: () => void;
 }) {
@@ -33,7 +36,8 @@ export default function ResultCard({
     : (missing ?? []).map((format) => FORMATS[format].label);
   const available = ALL_FORMATS.filter((format) => outputs?.[format]);
   const preview = available.length ? outputs![available[0]]!.url : undefined;
-  const filename = (format: Format) => `${name}.${FORMATS[format].extension}`;
+  const filename = (format: Format) =>
+    `${downloadName}.${FORMATS[format].extension}`;
 
   return (
     <li>
@@ -69,6 +73,15 @@ export default function ResultCard({
           ) : null}
           {t("original", { size: formatBytes(file.size) })}
         </p>
+        {!!conversion.overTarget?.length && (
+          <p className={styles.meta}>
+            {t("overTarget", {
+              formats: conversion.overTarget
+                .map((format) => FORMATS[format].label)
+                .join(", "),
+            })}
+          </p>
+        )}
         {(failed || needs.length > 0) && (
           <Alert
             className={styles.problem}
@@ -123,7 +136,7 @@ export default function ResultCard({
                   name: filename(format),
                   blob: outputs![format]!.blob,
                 })),
-                `${name}.zip`,
+                `${downloadName}.zip`,
               )
             }
           >

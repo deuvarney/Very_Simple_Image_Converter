@@ -39,11 +39,14 @@ export async function encode(
   canvas: OffscreenCanvas,
   format: Format,
   quality: number,
+  lossless = false,
 ) {
   if (format === "ico") return encodeIco(canvas);
 
   const type = FORMATS[format].mime;
-  if (format !== "avif") {
+  // Canvases cannot be asked for lossless WebP, so the codec writes that
+  const exact = format === "webp" && lossless;
+  if (format !== "avif" && !exact) {
     const blob = await canvas.convertToBlob({ type, quality: quality / 100 });
     // Browsers silently fall back to PNG for types they cannot encode
     if (blob.type === type) return blob;
@@ -62,7 +65,10 @@ export async function encode(
       await webp.init();
       return webp.default;
     });
-    return new Blob([await encodeWebp(pixels, { quality })], { type });
+    return new Blob(
+      [await encodeWebp(pixels, { quality, lossless: exact ? 1 : 0 })],
+      { type },
+    );
   }
   throw new Error(`This browser cannot encode ${type}`);
 }
