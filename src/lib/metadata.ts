@@ -31,7 +31,16 @@ export function pageMetadata(language: Language): Metadata {
     description: meta.description,
     manifest: `${basePath}/manifest.webmanifest`,
     icons: {
-      icon: `${basePath}/icons/icon-192.png`,
+      // Browsers look for /favicon.ico at the domain's root, which belongs to
+      // another site on GitHub Pages, so it has to be declared
+      icon: [
+        { url: `${basePath}/favicon.ico`, sizes: "16x16 32x32 48x48" },
+        {
+          url: `${basePath}/icons/icon-192.png`,
+          sizes: "192x192",
+          type: "image/png",
+        },
+      ],
       apple: `${basePath}/icons/apple-touch-icon.png`,
     },
     alternates: { canonical: pageURL(language), languages: alternateURLs() },
