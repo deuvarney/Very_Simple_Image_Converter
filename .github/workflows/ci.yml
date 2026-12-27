@@ -58,6 +58,17 @@ jobs:
       - name: Unit tests
         run: yarn test:unit
 
+      - name: Find the Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      # Saves the browser downloads; their system packages still install each time
+      - name: Cache test browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-${{ env.E2E == 'true' && 'all' || 'chromium' }}
+
       - name: Install test browsers
         # The stories need Chromium; the end-to-end tests also need WebKit
         run: yarn playwright install --with-deps ${{ env.E2E == 'true' && 'chromium webkit' || 'chromium' }}
