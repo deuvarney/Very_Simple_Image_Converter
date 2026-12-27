@@ -1,22 +1,12 @@
 "use client";
 
 import { useEffect, useEffectEvent } from "react";
-import { IntlProvider, useTranslations } from "use-intl";
+import { useTranslations } from "use-intl";
 import {
   DownloadOutlined,
   InboxOutlined,
 } from "@ant-design/icons";
-import {
-  Alert,
-  App,
-  Button,
-  ConfigProvider,
-  Popconfirm,
-  Upload,
-  theme,
-} from "antd";
-import { ANTD_LOCALES } from "@/i18n";
-import { MESSAGES } from "@/i18n/messages";
+import { Alert, App, Button, Popconfirm, Upload } from "antd";
 import type { Conversion } from "@/lib/conversionStore";
 import { downloadZip } from "@/lib/download";
 import { ACCEPT, FORMATS, isSupported, type Format } from "@/lib/formats";
@@ -27,6 +17,7 @@ import ErrorBoundary from "./ErrorBoundary";
 import Features from "./Features";
 import LanguageSwitch from "./LanguageSwitch";
 import PageHeader from "./PageHeader";
+import Providers from "./Providers";
 import ResultCard from "./ResultCard";
 import SettingsPanel from "./SettingsPanel";
 import ThemeSwitch from "./ThemeSwitch";
@@ -257,48 +248,18 @@ export default function ImageConverter({
   }, [hydrated, isDark, locale, dir]);
 
   return (
-    <IntlProvider
-      locale={locale}
-      messages={MESSAGES[language]}
-      timeZone="UTC"
-    >
-      <ConfigProvider
-        locale={ANTD_LOCALES[language]}
-        direction={dir}
-        theme={{
-          algorithm: isDark ? theme.darkAlgorithm : theme.defaultAlgorithm,
-          // The default blue is too light for white button text (4.1:1)
-          // Likewise for the red text on the Remove buttons
-          token: {
-            colorPrimary: "#0958d9",
-            colorError: isDark ? "#ff7875" : "#cf1322",
-          },
-          // The dark algorithm leaves the slider barely visible
-          components: isDark
-            ? {
-                Slider: {
-                  trackBg: "#4096ff",
-                  trackHoverBg: "#69b1ff",
-                  handleColor: "#4096ff",
-                },
-              }
-            : undefined,
-        }}
-      >
-        <App>
-          <PageText />
-          <Guarded>
-            <Converter
-              switches={
-                <>
-                  <LanguageSwitch value={language} onChange={setLanguage} />
-                  <ThemeSwitch value={preference} onChange={setPreference} />
-                </>
-              }
-            />
-          </Guarded>
-        </App>
-      </ConfigProvider>
-    </IntlProvider>
+    <Providers language={language} isDark={isDark}>
+      <PageText />
+      <Guarded>
+        <Converter
+          switches={
+            <>
+              <LanguageSwitch value={language} onChange={setLanguage} />
+              <ThemeSwitch value={preference} onChange={setPreference} />
+            </>
+          }
+        />
+      </Guarded>
+    </Providers>
   );
 }

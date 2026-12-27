@@ -11,6 +11,8 @@ Yarn 1 (classic), Node 24 in CI.
 ```bash
 yarn dev
 yarn lint && yarn typecheck && yarn test:unit
+yarn test:stories  # renders, scans and plays every story
+yarn storybook     # http://localhost:6006
 yarn build   # static export, then the service worker, into ./out
 yarn test    # Playwright against ./out, so build first
 ```
@@ -36,3 +38,4 @@ The `skip-e2e` label skips the browser tests and Lighthouse on a pull request, f
 - Arabic is right-to-left: use logical CSS properties (`inline-start`, not `left`).
 - Queue behaviour belongs in `src/lib/conversionStore.ts`, outside React, with a unit test.
 - New UI must pass the axe scans in both themes.
+- A new component or visible state gets a story beside it (`*.stories.tsx`). Stories render inside `Providers`, the same one the app uses.
