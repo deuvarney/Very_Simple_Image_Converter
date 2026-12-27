@@ -1,5 +1,6 @@
 import { CodecError, type Codec } from "./codec";
 import { convert, stopConverting } from "./converter";
+import type { ConvertResult } from "./convert.worker";
 import {
   ALL_FORMATS,
   DEFAULT_SETTINGS,
@@ -25,6 +26,7 @@ export interface Conversion {
   /** Formats skipped because their codec could not be downloaded */
   missing?: Format[];
   overTarget?: Format[];
+  animation?: ConvertResult["animation"];
   /** Part of the batch that is running now, for the progress count */
   inBatch: boolean;
   width?: number;
@@ -243,7 +245,7 @@ export class ConversionStore {
       }
       const previous = this.find(next.id);
       if (previous) revoke(previous);
-      const { width, height, missing, overTarget } = result;
+      const { width, height, missing, overTarget, animation } = result;
       this.patch(next.id, {
         status: "done",
         width,
@@ -251,6 +253,7 @@ export class ConversionStore {
         outputs,
         missing,
         overTarget,
+        animation,
         applied: settings,
       });
     } catch (error) {

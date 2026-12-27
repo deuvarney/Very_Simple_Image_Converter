@@ -66,7 +66,10 @@
     "retryName": "Erneut versuchen: {name}",
     "overTarget": "{formats} ließ sich nicht unter die Zielgröße bringen.",
     "compare": "Vergleichen",
-    "compareName": "Vergleichen: {name}"
+    "compareName": "Vergleichen: {name}",
+    "animationKept": "Animiert. Nur WEBP behält die Animation.",
+    "animationAvailable": "Animiert. Wählen Sie WEBP, um die Animation zu behalten.",
+    "animationUnsupported": "Animiert, aber dieser Browser kann nur das erste Bild umwandeln."
   },
   "status": {
     "converting": "{pending} von {total} Bildern werden umgewandelt",

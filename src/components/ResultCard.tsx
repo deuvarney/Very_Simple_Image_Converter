@@ -15,6 +15,12 @@ import { useBytes } from "./useBytes";
 import { useSizeChange } from "./useSizeChange";
 import styles from "./converter.module.css";
 
+const ANIMATION = {
+  kept: "animationKept",
+  available: "animationAvailable",
+  unsupported: "animationUnsupported",
+} as const;
+
 export default function ResultCard({
   conversion,
   downloadName = conversion.name,
@@ -77,6 +83,9 @@ export default function ResultCard({
           ) : null}
           {t("original", { size: formatBytes(file.size) })}
         </p>
+        {conversion.animation && (
+          <p className={styles.meta}>{t(ANIMATION[conversion.animation])}</p>
+        )}
         {!!conversion.overTarget?.length && (
           <p className={styles.meta}>
             {t("overTarget", {

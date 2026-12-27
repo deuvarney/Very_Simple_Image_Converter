@@ -1,3 +1,5 @@
+import { canReadFrames, convertAnimation } from "./animate";
+import { animatedType } from "./animation";
 import { CodecError, type Codec } from "./codec";
 import { decode } from "./decode";
 import { encode } from "./encode";
@@ -18,6 +20,11 @@ export interface ConvertResult {
   missing: Format[];
   /** Formats that could not be made as small as asked */
   overTarget: Format[];
+  /**
+   * For an animated source: whether the WebP keeps the animation, could if it
+   * were asked for, or cannot in this browser
+   */
+  animation?: "kept" | "available" | "unsupported";
 }
 
 export type ConvertResponse =
@@ -70,8 +77,35 @@ async function convert({ file, settings }: ConvertRequest) {
       missing: [],
       overTarget: [],
     };
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const animated = animatedType(bytes);
+    if (animated) {
+      result.animation = !canReadFrames()
+        ? "unsupported"
+        : settings.formats.includes("webp")
+          ? "kept"
+          : "available";
+    }
     for (const format of settings.formats) {
       try {
+        if (format === "webp" && result.animation === "kept") {
+          const blob = await convertAnimation(
+            bytes,
+            animated!,
+            (frame) =>
+              encode(
+                render(frame, format, size, settings),
+                format,
+                settings.quality,
+                settings.lossless,
+              ),
+            size,
+          );
+          result.outputs.webp = blob;
+          const limit = settings.targetKB * 1024;
+          if (limit && blob.size > limit) result.overTarget.push(format);
+          continue;
+        }
         const canvas = render(bitmap, format, size, settings);
         const write = (quality: number) =>
           encode(canvas, format, quality, settings.lossless);

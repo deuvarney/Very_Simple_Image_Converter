@@ -66,7 +66,10 @@
     "retryName": "重试：{name}",
     "overTarget": "{formats} 无法压缩到目标大小以下。",
     "compare": "对比",
-    "compareName": "对比：{name}"
+    "compareName": "对比：{name}",
+    "animationKept": "动画图片。只有 WEBP 保留动画。",
+    "animationAvailable": "动画图片。选择 WEBP 可保留动画。",
+    "animationUnsupported": "这是动画图片，但此浏览器只能转换第一帧。"
   },
   "status": {
     "converting": "正在转换 {pending}/{total} 张图片",

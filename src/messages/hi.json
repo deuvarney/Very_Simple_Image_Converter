@@ -66,7 +66,10 @@
     "retryName": "दोबारा कोशिश करें: {name}",
     "overTarget": "{formats} को लक्षित आकार से छोटा नहीं किया जा सका।",
     "compare": "तुलना करें",
-    "compareName": "तुलना करें: {name}"
+    "compareName": "तुलना करें: {name}",
+    "animationKept": "एनिमेटेड। केवल WEBP में एनिमेशन बना रहता है।",
+    "animationAvailable": "एनिमेटेड। एनिमेशन रखने के लिए WEBP चुनें।",
+    "animationUnsupported": "एनिमेटेड, पर यह ब्राउज़र केवल पहला फ़्रेम बदल सकता है।"
   },
   "status": {
     "converting": "{total} में से {pending} तस्वीरें बदली जा रही हैं",

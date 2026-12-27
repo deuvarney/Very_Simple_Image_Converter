@@ -66,7 +66,10 @@
     "retryName": "Повторить: {name}",
     "overTarget": "Не удалось уменьшить {formats} до желаемого размера.",
     "compare": "Сравнить",
-    "compareName": "Сравнить: {name}"
+    "compareName": "Сравнить: {name}",
+    "animationKept": "Анимация. Сохраняется только в WEBP.",
+    "animationAvailable": "Анимация. Выберите WEBP, чтобы её сохранить.",
+    "animationUnsupported": "Это анимация, но этот браузер может преобразовать только первый кадр."
   },
   "status": {
     "converting": "Преобразуется: {pending} из {total}",
