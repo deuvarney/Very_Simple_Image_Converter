@@ -1,13 +1,16 @@
+import { useState } from "react";
 import { useTranslations } from "use-intl";
 import {
   DeleteOutlined,
   DownloadOutlined,
   FileImageOutlined,
+  SwapOutlined,
 } from "@ant-design/icons";
 import { Alert, Button, Card, Image, Spin } from "antd";
 import { download, downloadZip } from "@/lib/download";
 import { ALL_FORMATS, FORMATS, type Format } from "@/lib/formats";
 import type { Conversion } from "@/lib/conversionStore";
+import Comparison from "./Comparison";
 import { useBytes } from "./useBytes";
 import { useSizeChange } from "./useSizeChange";
 import styles from "./converter.module.css";
@@ -27,6 +30,7 @@ export default function ResultCard({
   const t = useTranslations("card");
   const formatBytes = useBytes();
   const change = useSizeChange();
+  const [comparing, setComparing] = useState(false);
   const { name, outputs, width, height, file, status, codec, missing } =
     conversion;
   const failed = status === "failed";
@@ -100,6 +104,23 @@ export default function ResultCard({
                 {t("retry")}
               </Button>
             }
+          />
+        )}
+        {available.some((format) => format !== "ico") && (
+          <Button
+            type="text"
+            block
+            icon={<SwapOutlined />}
+            aria-label={t("compareName", { name })}
+            onClick={() => setComparing(true)}
+          >
+            {t("compare")}
+          </Button>
+        )}
+        {comparing && (
+          <Comparison
+            conversion={conversion}
+            onClose={() => setComparing(false)}
           />
         )}
         <div className={styles.formats}>

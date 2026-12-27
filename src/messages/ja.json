@@ -64,7 +64,9 @@
     "needsDownload": "{codec} に必要なファイルを取得するため、インターネットに接続してから再試行してください。",
     "retry": "再試行",
     "retryName": "再試行：{name}",
-    "overTarget": "{formats} は目標サイズ以下にできませんでした。"
+    "overTarget": "{formats} は目標サイズ以下にできませんでした。",
+    "compare": "比較",
+    "compareName": "比較：{name}"
   },
   "status": {
     "converting": "{total} 枚中 {pending} 枚を変換中",
@@ -119,5 +121,13 @@
     "lossless": "ロスレス WebP",
     "fileName": "ファイル名",
     "fileNameHelp": "{tokens} を使用できます"
+  },
+  "compare": {
+    "title": "変換前後：{name}",
+    "format": "形式",
+    "original": "元画像",
+    "converted": "変換後",
+    "slider": "スライドして比較",
+    "noOriginal": "このブラウザーではこのファイルの元画像を表示できません。"
   }
 }

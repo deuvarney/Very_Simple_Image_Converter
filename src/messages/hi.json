@@ -64,7 +64,9 @@
     "needsDownload": "{codec} के लिए ज़रूरी फ़ाइलें डाउनलोड करने हेतु इंटरनेट से जुड़ें, फिर दोबारा कोशिश करें।",
     "retry": "दोबारा कोशिश करें",
     "retryName": "दोबारा कोशिश करें: {name}",
-    "overTarget": "{formats} को लक्षित आकार से छोटा नहीं किया जा सका।"
+    "overTarget": "{formats} को लक्षित आकार से छोटा नहीं किया जा सका।",
+    "compare": "तुलना करें",
+    "compareName": "तुलना करें: {name}"
   },
   "status": {
     "converting": "{total} में से {pending} तस्वीरें बदली जा रही हैं",
@@ -119,5 +121,13 @@
     "lossless": "लॉसलेस WebP",
     "fileName": "फ़ाइल का नाम",
     "fileNameHelp": "आप {tokens} इस्तेमाल कर सकते हैं"
+  },
+  "compare": {
+    "title": "पहले और बाद: {name}",
+    "format": "फ़ॉर्मैट",
+    "original": "मूल",
+    "converted": "बदला हुआ",
+    "slider": "तुलना के लिए खिसकाएँ",
+    "noOriginal": "यह ब्राउज़र इस फ़ाइल का मूल नहीं दिखा सकता।"
   }
 }

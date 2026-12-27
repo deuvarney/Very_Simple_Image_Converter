@@ -64,7 +64,9 @@
     "needsDownload": "Connectez-vous à Internet pour télécharger ce qu’il faut pour {codec}, puis réessayez.",
     "retry": "Réessayer",
     "retryName": "Réessayer : {name}",
-    "overTarget": "Impossible de passer sous la taille visée pour {formats}."
+    "overTarget": "Impossible de passer sous la taille visée pour {formats}.",
+    "compare": "Comparer",
+    "compareName": "Comparer : {name}"
   },
   "status": {
     "converting": "Conversion de {pending} images sur {total}",
@@ -119,5 +121,13 @@
     "lossless": "WebP sans perte",
     "fileName": "Nom du fichier",
     "fileNameHelp": "Vous pouvez utiliser {tokens}"
+  },
+  "compare": {
+    "title": "Avant et après : {name}",
+    "format": "Format",
+    "original": "Original",
+    "converted": "Convertie",
+    "slider": "Faites glisser pour comparer",
+    "noOriginal": "Ce navigateur ne peut pas afficher l’original de ce fichier."
   }
 }

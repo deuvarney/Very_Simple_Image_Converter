@@ -64,7 +64,9 @@
     "needsDownload": "اتصل بالإنترنت لتنزيل ما تحتاجه صيغة {codec} ثم أعد المحاولة.",
     "retry": "إعادة المحاولة",
     "retryName": "إعادة المحاولة: {name}",
-    "overTarget": "تعذّر تصغير {formats} إلى الحجم المستهدف."
+    "overTarget": "تعذّر تصغير {formats} إلى الحجم المستهدف.",
+    "compare": "قارن",
+    "compareName": "قارن: {name}"
   },
   "status": {
     "converting": "جارٍ تحويل {pending} من {total} من الصور",
@@ -119,5 +121,13 @@
     "lossless": "WebP دون فقدان",
     "fileName": "اسم الملف",
     "fileNameHelp": "يمكنك استخدام {tokens}"
+  },
+  "compare": {
+    "title": "قبل وبعد: {name}",
+    "format": "الصيغة",
+    "original": "الأصلية",
+    "converted": "المحوّلة",
+    "slider": "اسحب للمقارنة",
+    "noOriginal": "لا يستطيع هذا المتصفح عرض أصل هذا الملف."
   }
 }
