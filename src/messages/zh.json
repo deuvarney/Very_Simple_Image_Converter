@@ -64,7 +64,9 @@
     "needsDownload": "请连接网络以下载 {codec} 所需的组件，然后重试。",
     "retry": "重试",
     "retryName": "重试：{name}",
-    "overTarget": "{formats} 无法压缩到目标大小以下。"
+    "overTarget": "{formats} 无法压缩到目标大小以下。",
+    "compare": "对比",
+    "compareName": "对比：{name}"
   },
   "status": {
     "converting": "正在转换 {pending}/{total} 张图片",
@@ -119,5 +121,13 @@
     "lossless": "无损 WebP",
     "fileName": "文件名",
     "fileNameHelp": "可使用 {tokens}"
+  },
+  "compare": {
+    "title": "转换前后：{name}",
+    "format": "格式",
+    "original": "原图",
+    "converted": "转换后",
+    "slider": "滑动以对比",
+    "noOriginal": "此浏览器无法显示该文件的原图。"
   }
 }

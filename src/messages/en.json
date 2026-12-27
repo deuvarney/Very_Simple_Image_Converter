@@ -64,7 +64,9 @@
     "needsDownload": "Connect to the internet to download what {codec} needs, then try again.",
     "retry": "Try again",
     "retryName": "Try again: {name}",
-    "overTarget": "Could not get {formats} under the target size."
+    "overTarget": "Could not get {formats} under the target size.",
+    "compare": "Compare",
+    "compareName": "Compare: {name}"
   },
   "status": {
     "converting": "Converting {pending} of {total} images",
@@ -119,5 +121,13 @@
     "lossless": "Lossless WebP",
     "fileName": "File name",
     "fileNameHelp": "You can use {tokens}"
+  },
+  "compare": {
+    "title": "Before and after: {name}",
+    "format": "Format",
+    "original": "Original",
+    "converted": "Converted",
+    "slider": "Slide to compare",
+    "noOriginal": "This browser cannot show the original of this file."
   }
 }

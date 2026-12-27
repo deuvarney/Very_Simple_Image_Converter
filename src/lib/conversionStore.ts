@@ -30,6 +30,8 @@ export interface Conversion {
   width?: number;
   height?: number;
   outputs?: Partial<Record<Format, Output>>;
+  /** The settings the outputs were made with */
+  applied?: Settings;
 }
 
 export interface State {
@@ -249,6 +251,7 @@ export class ConversionStore {
         outputs,
         missing,
         overTarget,
+        applied: settings,
       });
     } catch (error) {
       if (this.active !== job) return;

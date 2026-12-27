@@ -64,7 +64,9 @@
     "needsDownload": "Подключитесь к интернету, чтобы загрузить компоненты для {codec}, и повторите.",
     "retry": "Повторить",
     "retryName": "Повторить: {name}",
-    "overTarget": "Не удалось уменьшить {formats} до желаемого размера."
+    "overTarget": "Не удалось уменьшить {formats} до желаемого размера.",
+    "compare": "Сравнить",
+    "compareName": "Сравнить: {name}"
   },
   "status": {
     "converting": "Преобразуется: {pending} из {total}",
@@ -119,5 +121,13 @@
     "lossless": "WebP без потерь",
     "fileName": "Имя файла",
     "fileNameHelp": "Можно использовать {tokens}"
+  },
+  "compare": {
+    "title": "До и после: {name}",
+    "format": "Формат",
+    "original": "Оригинал",
+    "converted": "Результат",
+    "slider": "Передвиньте для сравнения",
+    "noOriginal": "Этот браузер не может показать оригинал этого файла."
   }
 }

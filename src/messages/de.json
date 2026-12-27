@@ -64,7 +64,9 @@
     "needsDownload": "Verbinde dich mit dem Internet, um das für {codec} Nötige zu laden, und versuche es erneut.",
     "retry": "Erneut versuchen",
     "retryName": "Erneut versuchen: {name}",
-    "overTarget": "{formats} ließ sich nicht unter die Zielgröße bringen."
+    "overTarget": "{formats} ließ sich nicht unter die Zielgröße bringen.",
+    "compare": "Vergleichen",
+    "compareName": "Vergleichen: {name}"
   },
   "status": {
     "converting": "{pending} von {total} Bildern werden umgewandelt",
@@ -119,5 +121,13 @@
     "lossless": "Verlustfreies WebP",
     "fileName": "Dateiname",
     "fileNameHelp": "Möglich sind {tokens}"
+  },
+  "compare": {
+    "title": "Vorher und nachher: {name}",
+    "format": "Format",
+    "original": "Original",
+    "converted": "Umgewandelt",
+    "slider": "Zum Vergleichen schieben",
+    "noOriginal": "Dieser Browser kann das Original dieser Datei nicht anzeigen."
   }
 }
