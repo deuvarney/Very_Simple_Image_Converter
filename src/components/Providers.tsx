@@ -17,11 +17,7 @@ export default function Providers({
   const { locale, dir } = LANGUAGES[language];
 
   return (
-    <IntlProvider
-      locale={locale}
-      messages={MESSAGES[language]}
-      timeZone="UTC"
-    >
+    <IntlProvider locale={locale} messages={MESSAGES[language]} timeZone="UTC">
       <ConfigProvider
         locale={ANTD_LOCALES[language]}
         direction={dir}

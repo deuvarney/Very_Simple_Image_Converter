@@ -32,9 +32,13 @@ async function packOf(file) {
   }
 }
 
-const template = await readFile(join(import.meta.dirname, "sw-template.js"), "utf8");
+const template = await readFile(
+  join(import.meta.dirname, "sw-template.js"),
+  "utf8",
+);
 const hash = createHash("sha256").update(template);
-for (const file of files) hash.update(file).update(await readFile(join(out, file)));
+for (const file of files)
+  hash.update(file).update(await readFile(join(out, file)));
 const version = hash.digest("hex").slice(0, 12);
 
 // URLs are relative to the service worker, so any base path works

@@ -8,6 +8,13 @@ const path = (relative: string) =>
 
 export default defineConfig({
   test: {
+    // The logic that unit tests own; the browser code is covered by e2e/
+    coverage: {
+      include: [
+        "src/lib/{conversionStore,converter,formats,languages,limits,names}.ts",
+      ],
+      thresholds: { statements: 80, branches: 70, functions: 80, lines: 80 },
+    },
     projects: [
       {
         resolve: { alias: { "@": path("./src") } },

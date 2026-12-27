@@ -2,10 +2,7 @@
 
 import { useEffect, useEffectEvent } from "react";
 import { useTranslations } from "use-intl";
-import {
-  DownloadOutlined,
-  InboxOutlined,
-} from "@ant-design/icons";
+import { DownloadOutlined, InboxOutlined } from "@ant-design/icons";
 import { Alert, App, Button, Popconfirm, Upload } from "antd";
 import type { Conversion } from "@/lib/conversionStore";
 import { downloadZip } from "@/lib/download";
@@ -193,8 +190,7 @@ function Converter({ switches }: { switches: React.ReactNode }) {
         <a href="https://github.com/deuvarney/Very_Simple_Image_Converter">
           {t("footer.source")}
         </a>{" "}
-        ·{" "}
-        {/* A new tab, so converted images are not lost */}
+        · {/* A new tab, so converted images are not lost */}
         <a
           href={`${process.env.NEXT_PUBLIC_BASE_PATH}/storybook/`}
           target="_blank"

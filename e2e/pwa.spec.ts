@@ -71,9 +71,7 @@ test("keeps a used codec for offline use", async ({ page, context }) => {
 
 test("can be installed", async ({ page, request }) => {
   await page.goto("./");
-  const href = await page
-    .locator('link[rel="manifest"]')
-    .getAttribute("href");
+  const href = await page.locator('link[rel="manifest"]').getAttribute("href");
   const manifestURL = new URL(href!, page.url());
   const manifest = await (await request.get(manifestURL.href)).json();
 
@@ -85,7 +83,9 @@ test("can be installed", async ({ page, request }) => {
   // The tab icons, without which browsers ask for /favicon.ico and get a 404
   const icons = await page
     .locator('link[rel="icon"]')
-    .evaluateAll((links) => links.map((link) => (link as HTMLLinkElement).href));
+    .evaluateAll((links) =>
+      links.map((link) => (link as HTMLLinkElement).href),
+    );
   expect(icons.some((href) => href.endsWith("/favicon.ico"))).toBe(true);
   for (const href of icons) {
     expect((await request.get(href)).ok()).toBe(true);
@@ -118,7 +118,9 @@ test("accepts files opened with the installed app", async ({ page }) => {
     });
   });
   await page.goto("./");
-  await expect(page.getByText("Unsupported file type: notes.txt")).toBeVisible();
+  await expect(
+    page.getByText("Unsupported file type: notes.txt"),
+  ).toBeVisible();
 });
 
 test("offers to reload when a new version is deployed", async ({ page }) => {

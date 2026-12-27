@@ -2,11 +2,7 @@ import type { Decorator, Preview } from "@storybook/nextjs-vite";
 import { Inter } from "next/font/google";
 import { useEffect } from "react";
 import Providers from "../src/components/Providers";
-import {
-  LANGUAGE_CODES,
-  LANGUAGES,
-  type Language,
-} from "../src/lib/languages";
+import { LANGUAGE_CODES, LANGUAGES, type Language } from "../src/lib/languages";
 import "../src/app/globals.css";
 
 const inter = Inter({ subsets: ["latin"] });

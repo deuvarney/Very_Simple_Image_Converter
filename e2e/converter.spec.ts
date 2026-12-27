@@ -24,10 +24,7 @@ test("downloads a single format under the original name", async ({ page }) => {
     ["PNG", "png"],
     ["JPEG", "jpg"],
   ]) {
-    const download = await save(
-      page,
-      `Download photo.2026.final as ${label}`,
-    );
+    const download = await save(page, `Download photo.2026.final as ${label}`);
     expect(download.suggestedFilename()).toBe(`photo.2026.final.${extension}`);
     const result = await inspect(page, await contents(download));
     expect([result.width, result.height]).toEqual([80, 60]);
@@ -93,9 +90,14 @@ test("rejects unsupported and unreadable files", async ({ page }) => {
   await expect(cards(page)).toHaveCount(0);
 });
 
-test("can be used with a keyboard on a phone-sized screen", async ({ page }) => {
+test("can be used with a keyboard on a phone-sized screen", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 360, height: 700 });
-  await upload(page, await image(page, "a-rather-long-file-name-for-a-phone.png"));
+  await upload(
+    page,
+    await image(page, "a-rather-long-file-name-for-a-phone.png"),
+  );
   const remove = page.getByRole("button", { name: /^Remove/ });
   await expect(remove).toBeVisible();
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -120,7 +122,10 @@ test("applies format, size and quality settings", async ({ page }) => {
   await expect(cards(page)).toContainText("640 × 320");
   const resized = await save(page, "Download wide as JPEG");
   const before = await contents(resized);
-  expect(await inspect(page, before)).toMatchObject({ width: 640, height: 320 });
+  expect(await inspect(page, before)).toMatchObject({
+    width: 640,
+    height: 320,
+  });
 
   await page.getByRole("slider").press("Home");
   await expect(page.getByText("Quality: 10")).toBeVisible();
@@ -133,7 +138,11 @@ test("applies format, size and quality settings", async ({ page }) => {
 });
 
 test("downloads every image in one ZIP", async ({ page }) => {
-  await upload(page, await image(page, "one.png"), await image(page, "two.png"));
+  await upload(
+    page,
+    await image(page, "one.png"),
+    await image(page, "two.png"),
+  );
   const downloading = page.waitForEvent("download");
   await page.getByRole("button", { name: /Download all images/ }).click();
   const download = await downloading;
@@ -165,7 +174,11 @@ test("reads HEIC photos", async ({ page }) => {
 });
 
 test("keeps keyboard focus and announces progress", async ({ page }) => {
-  await upload(page, await image(page, "one.png"), await image(page, "two.png"));
+  await upload(
+    page,
+    await image(page, "one.png"),
+    await image(page, "two.png"),
+  );
   await expect(page.getByRole("status")).toHaveText(
     "2 images ready to download",
   );

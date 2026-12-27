@@ -12,6 +12,7 @@
 /playwright-report/
 /.lighthouseci/
 /storybook-static/
+/coverage/
 
 # next.js
 /.next/

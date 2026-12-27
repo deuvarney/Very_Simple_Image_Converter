@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { MESSAGES } from "@/i18n/messages";
-import { LANGUAGE_CODES, LANGUAGES, languagePath, type Language } from "./languages";
+import {
+  LANGUAGE_CODES,
+  LANGUAGES,
+  languagePath,
+  type Language,
+} from "./languages";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH;
 /** Where the site is published, without a trailing slash. */

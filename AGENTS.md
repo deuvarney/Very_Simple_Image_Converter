@@ -10,7 +10,8 @@ Yarn 1 (classic), Node 24 in CI.
 
 ```bash
 yarn dev
-yarn lint && yarn typecheck && yarn test:unit
+yarn lint && yarn typecheck && yarn format:check && yarn test:coverage
+yarn format       # apply Prettier
 yarn test:stories  # renders, scans and plays every story
 yarn storybook     # http://localhost:6006
 yarn build   # static export, service worker, then Storybook at out/storybook
