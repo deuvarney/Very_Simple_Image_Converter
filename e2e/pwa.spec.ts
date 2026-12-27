@@ -61,7 +61,8 @@ test("keeps a used codec for offline use", async ({ page, context }) => {
 
   await context.setOffline(true);
   await page.reload();
-  await page.getByRole("checkbox", { name: "AVIF" }).check();
+  // The choice is remembered, and restored once the app has started
+  await expect(page.getByRole("checkbox", { name: "AVIF" })).toBeChecked();
   await page.locator("input[type=file]").setInputFiles(heic);
   const downloading = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download blue as AVIF" }).click();

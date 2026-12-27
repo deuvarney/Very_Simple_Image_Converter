@@ -44,10 +44,15 @@ const webpButtons = (page: Page) =>
 
 async function turnOffWebp(page: Page, choice: string) {
   await page.getByRole("checkbox", { name: "WEBP" }).uncheck();
-  // A click made while the dialog is still animating in can be lost
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  // A click made while the dialog is still animating in can be lost. Once one
+  // lands the button goes, however long the dialog takes to close.
   await expect(async () => {
-    await page.getByRole("button", { name: choice }).click({ timeout: 1000 });
-    await expect(page.getByRole("dialog")).toBeHidden({ timeout: 1000 });
+    if (await dialog.isVisible()) {
+      await page.getByRole("button", { name: choice }).click({ timeout: 1000 });
+    }
+    await expect(dialog).toBeHidden({ timeout: 3000 });
   }).toPass();
 }
 
