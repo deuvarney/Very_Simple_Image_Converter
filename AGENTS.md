@@ -32,6 +32,9 @@ The `skip-e2e` label skips the browser tests and Lighthouse on a pull request, f
 - **Base path.** Build URLs from `NEXT_PUBLIC_BASE_PATH`, never from `/`.
 - **Keep `agentRules: false`** in `next.config.mjs`, or `next dev` rewrites this file.
 
+- **The Content Security Policy** is added after the build by `scripts/add-csp.mjs`. A new external resource is blocked by design; do not loosen the policy without a reason.
+- **Actions are pinned to commit SHAs**, with the version in a comment.
+
 ## Conventions
 
 - Every visible string comes from `src/messages/`. Add it to all ten files; a missing one is a type error.

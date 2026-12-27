@@ -63,6 +63,10 @@ Where to look: [the queue](src/lib/conversionStore.ts), [the worker](src/lib/con
 
 The interface is built with [Ant Design](https://ant.design/). Storybook shows each part in the states that are awkward to reach in the app, such as a missing codec or the crash screen, with theme and language switches in the toolbar. Every story is also a test, including an accessibility scan.
 
+## Security
+
+A Content Security Policy blocks the page from sending anything to another site, so the privacy promise is enforced by the browser rather than only stated. GitHub Pages cannot send headers, so the policy is a tag in each page and does not govern the conversion worker, which only loads this app's own code. CodeQL, dependency review and secret scanning watch the repository. See [SECURITY.md](SECURITY.md) to report a problem.
+
 ## Offline and installing
 
 After one visit the app works without a connection. Chrome and Edge offer to install it from the address bar; in Safari use **Add to Home Screen** or **Add to Dock**. Once installed in desktop Chrome or Edge, it also appears under "Open with" for images.
