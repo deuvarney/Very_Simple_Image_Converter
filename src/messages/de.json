@@ -88,7 +88,8 @@
   },
   "footer": {
     "license": "Kostenlos und quelloffen (MIT)",
-    "source": "Auf GitHub ansehen"
+    "source": "Auf GitHub ansehen",
+    "components": "Komponentenbibliothek"
   },
   "notes": {
     "metadata": "Umgewandelte Dateien behalten keine Metadaten wie Standort oder Kameradaten.",

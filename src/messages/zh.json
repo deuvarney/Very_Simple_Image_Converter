@@ -88,7 +88,8 @@
   },
   "footer": {
     "license": "免费开源（MIT）",
-    "source": "在 GitHub 上查看"
+    "source": "在 GitHub 上查看",
+    "components": "组件库"
   },
   "notes": {
     "metadata": "转换后的文件不保留位置、相机信息等元数据。",

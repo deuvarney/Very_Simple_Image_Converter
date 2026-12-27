@@ -88,7 +88,8 @@
   },
   "footer": {
     "license": "無料のオープンソース（MIT）",
-    "source": "GitHub で見る"
+    "source": "GitHub で見る",
+    "components": "コンポーネントライブラリ"
   },
   "notes": {
     "metadata": "変換後のファイルには、位置情報やカメラ情報などのメタデータは残りません。",
