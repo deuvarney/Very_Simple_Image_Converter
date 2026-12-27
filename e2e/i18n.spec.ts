@@ -125,3 +125,18 @@ test("moves to the language's address without losing images", async ({
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
+
+test("downloads only the language being shown", async ({ page }) => {
+  const scripts: string[] = [];
+  page.on("response", async (response) => {
+    if (response.url().endsWith(".js")) scripts.push(await response.text());
+  });
+  // Block the service worker, which saves every language for offline use
+  await page.route("**/sw.js", (route) => route.abort());
+  await page.goto("./", { waitUntil: "networkidle" });
+  const japanese = "画像を選択";
+  expect(scripts.join()).not.toContain(japanese);
+
+  await page.goto("./ja/", { waitUntil: "networkidle" });
+  await expect(page.getByText(japanese)).toBeVisible();
+});

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MESSAGES } from "@/i18n/messages";
+import { MESSAGES } from "@/i18n/all";
 import {
   LANGUAGE_CODES,
   LANGUAGES,

@@ -153,3 +153,18 @@ test("opens a language page offline", async ({ page, context }) => {
   await upload(page, await image(page, "dot.png"));
   await expect(page.getByRole("heading", { name: "dot" })).toBeVisible();
 });
+
+test("can switch to a language not used before, while offline", async ({
+  page,
+  context,
+}) => {
+  await page.goto("./");
+  await controlled(page);
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByRole("combobox", { name: "Language" }).click();
+  await page.getByTitle("Français").click();
+  await expect(
+    page.getByRole("button", { name: /Choisir/ }).first(),
+  ).toBeVisible();
+});
