@@ -27,7 +27,8 @@
     "note": "Sans effet sur PNG et ICO. AVIF est plus lent à créer. ICO sert aux favicons, jusqu’à 256 px.",
     "longestSide": "Plus grand côté",
     "original": "Taille d’origine",
-    "pixels": "{size} px"
+    "pixels": "{size} px",
+    "reset": "Réinitialiser les réglages"
   },
   "batch": {
     "progress": "{done} sur {total} converties",

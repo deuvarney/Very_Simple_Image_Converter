@@ -7,6 +7,7 @@ import {
   type Settings,
 } from "./formats";
 import { uniqueName } from "./names";
+import { parseSettings, SETTINGS_KEY } from "./settings";
 import { isSvg, rasterizeSvg } from "./svg";
 
 export interface Output {
@@ -67,6 +68,7 @@ export class ConversionStore {
     proposed: null,
   };
   private listeners = new Set<() => void>();
+  private storage?: Pick<Storage, "getItem" | "setItem">;
   private takenNames = new Set<string>();
   /** Identifies the conversion in progress, so a stopped one is ignored */
   private active: { id: string } | null = null;
@@ -82,6 +84,17 @@ export class ConversionStore {
 
   setErrorHandler = (handler: (filename: string) => void) => {
     this.onError = handler;
+  };
+
+  /** Restore the settings saved here, and save later choices. */
+  remember = (storage: () => Pick<Storage, "getItem" | "setItem">) => {
+    try {
+      const restored = parseSettings(storage().getItem(SETTINGS_KEY));
+      this.storage = storage();
+      this.update({ settings: restored });
+    } catch {
+      // Storage is blocked: carry on without it
+    }
   };
 
   add = (id: string, file: File) => {
@@ -277,7 +290,15 @@ export class ConversionStore {
   }
 
   private update(changes: Partial<State>) {
+    const previous = this.state;
     this.state = { ...this.state, ...changes };
+    // A choice deferred to the end of a batch is still the user's choice
+    const chosen = this.state.deferred ?? this.state.settings;
+    if (chosen !== (previous.deferred ?? previous.settings)) {
+      try {
+        this.storage?.setItem(SETTINGS_KEY, JSON.stringify(chosen));
+      } catch {}
+    }
     this.listeners.forEach((listener) => listener());
   }
 }

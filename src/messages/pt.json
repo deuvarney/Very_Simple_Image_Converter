@@ -27,7 +27,8 @@
     "note": "PNG e ICO ignoram. AVIF demora mais para ser criado. ICO é para favicons, até 256 px.",
     "longestSide": "Lado maior",
     "original": "Tamanho original",
-    "pixels": "{size} px"
+    "pixels": "{size} px",
+    "reset": "Redefinir ajustes"
   },
   "batch": {
     "progress": "{done} de {total} convertidas",

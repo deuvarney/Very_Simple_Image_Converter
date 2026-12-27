@@ -27,7 +27,8 @@
     "note": "لا تؤثر على PNG وICO. إنشاء AVIF أبطأ. صيغة ICO لأيقونات المواقع، حتى 256 بكسل.",
     "longestSide": "الضلع الأطول",
     "original": "الحجم الأصلي",
-    "pixels": "{size} بكسل"
+    "pixels": "{size} بكسل",
+    "reset": "إعادة ضبط الإعدادات"
   },
   "batch": {
     "progress": "تم تحويل {done} من {total}",

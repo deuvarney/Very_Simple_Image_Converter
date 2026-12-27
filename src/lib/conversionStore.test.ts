@@ -152,3 +152,28 @@ describe("failures", () => {
     expect(statuses()).toEqual(["converting", "queued", "done"]);
   });
 });
+
+describe("remembering settings", () => {
+  const saved = new Map<string, string>();
+  const storage = () => ({
+    getItem: (key: string) => saved.get(key) ?? null,
+    setItem: (key: string, value: string) => void saved.set(key, value),
+  });
+
+  it("restores the last choice", () => {
+    store.remember(storage);
+    store.changeSettings({ quality: 30 });
+
+    const next = new ConversionStore();
+    next.remember(storage);
+    expect(next.getSnapshot().settings.quality).toBe(30);
+  });
+
+  it("carries on when storage is blocked", () => {
+    store.remember(() => {
+      throw new Error("blocked");
+    });
+    store.changeSettings({ quality: 30 });
+    expect(store.getSnapshot().settings.quality).toBe(30);
+  });
+});

@@ -27,7 +27,8 @@
     "note": "Gilt nicht für PNG und ICO. AVIF dauert länger. ICO ist für Favicons, bis 256 px.",
     "longestSide": "Längste Seite",
     "original": "Originalgröße",
-    "pixels": "{size} px"
+    "pixels": "{size} px",
+    "reset": "Einstellungen zurücksetzen"
   },
   "batch": {
     "progress": "{done} von {total} umgewandelt",
