@@ -192,6 +192,15 @@ function Converter({ switches }: { switches: React.ReactNode }) {
         {t("footer.license")} ·{" "}
         <a href="https://github.com/deuvarney/Very_Simple_Image_Converter">
           {t("footer.source")}
+        </a>{" "}
+        ·{" "}
+        {/* A new tab, so converted images are not lost */}
+        <a
+          href={`${process.env.NEXT_PUBLIC_BASE_PATH}/storybook/`}
+          target="_blank"
+          rel="noopener"
+        >
+          {t("footer.components")}
         </a>
       </footer>
     </main>

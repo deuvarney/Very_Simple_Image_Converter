@@ -25,3 +25,17 @@ test("the published Storybook loads everything it asks for", async ({
   );
   expect(failed).toEqual([]);
 });
+
+test("is linked from the footer, without leaving the converter", async ({
+  page,
+}) => {
+  await page.goto("./");
+  const [storybook] = await Promise.all([
+    page.waitForEvent("popup"),
+    page.getByRole("link", { name: "Component library" }).click(),
+  ]);
+  await expect(storybook).toHaveURL(/\/storybook\//);
+  await expect(storybook.locator("#storybook-explorer-tree")).toContainText(
+    "ResultCard",
+  );
+});

@@ -88,7 +88,8 @@
   },
   "footer": {
     "license": "Gratuit et open source (MIT)",
-    "source": "Voir sur GitHub"
+    "source": "Voir sur GitHub",
+    "components": "Bibliothèque de composants"
   },
   "notes": {
     "metadata": "Les fichiers convertis ne conservent pas les métadonnées, comme la position ou l’appareil photo.",
