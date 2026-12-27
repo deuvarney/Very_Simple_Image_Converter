@@ -5,12 +5,13 @@
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/build-sw.mjs",
+    "build": "next build && node scripts/build-sw.mjs && yarn build-storybook:site",
     "test": "playwright test",
     "test:unit": "vitest run --project unit",
     "test:stories": "vitest run --project storybook",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "build-storybook:site": "STORYBOOK_SITE=1 storybook build --output-dir out/storybook",
     "lint": "eslint --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit"
   },

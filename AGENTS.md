@@ -13,7 +13,7 @@ yarn dev
 yarn lint && yarn typecheck && yarn test:unit
 yarn test:stories  # renders, scans and plays every story
 yarn storybook     # http://localhost:6006
-yarn build   # static export, then the service worker, into ./out
+yarn build   # static export, service worker, then Storybook at out/storybook
 yarn test    # Playwright against ./out, so build first
 ```
 
