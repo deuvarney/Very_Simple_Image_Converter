@@ -205,3 +205,18 @@ test("keeps its own drop area styling over the library's", async ({ page }) => {
   await upload(page, await image(page, "dot.png"));
   await expect(inner).toHaveCSS("padding-top", "4px");
 });
+
+test("says how much smaller or larger each result is", async ({ page }) => {
+  await page.goto("./");
+  await upload(
+    page,
+    await image(page, "one.png", 400, 300),
+    await image(page, "two.png", 400, 300),
+  );
+  await expect(
+    page.getByRole("button", { name: /^Download one as WEBP .* smaller$/ }),
+  ).toBeVisible();
+  await expect(page.getByText(/All images, compared/)).toContainText(
+    /WEBP \d+% smaller/,
+  );
+});

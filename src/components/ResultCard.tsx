@@ -9,6 +9,7 @@ import { download, downloadZip } from "@/lib/download";
 import { ALL_FORMATS, FORMATS, type Format } from "@/lib/formats";
 import type { Conversion } from "@/lib/conversionStore";
 import { useBytes } from "./useBytes";
+import { useSizeChange } from "./useSizeChange";
 import styles from "./converter.module.css";
 
 export default function ResultCard({
@@ -22,6 +23,7 @@ export default function ResultCard({
 }) {
   const t = useTranslations("card");
   const formatBytes = useBytes();
+  const change = useSizeChange();
   const { name, outputs, width, height, file, status, codec, missing } =
     conversion;
   const failed = status === "failed";
@@ -88,23 +90,27 @@ export default function ResultCard({
           />
         )}
         <div className={styles.formats}>
-          {available.map((format) => (
-            <Button
-              key={format}
-              block
-              icon={<DownloadOutlined />}
-              // The name has to contain the visible text, for voice control
-              aria-label={t("downloadAs", {
-                name,
-                format: FORMATS[format].label,
-                size: formatBytes(outputs![format]!.blob.size),
-              })}
-              onClick={() => download(outputs![format]!.blob, filename(format))}
-            >
-              {FORMATS[format].label} ·{" "}
-              {formatBytes(outputs![format]!.blob.size)}
-            </Button>
-          ))}
+          {available.map((format) => {
+            const { blob } = outputs![format]!;
+            const size = formatBytes(blob.size);
+            const compared = change(file.size, blob.size);
+            return (
+              <Button
+                key={format}
+                block
+                icon={<DownloadOutlined />}
+                // The name has to contain the visible text, for voice control
+                aria-label={`${t("downloadAs", {
+                  name,
+                  format: FORMATS[format].label,
+                  size,
+                })} · ${compared}`}
+                onClick={() => download(blob, filename(format))}
+              >
+                {FORMATS[format].label} · {size} · {compared}
+              </Button>
+            );
+          })}
         </div>
         <div className={styles.actions}>
           <Button

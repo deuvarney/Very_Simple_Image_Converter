@@ -176,6 +176,13 @@
   font-size: 1.5rem;
 }
 
+/* A long translation wraps rather than spilling out of the card */
+.formats :global(.ant-btn) {
+  height: auto;
+  min-height: 32px;
+  white-space: normal;
+}
+
 .footer {
   margin-top: auto;
   padding-top: 48px;

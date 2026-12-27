@@ -99,5 +99,11 @@
     "title": "Une erreur s’est produite",
     "description": "Rechargez la page pour recommencer. Les fichiers de votre appareil ne sont pas touchés.",
     "reload": "Recharger"
+  },
+  "size": {
+    "smaller": "{percent} plus léger",
+    "larger": "{percent} plus lourd",
+    "same": "même taille",
+    "totals": "Toutes les images, par rapport aux originales :"
   }
 }

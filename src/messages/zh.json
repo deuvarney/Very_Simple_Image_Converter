@@ -99,5 +99,11 @@
     "title": "出错了",
     "description": "请重新加载页面重新开始。您设备上的文件不受影响。",
     "reload": "重新加载"
+  },
+  "size": {
+    "smaller": "缩小 {percent}",
+    "larger": "增大 {percent}",
+    "same": "大小相同",
+    "totals": "所有图片，与原图相比："
   }
 }
