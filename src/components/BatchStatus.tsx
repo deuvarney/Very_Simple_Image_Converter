@@ -54,9 +54,7 @@ export default function BatchStatus({
           <Button type="primary" onClick={() => onResolve("after")}>
             {t("after")}
           </Button>
-          <Button onClick={() => onResolve("waiting")}>
-            {t("waiting")}
-          </Button>
+          <Button onClick={() => onResolve("waiting")}>{t("waiting")}</Button>
           <Button danger onClick={() => onResolve("restart")}>
             {t("restart")}
           </Button>

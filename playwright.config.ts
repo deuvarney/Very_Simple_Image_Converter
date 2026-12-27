@@ -4,7 +4,9 @@ import { defineConfig, devices } from "@playwright/test";
 const repo = process.env.GITHUB_ACTIONS
   ? process.env.GITHUB_REPOSITORY!.split("/")[1]
   : "";
-const baseURL = `http://127.0.0.1:4173${repo ? `/${repo}` : ""}/`;
+// Set to test a deployed copy instead of ./out
+const live = process.env.SITE_UNDER_TEST;
+const baseURL = live ?? `http://127.0.0.1:4173${repo ? `/${repo}` : ""}/`;
 
 // Tests run against the static export, so run `yarn build` first.
 export default defineConfig({
@@ -22,9 +24,11 @@ export default defineConfig({
       testIgnore: "**/pwa.spec.ts",
     },
   ],
-  webServer: {
-    command: "node e2e/serve.mjs",
-    url: "http://127.0.0.1:4173",
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: live
+    ? undefined
+    : {
+        command: "node e2e/serve.mjs",
+        url: "http://127.0.0.1:4173",
+        reuseExistingServer: !process.env.CI,
+      },
 });

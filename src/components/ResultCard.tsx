@@ -101,7 +101,8 @@ export default function ResultCard({
               })}
               onClick={() => download(outputs![format]!.blob, filename(format))}
             >
-              {FORMATS[format].label} · {formatBytes(outputs![format]!.blob.size)}
+              {FORMATS[format].label} ·{" "}
+              {formatBytes(outputs![format]!.blob.size)}
             </Button>
           ))}
         </div>

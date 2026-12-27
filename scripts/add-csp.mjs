@@ -30,7 +30,9 @@ const pages = entries.filter((e) => e.isFile() && e.name.endsWith(".html"));
 for (const page of pages) {
   const path = join(page.parentPath, page.name);
   const html = await readFile(path, "utf8");
-  const scripts = html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g);
+  const scripts = html.matchAll(
+    /<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g,
+  );
   const hashes = new Set(
     [...scripts].map(
       ([, code]) =>

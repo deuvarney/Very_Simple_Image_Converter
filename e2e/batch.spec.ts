@@ -113,7 +113,11 @@ test("changes nothing if the question is dismissed", async ({ page }) => {
 
 test("clears all images and accepts pasted ones", async ({ page }) => {
   await release(page, true);
-  await upload(page, await image(page, "one.png"), await image(page, "two.png"));
+  await upload(
+    page,
+    await image(page, "one.png"),
+    await image(page, "two.png"),
+  );
   // Wait for the cards to stop changing size before clicking
   await expect(webpButtons(page)).toHaveCount(2);
   await page.getByRole("button", { name: "Clear all" }).click();

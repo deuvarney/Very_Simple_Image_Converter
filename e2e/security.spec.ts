@@ -31,7 +31,9 @@ test("blocks nothing the app needs", async ({ page }) => {
   await page.getByRole("checkbox", { name: "AVIF" }).check();
   await page.getByRole("checkbox", { name: "ICO" }).check();
   await upload(page, await image(page, "a.png"));
-  await expect(page.getByRole("status")).toHaveText("1 image ready to download");
+  await expect(page.getByRole("status")).toHaveText(
+    "1 image ready to download",
+  );
   await page.getByRole("img", { name: "a", exact: true }).click();
   expect(violations).toEqual([]);
 });

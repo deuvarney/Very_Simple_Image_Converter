@@ -202,7 +202,9 @@ export class ConversionStore {
 
   private async pump() {
     if (this.active) return;
-    const next = this.state.conversions.find((item) => item.status === "queued");
+    const next = this.state.conversions.find(
+      (item) => item.status === "queued",
+    );
     if (!next) return this.applyDeferred();
 
     const job = { id: next.id };

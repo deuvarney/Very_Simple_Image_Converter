@@ -48,14 +48,14 @@ flowchart LR
   SW -.-> worker
 ```
 
-| Choice | Why |
-|---|---|
-| Static export on GitHub Pages | No server to run or to trust with anyone's images |
-| Conversion in a Web Worker | Large images do not freeze the page |
-| Queue in a plain class, outside React | Cancelling and restarting batches is testable without a browser |
+| Choice                                     | Why                                                                      |
+| ------------------------------------------ | ------------------------------------------------------------------------ |
+| Static export on GitHub Pages              | No server to run or to trust with anyone's images                        |
+| Conversion in a Web Worker                 | Large images do not freeze the page                                      |
+| Queue in a plain class, outside React      | Cancelling and restarting batches is testable without a browser          |
 | Browser encoders first, WebAssembly second | Smaller downloads; WebAssembly fills the gaps (AVIF, and WebP in Safari) |
-| Hand-written service worker | Full control over which files are saved first and which on demand |
-| A pre-rendered page per language | Search engines and link previews see translated text |
+| Hand-written service worker                | Full control over which files are saved first and which on demand        |
+| A pre-rendered page per language           | Search engines and link previews see translated text                     |
 
 Where to look: [the queue](src/lib/conversionStore.ts), [the worker](src/lib/convert.worker.ts), [the service worker](scripts/sw-template.js).
 
@@ -83,6 +83,7 @@ yarn playwright install chromium webkit  # once, for the browser tests
 yarn dev        # http://localhost:3000
 yarn lint
 yarn typecheck
+yarn format:check
 yarn test:unit  # queue and helpers, with Vitest
 yarn storybook  # the components on their own, at http://localhost:6006
 yarn test:stories  # renders, scans and clicks through every story

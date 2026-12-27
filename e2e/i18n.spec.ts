@@ -16,7 +16,9 @@ const shape = (code: string) =>
     Object.entries(messages(code)).flatMap(([group, entries]) =>
       Object.entries(entries).map(([name, text]) => [
         `${group}.${name}`,
-        [...new Set([...text.matchAll(/\{(\w+)[,}]/g)].map((m) => m[1]))].sort(),
+        [
+          ...new Set([...text.matchAll(/\{(\w+)[,}]/g)].map((m) => m[1])),
+        ].sort(),
       ]),
     ),
   );
@@ -46,7 +48,9 @@ for (const code of LANGUAGE_CODES) {
     );
     await upload(page, await image(page, "a.png"), await image(page, "b.png"));
     await expect(
-      page.getByRole("button", { name: card.removeName.replace("{name}", "b") }),
+      page.getByRole("button", {
+        name: card.removeName.replace("{name}", "b"),
+      }),
     ).toBeVisible();
     await expect(page.locator(".ant-spin")).toHaveCount(0);
 

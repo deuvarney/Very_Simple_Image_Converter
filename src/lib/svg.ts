@@ -22,7 +22,9 @@ export async function rasterizeSvg(file: Blob, maxSide: number) {
     const canvas = document.createElement("canvas");
     canvas.width = Math.max(1, Math.round(width * scale));
     canvas.height = Math.max(1, Math.round(height * scale));
-    canvas.getContext("2d")!.drawImage(image, 0, 0, canvas.width, canvas.height);
+    canvas
+      .getContext("2d")!
+      .drawImage(image, 0, 0, canvas.width, canvas.height);
 
     return await new Promise<Blob>((resolve, reject) =>
       canvas.toBlob((blob) =>

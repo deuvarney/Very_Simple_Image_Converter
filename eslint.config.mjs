@@ -5,5 +5,13 @@ import nextTypescript from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
-  globalIgnores([".next/**", ".lighthouseci/**", "storybook-static/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([
+    ".next/**",
+    ".lighthouseci/**",
+    "storybook-static/**",
+    "coverage/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
 ]);
