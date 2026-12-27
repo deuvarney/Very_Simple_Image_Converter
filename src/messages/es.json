@@ -99,5 +99,11 @@
     "title": "Algo ha fallado",
     "description": "Recarga la página para empezar de nuevo. Los archivos de tu dispositivo no se ven afectados.",
     "reload": "Recargar"
+  },
+  "size": {
+    "smaller": "{percent} más pequeño",
+    "larger": "{percent} más grande",
+    "same": "mismo tamaño",
+    "totals": "Todas las imágenes, frente a las originales:"
   }
 }

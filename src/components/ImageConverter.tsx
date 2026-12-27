@@ -17,6 +17,7 @@ import PageHeader from "./PageHeader";
 import Providers from "./Providers";
 import ResultCard from "./ResultCard";
 import SettingsPanel from "./SettingsPanel";
+import SizeSummary from "./SizeSummary";
 import ThemeSwitch from "./ThemeSwitch";
 import { useConversions } from "./useConversions";
 import { useHydrated } from "./useHydrated";
@@ -171,6 +172,8 @@ function Converter({ switches }: { switches: React.ReactNode }) {
           </Button>
         </div>
       )}
+
+      {ready && <SizeSummary conversions={conversions} />}
 
       <ul className={styles.results} aria-label={t("card.results")}>
         {conversions.map((conversion, index) => (

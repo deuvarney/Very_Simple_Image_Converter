@@ -99,5 +99,11 @@
     "title": "Something went wrong",
     "description": "Reload the page to start again. Your files on this device are not affected.",
     "reload": "Reload"
+  },
+  "size": {
+    "smaller": "{percent} smaller",
+    "larger": "{percent} larger",
+    "same": "same size",
+    "totals": "All images, compared with the originals:"
   }
 }

@@ -99,5 +99,11 @@
     "title": "Etwas ist schiefgelaufen",
     "description": "Lade die Seite neu. Die Dateien auf deinem Gerät sind nicht betroffen.",
     "reload": "Neu laden"
+  },
+  "size": {
+    "smaller": "{percent} kleiner",
+    "larger": "{percent} größer",
+    "same": "gleich groß",
+    "totals": "Alle Bilder im Vergleich zu den Originalen:"
   }
 }
