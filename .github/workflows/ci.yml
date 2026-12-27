@@ -19,12 +19,26 @@ jobs:
   check:
     runs-on: ubuntu-latest
     env:
-      # False only for a pull request labelled "skip-e2e". Pushes have no
-      # labels, so everything always runs before a deploy.
+      # False for a pull request labelled "skip-e2e" or changing only
+      # documentation. Pushes are neither, so everything runs before a deploy.
       E2E: ${{ !contains(github.event.pull_request.labels.*.name, 'skip-e2e') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # A pull request is checked out as a merge commit; its first parent
+          # is the base branch, to compare with
+          fetch-depth: 2
+
+      - name: Look for a documentation-only change
+        if: github.event_name == 'pull_request'
+        run: |
+          # On its own line, so a failure stops the job instead of skipping tests
+          files=$(git diff --name-only --no-renames HEAD^1 HEAD)
+          if [ -n "$files" ] && ! grep -qvE '\.md$|^docs/|^LICENSE$' <<< "$files"; then
+            echo "Only documentation changed"
+            echo "E2E=false" >> "$GITHUB_ENV"
+          fi
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -56,7 +70,7 @@ jobs:
 
       - name: Note the skipped tests
         if: env.E2E != 'true'
-        run: echo "::warning::Browser tests and Lighthouse were skipped (skip-e2e label)"
+        run: echo "::warning::Browser tests and Lighthouse were skipped (skip-e2e label, or only documentation changed)"
 
       - name: Test
         if: env.E2E == 'true'
